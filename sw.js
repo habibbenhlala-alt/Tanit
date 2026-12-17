@@ -1,7 +1,13 @@
-const V='tanit-v2',SHELL=['./','index.html','manifest.json','icon.svg'];
+const V='tanit-v3',SHELL=['./','index.html','tanit.css','manifest.json','icon.svg'];
+const FONT=/(^|\.)fonts\.(googleapis|gstatic)\.com$/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  if(e.request.method!=='GET')return;
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin){
+    if(FONT.test(u.hostname))e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r})));
+    return;
+  }
   e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)));
 });

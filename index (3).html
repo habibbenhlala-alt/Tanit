@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>TanIT — Apprendre autrement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tanit.css">
+<style>img.mav{object-fit:cover}.row .lead .ic{width:1.375rem;height:1.375rem}.row .mav{width:2rem;height:2rem}</style>
+</head><body>
+<div class="readbar" id="rb" hidden></div>
+<header class="mast"><a href="#/" class="wordmark" aria-label="TanIT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="2.2"/><path d="M4 11.5h16M4 11.5V9M20 11.5V9"/><path d="M12 11.5L6.8 21h10.4z"/></svg><span>Tan<b>IT</b></span></a>
+<div class="mast-tools"><button id="th" class="ib" aria-label="Thème / المظهر"></button><button id="mo" class="ib" aria-label="Plus / المزيد"></button></div></header>
+<main id="app" class="page"></main><nav id="nav" class="tabs"></nav><div id="wl"></div><div id="ts" role="status"></div>
+<script src="firebase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- Icons (single 1.6px line set) ---------- */
+const I={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',lib:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',install:'<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',news:'<path d="M5 5h14v14H5zM8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
+gloss:'<path d="M6 4h12v16l-6-4-6 4z"/>',spark:'<path d="M12 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',out:'<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3"/>',
+play:'<path d="M8 5l11 7-11 7z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',cam:'<rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/>',tune:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+/* ---------- Strings (AR, FR) ---------- */
+const T={hello:["مرحباً بك في تانيت","Bienvenue sur TanIT"],hs:["دروس مجانية بالفرنسية مع الشرح بالعربية، مبنية على الكتاب المدرسي التونسي.","Des cours gratuits en français, expliqués en arabe, fidèles au manuel tunisien."],slogan:["نفهموا، نتعلموا، ونتقدموا مع بعضنا","Nous comprenons, nous apprenons, nous progressons ensemble"],
+lv:["المستويات الدراسية","Niveaux scolaires"],ai:["مساعد TanIT الذكي","Assistant TanIT"],ais:["اسأل وراجع دروسك بالاعتماد على الكتاب المدرسي","Révise avec le manuel"],aib:["قريباً","Bientôt"],aisoon:["المساعد الذكي سيُفتح قريباً.","L’assistant ouvrira bientôt."],
+acc:["حسابي","Mon compte"],accs:["أدر حسابك وبياناتك","Gère ton compte"],dict:["المصطلحات","Lexique"],dicts:["معجم شامل للمفاهيم","Glossaire bilingue"],done:["دروسي المنجزة","Mes cours"],dones:["تابع تقدمك","Ta progression"],
+c1:["مراجع بالصفحة","Pages citées"],c2:["مبنية على الكتاب المدرسي","Fondé sur le manuel"],home:["الرئيسية","Accueil"],chat:["الحوار","Chat"],lib:["الدروس","Cours"],stats:["إحصائياتي","Stats"],more:["المزيد","Plus"],
+back:["رجوع","Retour"],sum:["الملخص","Résumé"],quiz:["اختبر نفسك","Teste-toi"],check:["صحّح إجاباتي","Corriger"],video:["شاهد الفيديو","Voir la vidéo"],search:["ابحث عن مصطلح…","Rechercher…"],none:["لا شيء بعد.","Rien pour l’instant."],
+score:["النتيجة","Score"],lessons:["درس","cours"],noresult:["لا نتيجة.","Aucun résultat."],figs:["رسوم توضيحية","Schémas"],soon:["الدروس قادمة قريباً.","Les cours arrivent bientôt."],soonshort:["قريباً","Bientôt"],axes:["المحاور","Axes du programme"],
+m3:["برافو يا بطل!","Bravo champion !"],m2:["ممتاز، قريب برشا!","Presque parfait !"],m1:["ما تخافش، عاود اقرا الدرس وجرّب مرة أخرى","Relis le cours et réessaie"],
+welcome:["أهلاً بك في TanIT","Bienvenue sur TanIT"],wsub:["سجّل الدخول لتشارك في الحوار، أو ادخل كضيف.","Connecte-toi pour discuter, ou entre en invité."],google:["المتابعة مع Google","Continuer avec Google"],facebook:["المتابعة مع Facebook","Continuer avec Facebook"],guest:["الدخول كضيف","Continuer en invité"],
+guestname:["ضيف","Invité"],logout:["تسجيل الخروج","Se déconnecter"],login:["تسجيل الدخول","Se connecter"],editname:["تعديل الاسم","Modifier le nom"],nameq:["اسمك في الحوار:","Ton nom :"],photo:["تغيير الصورة","Changer la photo"],
+soonlogin:["تسجيل الدخول سيتفعّل قريباً. ادخل كضيف الآن.","Connexion bientôt disponible."],loginerr:["تعذّر تسجيل الدخول. حاول مرة أخرى.","Connexion impossible."],inapp:["افتح الرابط في Chrome لتسجيل الدخول.","Ouvre le lien dans Chrome pour te connecter."],
+chatsoon:["الحوار سيُفتح قريباً.","Le chat ouvrira bientôt."],rules:["احترم الجميع ولا تشارك معلومات شخصية. الرسائل تُراقَب.","Sois respectueux, aucune info personnelle. Messages modérés."],write:["اكتب رسالتك…","Écris ton message…"],send:["إرسال","Envoyer"],
+needlogin:["سجّل الدخول لتكتب.","Connecte-toi pour écrire."],report:["تبليغ","Signaler"],reported:["تم التبليغ، شكراً.","Signalé, merci."],empty:["لا رسائل بعد. كن الأول!","Aucun message. Sois le premier !"],
+lang:["Français","العربية"],langs:["اللغة","Langue"],share:["شارك TanIT مع أصحابك","Partager TanIT"],sharetx:["TanIT: دروس مجانية بالفرنسية مع الشرح بالعربية","TanIT : cours gratuits en français expliqués en arabe"],copied:["تم نسخ الرابط","Lien copié"],
+inst:["ثبّت التطبيق","Installer l’appli"],instg:["افتح القائمة ⋮ في Chrome ثم «تثبيت التطبيق»","Menu ⋮ de Chrome puis « Installer »"],news:["جديد","Actualités"],pct:["نسبة التقدم","Progression"],ref:["المرجع","Source"],
+tools:["أدوات","Outils"],cont:["تابع من حيث توقفت","Reprendre"],def:["Définition · تعريف","Définition"],note:["ملاحظة","Remarque"],fig:["شكل","Fig."],theme:["المظهر","Apparence"],
+tm_auto:["تلقائي","Automatique"],tm_light:["فاتح","Clair"],tm_dark:["داكن","Sombre"],vboth:["FR + عربي","FR + AR"],vfr:["Français","Français"],var:["العربية","Arabe"],college:["إعدادي","Collège"],second:["ثانوي","Secondaire"],q:["سؤال","Question"]};
+const LT={7:["بداية قوية","Un bon départ"],8:["معاً نحقق التفوق","Vers l’excellence"],9:["نحو شهادة النجاح","Vers le diplôme"],1:["مستقبلك يبدأ الآن","Ton avenir commence"]};
+const AV=['🦊','🐼','🦁','🐯','🦉','🐢','🐬','🦋'];
+let lang=localStorage.getItem('tl')||'ar';
+const L=()=>lang==='ar'?0:1,t=k=>T[k][L()],pick=o=>o[lang];
+const rtl=s=>esc(s).replace(/^(\d+[.)])\s*/,'$1\u200F ');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let prog={};try{prog=JSON.parse(localStorage.getItem('tp')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('tp',JSON.stringify(prog))}catch(e){}};
+let U=null;try{U=JSON.parse(localStorage.getItem('tu')||'null')}catch(e){}
+const saveU=()=>{try{localStorage.setItem('tu',JSON.stringify(U))}catch(e){}};
+const ensureU=()=>{if(!U)U={mode:'guest',name:'',avatar:'🦊'}};
+const nm=()=>(U&&U.name)||'';
+const phv=c=>U&&U.photo?`<img class="${c}" src="${U.photo}" alt="">`:`<span class="${c}">${(U&&U.avatar)||'🙂'}</span>`;
+let tmo;function toast(m){const e=$('#ts');e.textContent=m;e.className='on';clearTimeout(tmo);tmo=setTimeout(()=>e.className='',2600)}
+const cache={};async function get(f){if(cache[f])return cache[f];try{const r=await fetch(f);if(!r.ok)throw 0;return cache[f]=await r.json()}catch(e){return null}}
+const app=$('#app'),sk='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent);
+let unsub=null,lastSend=0,dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+const axLs=a=>a.chapters.flatMap(c=>c.lessons);
+const lsOf=s=>s.axes?s.axes.flatMap(axLs):(s.lessons||[]);
+const nLess=l=>l.subjects.reduce((n,s)=>n+lsOf(s).length,0);
+
+/* ---------- Theme ---------- */
+const TM=['auto','light','dark'],TI={auto:'auto',light:'sun',dark:'moon'};
+const tpref=()=>{let p=localStorage.getItem('tt')||'auto';return TM.includes(p)?p:'auto'};
+function theme(){const p=tpref(),d=p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.dataset.theme=d?'dark':'light';$('#th').innerHTML=ic(TI[p]);$('#mo').innerHTML=ic('tune');document.querySelector('meta[name=theme-color]').content=d?'#0f1613':'#f7f5ef'}
+function cycleTheme(){const p=TM[(TM.indexOf(tpref())+1)%3];try{localStorage.setItem('tt',p)}catch(e){}theme()}
+$('#th').onclick=cycleTheme;$('#mo').onclick=()=>{location.hash='#/more'};
+
+/* ---------- Firebase auth (unchanged logic) ---------- */
+let FBm=null;
+async function fb(){if(FBm)return FBm;const c=window.FB_CONFIG;if(!c||!c.apiKey)return null;const b='https://www.gstatic.com/firebasejs/10.12.2/';
+const [A,Au,Fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+const ap=A.initializeApp(c);FBm={A,Au,Fs,auth:Au.getAuth(ap),db:Fs.getFirestore(ap)};return FBm}
+const cur=f=>new Promise(r=>{const un=f.Au.onAuthStateChanged(f.auth,u=>{un();r(u)})});
+function setUser(u){U={...(U||{}),mode:'user',uid:u.uid,email:u.email||'',name:(U&&U.name)||(u.displayName||'').split(' ')[0]||'',avatar:(U&&U.avatar)||'🦊'};saveU();$('#wl').className='';route()}
+async function login(k){if(inApp){toast(t('inapp'));return}const f=await fb().catch(()=>null);if(!f){toast(t('soonlogin'));return}
+const p=k==='g'?new f.Au.GoogleAuthProvider():new f.Au.FacebookAuthProvider();
+try{const r=await f.Au.signInWithPopup(f.auth,p);setUser(r.user)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{localStorage.setItem('tr','1')}catch(x){}await f.Au.signInWithRedirect(f.auth,p)}else if(e.code!=='auth/popup-closed-by-user')toast(t('loginerr'))}}
+(async()=>{if(window.FB_CONFIG&&localStorage.getItem('tr')){try{localStorage.removeItem('tr')}catch(e){}try{const f=await fb(),r=await f.Au.getRedirectResult(f.auth);if(r&&r.user)setUser(r.user)}catch(e){}}})();
+async function logout(){try{const f=await fb();if(f)await f.Au.signOut(f.auth)}catch(e){}U=null;try{localStorage.removeItem('tu')}catch(e){}gate();route()}
+function gate(){const w=$('#wl');w.className='on';
+w.innerHTML=`<div class="gate"><div class="wordmark"><span>Tan<b>IT</b></span></div><h1 class="h1">${t('welcome')}</h1><p>${t('wsub')}</p><button class="btn ghost" id="bg"><span class="num">G</span> ${t('google')}</button><button class="btn ghost" id="bf"><span class="num">f</span> ${t('facebook')}</button><button class="btn" id="bu">${t('guest')}</button>${U?`<button class="ib close" id="bc" aria-label="${t('back')}">${ic('close')}</button>`:''}</div>`;
+$('#bg').onclick=()=>login('g');$('#bf').onclick=()=>login('f');
+$('#bu').onclick=()=>{ensureU();saveU();w.className='';route()};const c=$('#bc');if(c)c.onclick=()=>{w.className=''}}
+function pickPhoto(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const im=new Image();
+im.onload=()=>{const c=document.createElement('canvas'),s=160,r=Math.min(im.width,im.height);c.width=c.height=s;c.getContext('2d').drawImage(im,(im.width-r)/2,(im.height-r)/2,r,r,0,0,s,s);ensureU();U.photo=c.toDataURL('image/jpeg',.8);saveU();route()};im.src=URL.createObjectURL(f)};i.click()}
+
+/* ---------- Router ---------- */
+async function route(){
+if(unsub){unsub();unsub=null}
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+const p=(location.hash.slice(2)||'').split('/'),v=p[0]||'home';
+const tab={home:'home',chat:'chat',prog:'prog',more:'more',acc:'more',dict:'more',news:'more'}[v]||'lib';
+const A=(h,e,k,on)=>`<a href="#/${h}" class="${on?'on':''}" ${on?'aria-current="page"':''}>${ic(e)}<span>${t(k)}</span></a>`;
+$('#nav').innerHTML=A('','home','home',tab==='home')+A('chat','chat','chat',tab==='chat')+A('lib','lib','lib',tab==='lib')+A('prog','chart','stats',tab==='prog')+A('more','menu','more',tab==='more');
+$('#rb').hidden=v!=='lesson';$('#rb').style.transform='scaleX(0)';
+app.classList.remove('in');void app.offsetWidth;app.classList.add('in');window.scrollTo(0,0);
+const C=await get('content.json');if(!C){app.innerHTML='<div class="empty">content.json</div>';return}
+if(v==='home')home(C);else if(v==='lib')app.innerHTML=`<p class="kicker">${t('lib')}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s5)">${t('lv')}</h1>`+levelsIndex(C);
+else if(v==='lv')subjects(C,p[1]);else if(v==='s')lessonsList(C,p[1],p[2],p[3]);else if(v==='lesson')await lesson(C,p[1]);
+else if(v==='chat')await chat();else if(v==='dict')await dict();else if(v==='prog')progress(C);
+else if(v==='more')more();else if(v==='acc')account();else if(v==='news')await news()}
+
+const ttl=o=>`<span class="tt" lang="${lang}">${esc(pick(o))}</span>`;
+const stage=l=>l.id==='1'?t('second'):t('college');
+const levelsIndex=C=>`<div class="index">${C.levels.map(l=>{const n=nLess(l);return `<a class="row" href="#/lv/${l.id}"><span class="lead num">${esc(l.id)}</span><span><span class="tt" lang="${lang}">${stage(l)}</span><span class="st">${lang==='fr'?esc(pick(l))+' · ':''}${LT[l.id][L()]} · ${n?n+' '+t('lessons'):t('soonshort')}</span></span><span class="go">${ic('chev','flip')}</span></a>`}).join('')}</div>`;
+function home(C){
+const ks=Object.keys(prog).filter(k=>find(C,k)).sort((a,b)=>(prog[b].date||0)-(prog[a].date||0)),lf=ks[0]&&find(C,ks[0]);
+app.innerHTML=`<p class="kicker">${t('hello')}</p><h1 class="display" style="margin-top:var(--s3)">${t('slogan')}</h1><p class="lede" style="margin-top:var(--s4)">${t('hs')}</p>
+${lf?`<section class="sec"><h2 class="h2">${t('cont')}</h2><a class="row" href="#/lesson/${lf.x.id}"><span class="tick done">${ic('check')}</span><span>${ttl(lf.x)}<span class="st">${pick(lf.s)} · ${t('score')} ${prog[lf.x.id].score}%</span></span><span class="go">${ic('chev','flip')}</span></a></section>`:''}
+<section class="sec"><h2 class="h2">${t('lv')}</h2>${levelsIndex(C)}</section>
+<section class="sec"><h2 class="h2">${t('tools')}</h2><div class="index">
+<a class="row" href="#/dict"><span class="lead pl">${ic('gloss')}</span><span><span class="tt">${t('dict')}</span><span class="st">${t('dicts')}</span></span><span class="go">${ic('chev','flip')}</span></a>
+<a class="row" href="#/prog"><span class="lead pl">${ic('chart')}</span><span><span class="tt">${t('done')}</span><span class="st">${t('dones')}</span></span><span class="go">${ic('chev','flip')}</span></a>
+<a class="row" href="#/acc"><span class="lead pl">${phv('mav')}</span><span><span class="tt">${t('acc')}</span><span class="st">${t('accs')}</span></span><span class="go">${ic('chev','flip')}</span></a>
+<button class="row" id="ab"><span class="lead pl">${ic('spark')}</span><span><span class="tt">${t('ai')}</span><span class="st">${t('ais')} · ${t('aib')}</span></span><span class="go">${ic('chev','flip')}</span></button></div></section>
+<div class="colophon"><span>${t('c1')}</span><span>${t('c2')}</span></div>`;
+$('#ab').onclick=()=>toast(t('aisoon'))}
+const bk=h=>`<a class="back" href="${h}">${ic('arrow','flip')} ${t('back')}</a>`;
+function subjects(C,id){const l=C.levels.find(x=>x.id===id);if(!l){app.innerHTML='<div class="empty">404</div>';return}
+app.innerHTML=bk('#/lib')+`<p class="kicker">${stage(l)}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s5)">${esc(pick(l))}</h1><div class="index">${l.subjects.map((s,i)=>`<a class="row" href="#/s/${l.id}/${s.id}"><span class="lead sm num">${String(i+1).padStart(2,'0')}</span><span>${ttl(s)}<span class="st">${s.axes?s.axes.length+' '+t('axes'):(lsOf(s).length?lsOf(s).length+' '+t('lessons'):t('soonshort'))}</span></span><span class="go">${ic('chev','flip')}</span></a>`).join('')}</div>`}
+const lessonItem=x=>`<a class="row" href="#/lesson/${x.id}"><span class="tick ${prog[x.id]?'done':''}">${prog[x.id]?ic('check'):''}</span><span>${ttl(x)}${prog[x.id]?`<span class="st">${t('score')} ${prog[x.id].score}%</span>`:''}</span><span class="go">${ic('chev','flip')}</span></a>`;
+function lessonsList(C,lid,sid,aid){const l=C.levels.find(x=>x.id===lid),s=l&&l.subjects.find(x=>x.id===sid);if(!s){app.innerHTML='<div class="empty">404</div>';return}
+const head=(k,tl)=>`<p class="kicker">${esc(k)}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s4)">${esc(tl)}</h1>`;
+if(s.axes&&!aid){app.innerHTML=bk('#/lv/'+lid)+head(pick(l),pick(s))+`<h2 class="h2" style="padding-bottom:var(--s2);border-bottom:1px solid var(--ink)">${t('axes')}</h2><div class="index">${s.axes.map((a,i)=>{const n=axLs(a).length;return `<a class="row" href="#/s/${lid}/${sid}/${a.id}"><span class="lead sm num">${String(i+1).padStart(2,'0')}</span><span>${ttl(a)}<span class="st">${n?n+' '+t('lessons'):t('soonshort')}</span></span><span class="go">${ic('chev','flip')}</span></a>`}).join('')}</div>`;return}
+if(s.axes){const a=s.axes.find(x=>x.id===aid);if(!a){app.innerHTML='<div class="empty">404</div>';return}
+app.innerHTML=bk(`#/s/${lid}/${sid}`)+head(pick(s),pick(a))+(axLs(a).length?a.chapters.map(c=>`<section class="chap"><h2 lang="${lang}">${esc(pick(c))}</h2><div class="index">${c.lessons.map(lessonItem).join('')}</div></section>`).join(''):`<div class="empty">${t('soon')}</div>`);return}
+app.innerHTML=bk('#/lv/'+lid)+head(pick(l),pick(s))+(s.lessons.length?`<div class="index">${s.lessons.map(lessonItem).join('')}</div>`:`<div class="empty">${t('soon')}</div>`)}
+function find(C,id){for(const l of C.levels)for(const s of l.subjects){if(s.axes){for(const a of s.axes){const x=axLs(a).find(y=>y.id===id);if(x)return{l,s,a,x}}}else{const x=(s.lessons||[]).find(y=>y.id===id);if(x)return{l,s,x}}}}
+
+/* ---------- Lesson (reading view) ---------- */
+/* Only definitions, key points, cautions and notes get a distinct treatment; everything else reads as continuous prose. */
+const KIND={'📖':'def','📌':'def','⭐':'key','🌟':'key','🏆':'key','❓':'ask','🤔':'ask','⚠️':'warn','🚨':'warn','☠️':'warn','❌':'warn','☢️':'warn'};
+let fn=0;
+const plate=(src,alt,cap)=>`<figure class="plate"><div class="art"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div><figcaption><b>${t('fig')} ${++fn}</b>${cap||''}</figcaption></figure>`;
+const blkc=c=>{const k=KIND[c.ic]||'';return `<div class="blk ${k}">${k==='def'?`<span class="lab">${t('def')}</span>`:''}<p class="fr fr-only" lang="fr">${esc(c.fr)}</p><p class="ar ar-only">${esc(c.ar)}</p>${c.p?`<span class="pref">${esc(c.p)}</span>`:''}${c.tip?`<details class="note"><summary>${t('note')}</summary><p>${esc(c.tip)}</p></details>`:''}${c.img?plate(c.img,c.fr):''}</div>`};
+const parts=a=>(a||[]).map((p,i)=>`<section class="part"><header class="part-head"><span class="pn">${String(i+1).padStart(2,'0')}</span><div><h2 lang="fr" class="fr-only">${esc(p.fr)}</h2><span class="pa ar-only">${rtl(p.ar)}</span></div></header>${(p.cards||[]).map(blkc).join('')}</section>`).join('');
+const blk=a=>(a||[]).map(b=>blkc({fr:b.fr,ar:b.ar})).join('');
+const figs=a=>(a&&a.length)?`<section class="part"><header class="part-head"><span class="pn">—</span><div><h2 lang="fr" class="fr-only">Schémas</h2><span class="pa ar-only">رسوم توضيحية</span></div></header>`+a.map(f=>plate(f.src,f.fr,`<span class="fr-only" lang="fr">${esc(f.fr)}</span><span class="ar-only">${esc(f.ar)}</span>`)).join('')+'</section>':'';
+async function lesson(C,id){const f=find(C,id);if(!f){app.innerHTML='<div class="empty">404</div>';return}
+app.innerHTML=sk;const d=await get(f.x.file);if(!d){app.innerHTML=`<div class="empty">${esc(f.x.file)}</div>`;return}
+fn=0;let vw=localStorage.getItem('tv')||'both';if(!['both','fr','ar'].includes(vw))vw='both';
+const quiz=(d.quiz||[]).map((q,i)=>{const ord=q.options.map((_,j)=>j);if(ord.length>2)ord.sort(()=>Math.random()-.5);const [qf,...qr]=q.q.split(' / ');
+return `<div class="q"><span class="qn num">${t('q')} ${String(i+1).padStart(2,'0')}</span><p class="qf" lang="fr">${esc(qf)}</p>${qr.length?`<p class="qa">${esc(qr.join(' / '))}</p>`:''}<div class="opts">${ord.map((j,k)=>`<label class="opt" data-i="${j}"><input type="radio" name="q${i}" value="${j}"><span class="lt">${'ABCDEF'[k]}</span><span dir="auto">${esc(q.options[j])}</span></label>`).join('')}</div></div>`}).join('');
+app.innerHTML=bk(`#/s/${f.l.id}/${f.s.id}${f.a?'/'+f.a.id:''}`)+`<article id="art" class="${vw==='fr'?'v-fr':vw==='ar'?'v-ar':''}"><header class="lesson-head"><p class="kicker">${esc(pick(f.l))} · ${esc(pick(f.s))}</p><h1 class="h1 fr-only" lang="fr">${esc(f.x.fr)}</h1><p class="t-ar ar-only">${rtl(f.x.ar)}</p>${d.src?`<p class="srcnote" dir="rtl">${T.ref[0]}: ${esc(d.src)}</p>`:''}
+<div class="viewseg" role="group">${[['both','vboth'],['fr','vfr'],['ar','var']].map(([k,s])=>`<button data-v="${k}" aria-pressed="${vw===k}">${t(s)}</button>`).join('')}</div></header>
+${d.video?`<div class="vid" style="margin-top:var(--s5)"><div id="vid"><button class="btn ghost" id="pv">${ic('play')} ${t('video')}</button></div></div>`:''}
+${parts(d.parts)}${blk(d.sections)}${figs(d.figs)}${d.summary&&d.summary.length?`<section class="summary"><p class="kicker">${t('sum')}</p>${blk(d.summary)}</section>`:''}
+${quiz?`<section class="quiz"><p class="kicker">${T.quiz[1]} · ${T.quiz[0]}</p><div id="qz">${quiz}</div><button class="btn block" id="ck">${t('check')}</button><div id="res"></div></section>`:''}</article>`;
+document.querySelectorAll('.viewseg button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;try{localStorage.setItem('tv',v)}catch(e){}$('#art').className=v==='fr'?'v-fr':v==='ar'?'v-ar':'';document.querySelectorAll('.viewseg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const pv=$('#pv');if(pv)pv.onclick=()=>{$('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" allowfullscreen loading="lazy"></iframe>`};
+const ck=$('#ck');if(ck)ck.onclick=()=>{let ok=0;d.quiz.forEach((q,i)=>{const box=document.querySelectorAll('#qz .q')[i],sel=box.querySelector('input:checked'),L2=n=>box.querySelector('label[data-i="'+n+'"]');
+box.querySelectorAll('label').forEach(x=>x.classList.remove('ok','no'));L2(q.answer).classList.add('ok');
+if(sel&&+sel.value===q.answer)ok++;else if(sel)L2(sel.value).classList.add('no');
+if(q.explain&&!box.querySelector('.why'))box.insertAdjacentHTML('beforeend',`<p class="why">${esc(q.explain)}</p>`)});
+const sc=Math.round(ok/d.quiz.length*100);prog[id]={score:Math.max(sc,(prog[id]||{}).score||0),date:Date.now()};save();
+$('#res').innerHTML=`<div class="result"><div class="num">${ok}/${d.quiz.length} <span class="meta">· ${sc}%</span></div><p style="margin-top:var(--s2)">${sc===100?t('m3'):sc>=60?t('m2'):t('m1')}</p></div>`;$('#res').scrollIntoView({behavior:'smooth',block:'center'})}}
+addEventListener('scroll',()=>{const r=$('#rb');if(r.hidden)return;const h=document.documentElement.scrollHeight-innerHeight;r.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`},{passive:true});
+
+/* ---------- Chat ---------- */
+async function chat(){app.innerHTML=`<p class="kicker">${t('chat')}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s4)">${t('chat')}</h1><div class="rules">${t('rules')}</div><div id="ms" class="ms">${sk}</div><div class="cb"><input class="field" id="mi" maxlength="300" placeholder="${t('write')}"><button class="btn" id="sd">${t('send')}</button></div>`;
+let f=null;try{f=await fb()}catch(e){}
+if(!f){$('#ms').innerHTML=`<div class="empty" style="border:0">${t('chatsoon')}</div>`}
+else{const q=f.Fs.query(f.Fs.collection(f.db,'rooms','general','messages'),f.Fs.orderBy('ts','desc'),f.Fs.limit(50)),mine=U&&U.uid;
+unsub=f.Fs.onSnapshot(q,s=>{const a=[];s.forEach(d=>a.push({id:d.id,...d.data()}));a.reverse();const b=$('#ms');if(!b)return;
+b.innerHTML=a.length?a.map(m=>`<div class="m ${m.uid===mine?'me':''}"><span class="mav">${esc(m.av||'🙂')}</span><div><div class="mb"><b>${esc(m.name)}</b><p>${esc(m.text)}</p></div>${m.uid===mine?'':`<button class="rp" data-id="${m.id}">${t('report')}</button>`}</div></div>`).join(''):`<div class="empty" style="border:0">${t('empty')}</div>`;
+b.scrollTop=b.scrollHeight;b.querySelectorAll('.rp').forEach(x=>x.onclick=async()=>{const u=await cur(f);if(!u){gate();return}try{await f.Fs.addDoc(f.Fs.collection(f.db,'reports'),{room:'general',mid:x.dataset.id,uid:u.uid,ts:f.Fs.serverTimestamp()});toast(t('reported'))}catch(e){}})},()=>{})}
+const send=async()=>{const i=$('#mi'),text=i.value.trim().slice(0,300);if(!text)return;
+if(!(U&&U.mode==='user')){toast(t('needlogin'));gate();return}if(!f){toast(t('chatsoon'));return}if(Date.now()-lastSend<3000)return;
+const u=await cur(f);if(!u){gate();return}lastSend=Date.now();i.value='';
+try{await f.Fs.addDoc(f.Fs.collection(f.db,'rooms','general','messages'),{uid:u.uid,name:(U.name||'Élève').slice(0,24),av:U.avatar||'🦊',text,ts:f.Fs.serverTimestamp()})}catch(e){toast(t('loginerr'))}};
+$('#sd').onclick=send;$('#mi').onkeydown=e=>{if(e.key==='Enter')send()}}
+
+/* ---------- Glossary ---------- */
+const gkey=s=>s.replace(/^(l[’']|le\s+|la\s+|les\s+|un\s+|une\s+|des\s+|du\s+|de la\s+|d[’'])/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function dict(){const D=(await get('dictionary.json')||[]).slice().sort((a,b)=>gkey(a.fr).localeCompare(gkey(b.fr)));
+app.innerHTML=`<p class="kicker">${t('dicts')}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s4)">${t('dict')}</h1><div class="searchbox">${ic('search')}<input type="search" id="sq" placeholder="${t('search')}" aria-label="${t('search')}"></div><div id="dl"></div>`;
+const draw=q=>{q=q.trim().toLowerCase();const r=D.filter(x=>!q||x.fr.toLowerCase().includes(q)||x.ar.includes(q));let last='';
+$('#dl').innerHTML=r.length?r.map(x=>{const l=(gkey(x.fr)[0]||'#').toUpperCase(),h=l!==last?`<div class="gloss-l num">${l}</div>`:'';last=l;return `${h}<div class="term"><b lang="fr">${esc(x.fr)}</b><span>${esc(x.ar)}</span></div>`}).join(''):`<div class="empty" style="margin-top:var(--s4)">${D.length?t('noresult'):t('soon')}</div>`};
+draw('');$('#sq').oninput=e=>draw(e.target.value)}
+async function news(){const N=await get('news.json')||[];app.innerHTML=`<p class="kicker">${t('news')}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s4)">${t('news')}</h1>`+(N.length?N.map(n=>`<div class="news-i"><b>${esc(pick(n.title||n))}</b><span class="meta" style="display:block">${esc(n.date||'')}</span>${n.text?`<p>${esc(pick(n.text))}</p>`:''}</div>`).join(''):`<div class="empty">${t('none')}</div>`)}
+function progress(C){let tot=0;C.levels.forEach(l=>l.subjects.forEach(s=>tot+=lsOf(s).length));const ks=Object.keys(prog).filter(k=>find(C,k)),d=ks.length,pc=tot?Math.round(d/tot*100):0;
+app.innerHTML=`<p class="kicker">${t('pct')}</p><div class="bigfig num" style="margin-top:var(--s2)">${pc}%</div><p class="meta" style="margin-top:var(--s1)">${d} / ${tot} ${t('lessons')}</p><div class="pbar"><i style="width:${pc}%"></i></div>`+
+(d?`<section class="sec"><h2 class="h2">${t('done')}</h2><div class="index">${ks.map(k=>{const f=find(C,k);return `<a class="row" href="#/lesson/${k}"><span class="tick done">${ic('check')}</span><span>${ttl(f.x)}<span class="st">${prog[k].score}%</span></span><span class="go">${ic('chev','flip')}</span></a>`}).join('')}</div></section>`:`<div class="empty" style="margin-top:var(--s6)">${t('none')}</div>`)}
+function account(){const g=!(U&&U.mode==='user');app.innerHTML=`<div class="pf">${phv('big')}<button class="btn ghost" id="pp" style="margin-top:var(--s2)">${ic('cam')} ${t('photo')}</button><h1 class="h1" style="margin-top:var(--s3)">${esc(nm()||t('guestname'))}</h1><div class="meta">${g?'':esc((U&&U.email)||'')}</div><div class="avs">${AV.map(a=>`<button data-a="${a}" aria-label="${a}">${a}</button>`).join('')}</div>
+<div class="index"><button class="row" id="en"><span class="lead pl">${ic('pen')}</span><span class="tt">${t('editname')}</span><span class="go">${ic('chev','flip')}</span></button>${g?`<button class="row" id="lg"><span class="lead pl">${ic('key')}</span><span class="tt">${t('login')}</span><span class="go">${ic('chev','flip')}</span></button>`:`<button class="row" id="lo"><span class="lead pl">${ic('out')}</span><span class="tt">${t('logout')}</span><span class="go">${ic('chev','flip')}</span></button>`}</div></div>`;
+$('#pp').onclick=pickPhoto;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ensureU();U.avatar=b.dataset.a;U.photo=null;saveU();route()});
+$('#en').onclick=()=>{ensureU();const n=prompt(t('nameq'),U.name||'');if(n!==null){U.name=n.trim().slice(0,24);saveU();route()}};
+const lg=$('#lg');if(lg)lg.onclick=gate;const lo=$('#lo');if(lo)lo.onclick=logout}
+function more(){const R=(id,icn,k,st,href)=>`<${href?`a href="${href}"`:`button id="${id}"`} class="row"><span class="lead pl">${ic(icn)}</span><span><span class="tt">${t(k)}</span>${st?`<span class="st">${st}</span>`:''}</span><span class="go">${ic('chev','flip')}</span></${href?'a':'button'}>`;
+app.innerHTML=`<p class="kicker">${t('more')}</p><h1 class="h1" style="margin:var(--s2) 0 var(--s4)">${t('more')}</h1><div class="index">${R('','user','acc','','#/acc')}${R('','gloss','dict','','#/dict')}${R('','news','news','','#/news')}${R('ml','globe','langs',t('lang'))}${R('mt','sun','theme',t('tm_'+tpref()))}${R('ms2','share','share','')}${R('mi2','install','inst','')}</div>`;
+$('#ml').onclick=()=>{lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('tl',lang)}catch(e){}route()};$('#mt').onclick=()=>{cycleTheme();more()};
+$('#ms2').onclick=async()=>{const u=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'TanIT',text:t('sharetx'),url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);toast(t('copied'))}catch(e){prompt('',u)}}};
+$('#mi2').onclick=async()=>{if(dp){dp.prompt();dp=null}else toast(t('instg'))}}
+addEventListener('hashchange',route);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+theme();if(!U)gate();route();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
