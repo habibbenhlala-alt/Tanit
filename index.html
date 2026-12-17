@@ -2,80 +2,514 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c32">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="TanIT — منصة تعليمية تونسية مجانية">
 <title>TanIT — نفهموا، نتعلموا، ونتقدموا مع بعضنا</title>
 <style>
-:root{--ink:#172923;--muted:#66756e;--paper:#f5f7f3;--white:#fff;--green:#145b45;--green2:#0e4033;--mint:#e6f0e9;--line:#dce5dd;--gold:#d5a94f;--shadow:0 12px 34px rgba(20,55,42,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 22px}.topbar{background:var(--green2);color:#fff}.topinner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.mark{width:34px;height:34px;border:1px solid #7da894;border-radius:10px;display:grid;place-items:center;color:#d9eadf;font-weight:900}.brand small{display:block;font-size:10px;font-weight:500;color:#c3d8cb;letter-spacing:1.2px}.top-actions{display:flex;align-items:center;gap:9px}.quiet{background:transparent;border:1px solid #6c9380;color:#fff;border-radius:8px;padding:7px 11px;font-size:13px}.hero{background:var(--green2);color:white;padding:42px 0 52px}.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center}.eyebrow{color:#b8d5c3;font-size:12px;letter-spacing:1.4px;font-weight:700}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.2;margin:12px 0 13px;max-width:650px}.hero p{color:#d0e0d6;max-width:570px;margin:0 0 23px}.search{display:flex;max-width:600px;background:white;border-radius:10px;padding:5px;gap:5px}.search input{min-width:0;flex:1;border:0;outline:0;padding:10px 13px;color:var(--ink);background:transparent}.search button,.primary{background:var(--green);color:white;border:0;border-radius:7px;padding:10px 17px;font-weight:700}.hero .search button{background:#c8dfcf;color:#153e30}.hero-note{border-right:1px solid #5e816f;padding:8px 22px;color:#c8dbcf}.hero-note strong{display:block;font-size:25px;color:#fff}.main{padding:34px 0 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.status{font-size:12px;color:var(--muted);background:#edf1ed;border-radius:20px;padding:5px 10px}.layout{display:grid;grid-template-columns:1fr 300px;gap:25px}.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.level{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:17px;text-align:right;transition:.15s;box-shadow:0 2px 8px rgba(20,55,42,.025)}.level:hover{border-color:#8eaf9b;transform:translateY(-1px)}.level .num{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.6px}.level h3{font-size:17px;margin:5px 0 2px}.level
-  p{font-size:12px;color:var(--muted);margin:0}.side{display:flex;flex-direction:column;gap:13px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}.panel h3{font-size:15px;margin:0 0 10px}.panel p{font-size:13px;color:var(--muted);margin:0}.panel button{margin-top:13px;width:100%;background:var(--mint);color:var(--green2);border:0;border-radius:8px;padding:9px;font-weight:700}.data-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid #edf1ed}.data-line:last-child{border:0}.results{margin-top:25px}.lesson-list{display:grid;gap:8px}.lesson-row{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 15px}.lesson-row strong{font-size:14px}.lesson-row small{display:block;color:var(--muted);font-size:11px}.open{border:0;background:var(--mint);color:var(--green);border-radius:7px;padding:7px 11px;font-weight:700;white-space:nowrap}.empty{border:1px dashed #b8c9bc;background:#fbfcfa;border-radius:11px;padding:22px;text-align:center;color:var(--muted);font-size:13px}.reader{display:none;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.reader.active{display:block}.reader h2{margin:0 0 12px}.reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px}.reader-actions{display:flex;gap:8px;flex-wrap:wrap}.reader-actions button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 12px;color:var(--green)}.footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}.hidden{display:none!important}body[dir=ltr]{direction:ltr}body[dir=ltr] .level,body[dir=ltr] .panel{text-align:left}body[dir=ltr] .hero-note{border-right:0;border-left:1px solid #5e816f}body[dir=ltr] .section-head{direction:ltr}
-@media(max-width:760px){.shell{padding:0 16px}.topinner{height:59px}.hero{padding:32px 0 38px}.hero-grid{grid-template-columns:1fr}.hero-note{display:none}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.levels{gap:9px}.level{padding:13px}.level h3{font-size:15px}.section-head{align-items:start;flex-direction:column}.status{align-self:flex-start}}
-@media(max-width:420px){.side{grid-template-columns:1fr}.search button{padding:9px 11px}.hero h1{font-size:29px}}
+:root{
+  color-scheme:dark;
+  --bg:#0b100d;--surface:#121a15;--surface2:#17231b;--ink:#edf5ef;
+  --muted:#91a398;--green:#39d98a;--green2:#145b45;--line:#293a30;
+  --gold:#d5b36a;--danger:#ef7777;--radius:18px;
+  --shadow:0 14px 40px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;padding-bottom:94px}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.shell{width:min(1120px,100% - 32px);margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(9,13,11,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:.2px}
+.mark{width:39px;height:39px;border:1px solid #397b5b;border-radius:13px;display:grid;place-items:center;color:var(--green);font-size:21px;font-weight:900;background:#10251a}
+.brand small{display:block;font-size:9px;font-weight:650;color:var(--muted);letter-spacing:1.3px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:39px;height:39px;border:1px solid var(--line);background:var(--surface);color:var(--green);border-radius:12px;display:grid;place-items:center}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.hero{padding:34px 0 25px;background:radial-gradient(ellipse at 90% 0%,rgba(39,133,83,.22),transparent 48%),linear-gradient(180deg,#10251a 0%,var(--bg) 100%);border-bottom:1px solid #1e3326}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center}
+.eyebrow{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.5px}
+.hero h1{font-size:clamp(28px,5vw,47px);line-height:1.2;margin:10px 0 12px;max-width:700px}
+.hero p{color:#b6c8bc;max-width:620px;margin:0 0 20px;font-size:14px}
+.hero-note{border:1px solid #315640;background:rgba(15,43,27,.65);border-radius:18px;padding:20px;color:#c8ddce}
+.hero-note strong{display:block;font-size:25px;color:var(--green);margin-bottom:4px}
+.searchbar{display:flex;gap:8px;max-width:650px;background:#f4f8f4;border:1px solid #d8e5da;border-radius:14px;padding:5px}
+.searchbar input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#172923;padding:10px 12px}
+.searchbar button,.primary{background:var(--green);color:#062113;border:0;border-radius:10px;padding:10px 16px;font-weight:850}
+main{padding-top:26px}
+.page{display:none;animation:fade .18s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 0 17px}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.pill{font-size:11px;color:var(--green);background:#10271a;border:1px solid #285239;border-radius:30px;padding:5px 10px;white-space:nowrap}
+.home-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.level{position:relative;overflow:hidden;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;color:var(--ink);transition:.18s;min-height:112px}
+.level:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(57,217,138,.055);left:-30px;bottom:-45px}
+.level:hover{border-color:#43835e;transform:translateY(-2px)}
+.level .num{font-size:10px;color:var(--green);font-weight:850;letter-spacing:1px}
+.level h3{font-size:17px;margin:5px 0 0}
+.level p{font-size:11px;color:var(--muted);margin:0}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px}
+.panel h3,.card h3{font-size:15px;margin:0 0 8px}
+.panel p,.card p{font-size:12px;color:var(--muted);margin:0}
+.panel button{margin-top:13px;width:100%}
+.soft-btn{background:#183324;color:var(--green);border:1px solid #2d563b;border-radius:10px;padding:9px 12px;font-weight:750}
+.data-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.data-line:last-child{border:0}
+.data-line strong{color:var(--green);font-variant-numeric:tabular-nums}
+.results{margin-top:25px}
+.lesson-list{display:grid;gap:9px}
+.lesson-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.lesson-row strong{font-size:13px;display:block}
+.lesson-row small{display:block;color:var(--muted);font-size:10px}
+.open{border:1px solid #2c593e;background:#173322;color:var(--green);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.empty{border:1px dashed #3b5143;background:#101812;border-radius:14px;padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.reader{display:none;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px}
+.reader.active{display:block}
+.reader h2{margin:10px 0}
+.reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;color:#dbe9df}
+.reader-actions{display:flex;gap:8px;flex-wrap:wrap}
+.reader-actions button{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:7px 12px;color:var(--green)}
+.progress-track{height:9px;background:#26352b;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress-fill{height:100%;background:var(--green);width:0%;border-radius:20px;transition:width .25s}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat strong{display:block;color:var(--green);font-size:27px}
+.stat span{font-size:11px;color:var(--muted)}
+.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#0c130f;color:var(--ink);margin:7px 0 12px}
+.field::placeholder{color:#708177}
+.stack{display:grid;gap:10px}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+.profile-avatar{width:68px;height:68px;border-radius:22px;background:#173c28;border:1px solid #39764f;color:var(--green);display:grid;place-items:center;font-size:28px;margin-bottom:12px}
+
+.bottom-nav{
+ position:fixed;left:0;right:0;bottom:0;z-index:1000;
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:3px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+ background:rgba(7,12,9,.97);
+ border-top:1px solid rgba(79,125,94,.28);
+ box-shadow:0 -12px 35px rgba(0,0,0,.30);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.nav-item{
+ position:relative;min-width:0;min-height:57px;padding:6px 2px 5px;
+ border:0;border-radius:13px;background:transparent;color:#83958a;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:5px;font-size:10px;font-weight:650;letter-spacing:0;
+ transition:color .2s ease,background .2s ease,transform .2s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.nav-item svg{width:23px;height:23px;display:block;overflow:visible;
+ stroke:currentColor;fill:none;stroke-width:1.75;
+ stroke-linecap:round;stroke-linejoin:round;
+ transition:transform .2s ease,stroke-width .2s ease}
+.nav-item .nav-label{white-space:nowrap;line-height:1.1}
+.nav-item.active{
+ color:#48e395;
+ background:linear-gradient(180deg,rgba(57,217,138,.13),rgba(57,217,138,.035));
+}
+.nav-item.active:before{
+ content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+ width:24px;height:3px;border-radius:0 0 5px 5px;background:#48e395;
+ box-shadow:0 0 12px rgba(72,227,149,.55);
+}
+.nav-item.active svg{stroke-width:2.15;transform:translateY(-1px)}
+.nav-item:active{transform:scale(.96)}
+.nav-item:focus-visible{outline:2px solid #48e395;outline-offset:-2px}
+@media(min-width:761px){
+ .bottom-nav{
+  left:50%;right:auto;transform:translateX(-50%);
+  width:min(570px,calc(100% - 32px));bottom:14px;
+  border:1px solid rgba(79,125,94,.38);border-radius:19px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+ }
+ body{padding-bottom:110px}
+}
+@media(max-width:420px){
+ .bottom-nav{padding-inline:5px;gap:1px}
+ .nav-item{font-size:9px;min-height:55px}
+ .nav-item svg{width:22px;height:22px}
+}
+.footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0;color:var(--muted);font-size:11px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:1200;background:#e8f5eb;color:#123c26;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:750;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}
+.toast.show{display:block}
+.hidden{display:none!important}
+body[dir=ltr] .level{text-align:left}
+body[dir=ltr] .section-head{direction:ltr}
+@media(max-width:760px){
+ .shell{width:min(100% - 28px,600px)}
+ .topinner{height:61px}
+ .hero{padding:27px 0 22px}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-note{display:none}
+ .home-layout{grid-template-columns:1fr}
+ .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side .panel:last-child{grid-column:1/-1}
+ .levels{gap:9px}
+ .level{padding:13px;min-height:100px}
+ .level h3{font-size:15px}
+ .section-head{align-items:start}
+}
+@media(max-width:420px){
+ .side{grid-template-columns:1fr}
+ .side .panel:last-child{grid-column:auto}
+ .hero h1{font-size:29px}
+ .searchbar button{padding:9px 12px}
+ .nav-item{font-size:9px}
+ .nav-item svg{width:21px;height:21px}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="shell topinner">
+<header class="topbar">
+ <div class="shell topinner">
   <div class="brand"><div class="mark">T</div><div>TanIT<small>APPRENDRE AUTREMENT</small></div></div>
-  <div class="top-actions"><button class="quiet" id="langBtn">Français</button><button class="quiet" id="themeBtn" aria-label="تغيير المظهر">◐</button></div>
-</div></header>
-<section class="hero"><div class="shell hero-grid">
-  <div><div class="eyebrow" data-ar="منصة تعليمية تونسية" data-fr="PLATEFORME ÉDUCATIVE TUNISIENNE">منصة تعليمية تونسية</div>
-    <h1 data-ar="نفهموا، نتعلموا، ونتقدموا مع بعضنا 🇹🇳" data-fr="Comprendre, apprendre et avancer ensemble 🇹🇳">نفهموا، نتعلموا، ونتقدموا مع بعضنا 🇹🇳</h1>
-    <p data-ar="دروس واضحة بالفرنسية، مع تفسير مبسّط بالعربية. تعلّم على راحتك، خطوة بخطوة." data-fr="Des cours clairs en français, accompagnés d’explications simples en arabe. Apprenez à votre rythme.">دروس واضحة بالفرنسية، مع تفسير مبسّط بالعربية. تعلّم على راحتك، خطوة بخطوة.</p>
-    <div class="search"><input id="searchInput" type="search" placeholder="فتّش على درس أو كلمة..." aria-label="بحث"><button id="searchBtn">بحث</button></div>
+  <div class="top-actions">
+   <button class="icon-btn" id="langBtn" aria-label="تغيير اللغة" title="تغيير اللغة"><span style="font-size:11px;font-weight:800">FR</span></button>
+   <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر" title="تغيير المظهر">
+    <svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <div class="shell hero-grid">
+  <div>
+   <div class="eyebrow" data-ar="منصة تعليمية تونسية" data-fr="PLATEFORME ÉDUCATIVE TUNISIENNE">منصة تعليمية تونسية</div>
+   <h1 data-ar="نفهموا، نتعلموا، ونتقدموا مع بعضنا 🇹🇳" data-fr="Comprendre, apprendre et avancer ensemble 🇹🇳">نفهموا، نتعلموا، ونتقدموا مع بعضنا 🇹🇳</h1>
+   <p data-ar="دروس واضحة بالفرنسية، مع تفسير مبسّط بالعربية. تعلّم على راحتك، خطوة بخطوة." data-fr="Des cours clairs en français, accompagnés d’explications simples en arabe. Apprenez à votre rythme.">دروس واضحة بالفرنسية، مع تفسير مبسّط بالعربية. تعلّم على راحتك، خطوة بخطوة.</p>
+   <div class="searchbar"><input id="searchInput" type="search" placeholder="فتّش على درس أو كلمة..." aria-label="بحث"><button id="searchBtn">بحث</button></div>
   </div>
   <div class="hero-note"><strong>TanIT</strong><span data-ar="المعرفة حقّ للجميع." data-fr="Le savoir est un droit pour tous.">المعرفة حقّ للجميع.</span></div>
-</div></section>
-<main class="shell main">
-  <div class="section-head"><div><h2 data-ar="اختار مستواك" data-fr="Choisissez votre niveau">اختار مستواك</h2><p data-ar="المحتوى يظهر حسب الملفات الموجودة في المشروع." data-fr="Le contenu est chargé depuis les fichiers du projet.">المحتوى يظهر حسب الملفات الموجودة في المشروع.</p></div><span class="status" id="loadStatus">جاري البحث عن المحتوى…</span></div>
-  <div class="layout">
-    <section><div class="levels" id="levels">
-      <button class="level" data-level="7ème"><span class="num">COLLÈGE</span><h3>السابعة أساسي</h3><p>7ème année</p></button>
-      <button class="level" data-level="8ème"><spanclass="num">COLLÈGE</span><h3>الثامنة أساسي</h3><p>8ème année</p></button>
-      <button class="level" data-level="9ème"><span class="num">COLLÈGE</span><h3>التاسعة أساسي</h3><p>9ème année</p></button>
-      <button class="level" data-level="1ère"><span class="num">LYCÉE</span><h3>الأولى ثانوي</h3><p>1ère année secondaire</p></button>
-    </div>
-    <div class="results"><div class="section-head"><div><h2 id="listTitle">الدروس</h2><p id="listSub">اختار مستوى أو استعمل البحث.</p></div></div><div id="lessonList" class="lesson-list"><div class="empty">لم يتم تحميل ملفات الدروس بعد. تأكّد أن ملفات JSON موجودة بجانب هذا الملف.</div></div></div>
-    <article class="reader" id="reader"><div class="reader-actions"><button id="backBtn">← رجوع</button></div><h2 id="readerTitle"></h2><pre id="readerBody"></pre></article>
-    </section>
-    <aside class="side">
-      <div class="panel"><h3 data-ar="قاموس المصطلحات" data-fr="Lexique">قاموس المصطلحات</h3><p data-ar="ابحث عن معنى المصطلحات العلمية والفرنسية." data-fr="Retrouvez la signification des termes scientifiques et français.">ابحث عن معنى المصطلحات العلمية والفرنسية.</p><button id="dictBtn">افتح القاموس</button></div>
-      <div class="panel"><h3 data-ar="تقدّمك" data-fr="Votre progression">تقدّمك</h3><div class="data-line"><span data-ar="الدروس المفتوحة" data-fr="Cours consultés">الدروس المفتوحة</span><strong id="visited">0</strong></div><div class="data-line"><span data-ar="المفضّلة" data-fr="Favoris">المفضّلة</span><strong id="favCount">0</strong></div><p style="margin-top:9px" data-ar="يُحفظ التقدّم على هذا الجهاز." data-fr="La progression est enregistrée sur cet appareil.">يُحفظ التقدّم على هذا الجهاز.</p></div>
-      <div class="panel"><h3 data-ar="حول TanIT" data-fr="À propos de TanIT">حول TanIT</h3><p data-ar="مبادرة تعليمية تونسية مجانية، هدفها تبسيط المعرفة وجعلها أقرب لكل تلميذ." data-fr="Une initiative éducative tunisienne gratuite qui rend le savoir plus accessible.">مبادرة تعليمية تونسية مجانية، هدفها تبسيط المعرفة وجعلها أقرب لكل تلميذ.</p></div>
-    </aside>
+ </div>
+</section>
+
+<main class="shell">
+ <section class="page active" id="page-home">
+  <div class="section-head">
+   <div><h2 data-ar="اختار مستواك" data-fr="Choisissez votre niveau">اختار مستواك</h2><p data-ar="ابدأ من مستواك واكتشف الدروس المتاحة." data-fr="Choisissez votre niveau et découvrez les cours disponibles.">ابدأ من مستواك واكتشف الدروس المتاحة.</p></div>
+   <span class="pill" id="loadStatus">جاري تحميل المحتوى…</span>
   </div>
+  <div class="home-layout">
+   <section>
+    <div class="levels" id="levels">
+     <button class="level" data-level="7ème"><span class="num">COLLÈGE</span><h3>السابعة أساسي</h3><p>7ème année</p></button>
+     <button class="level" data-level="8ème"><span class="num">COLLÈGE</span><h3>الثامنة أساسي</h3><p>8ème année</p></button>
+     <button class="level" data-level="9ème"><span class="num">COLLÈGE</span><h3>التاسعة أساسي</h3><p>9ème année</p></button>
+     <button class="level" data-level="1ère"><span class="num">LYCÉE</span><h3>الأولى ثانوي</h3><p>1ère année secondaire</p></button>
+    </div>
+    <div class="results">
+     <div class="section-head"><div><h2 id="listTitle">الدروس</h2><p id="listSub">اختار مستوى أو استعمل البحث.</p></div></div>
+     <div id="lessonList" class="lesson-list"><div class="empty">جاري البحث عن ملفات الدروس…</div></div>
+    </div>
+    <article class="reader" id="reader">
+     <div class="reader-actions"><button id="backBtn">← رجوع</button><button id="favBtn">☆ أضف للمفضّلة</button><button id="completeBtn">✓ أكملت الدرس</button></div>
+     <h2 id="readerTitle"></h2><pre id="readerBody"></pre>
+    </article>
+   </section>
+   <aside class="side">
+    <div class="panel"><h3 data-ar="قاموس المصطلحات" data-fr="Lexique">قاموس المصطلحات</h3><p data-ar="ابحث عن معنى المصطلحات العلمية والفرنسية." data-fr="Retrouvez la signification des termes scientifiques et français.">ابحث عن معنى المصطلحات العلمية والفرنسية.</p><button class="soft-btn" id="dictBtn">افتح القاموس</button></div>
+    <div class="panel"><h3 data-ar="تقدّمك" data-fr="Votre progression">تقدّمك</h3><div class="data-line"><span>الدروس المفتوحة</span><strong id="visited">0</strong></div><div class="data-line"><span>المفضّلة</span><strong id="favCount">0</strong></div><div class="data-line"><span>المكتملة</span><strong id="completedCount">0</strong></div></div>
+    <div class="panel"><h3>حول TanIT</h3><p>مبادرة تعليمية تونسية مجانية، هدفها تبسيط المعرفة وجعلها أقرب لكل تلميذ.</p></div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="page" id="page-chat">
+  <div class="section-head"><div><h2>الحوار</h2><p>مساحة للنقاش وتبادل المعرفة بين التلاميذ.</p></div><span class="pill">قريباً</span></div>
+  <div class="card">
+   <h3>مجتمع TanIT</h3>
+   <p>فضاء الحوار الحقيقي يحتاج حسابات مستخدمين وقاعدة بيانات وصلاحيات حماية. الواجهة الحالية لا ترسل رسائل ولا تعرض محادثات وهمية.</p>
+   <p class="note">عند ربط خدمة الحسابات وقاعدة البيانات، يمكن تفعيل المنشورات والردود والإبلاغ عن المحتوى.</p>
+  </div>
+ </section>
+
+ <section class="page" id="page-search">
+  <div class="section-head"><div><h2>البحث</h2><p>ابحث في الدروس والمصطلحات. بحث الحسابات يتطلب نظام مستخدمين.</p></div></div>
+  <div class="card">
+   <h3>البحث في دروس TanIT</h3>
+   <input class="field" id="globalSearch" placeholder="عنوان درس أو كلمة من المحتوى…">
+   <button class="primary" id="globalSearchBtn">بحث في الدروس</button>
+   <div id="globalSearchInfo" class="note"></div>
+  </div>
+  <div class="card">
+   <h3>البحث عن حسابات</h3>
+   <input class="field" id="accountSearch" placeholder="اسم المستخدم">
+   <p>البحث عن حسابات أشخاص آخرين غير متاح قبل إنشاء نظام حسابات وربطه بقاعدة بيانات.</p>
+  </div>
+  <div class="card">
+   <h3>قاموس TanIT</h3>
+   <input class="field" id="dictSearch" placeholder="اكتب مصطلحاً للبحث في القاموس…">
+   <button class="soft-btn" id="dictSearchBtn">ابحث في القاموس</button>
+   <div id="dictResult" class="note" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-progress">
+  <div class="section-head"><div><h2>تقدّمي</h2><p>تابع نشاطك التعليمي على هذا الجهاز.</p></div></div>
+  <div class="stat-grid">
+   <div class="stat"><strong id="progressVisited">0</strong><span>دروس فتحتها</span></div>
+   <div class="stat"><strong id="progressCompleted">0</strong><span>دروس أكملتها</span></div>
+   <div class="stat"><strong id="progressFavorites">0</strong><span>دروس مفضّلة</span></div>
+   <div class="stat"><strong id="progressTotal">0</strong><span>دروس محمّلة</span></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>تقدّمك في الدروس</h3><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><p id="progressText">لم تسجّل أي درس مكتمل بعد.</p></div>
+ </section>
+
+ <section class="page" id="page-account">
+  <div class="section-head"><div><h2>حسابي</h2><p>إعدادات ملفك على هذا الجهاز.</p></div></div>
+  <div class="card">
+   <div class="profile-avatar"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+   <h3>الملف الشخصي</h3>
+   <label for="profileName" class="note">اسم العرض</label>
+   <input class="field" id="profileName" placeholder="اكتب اسم العرض">
+   <button class="primary" id="saveProfile">حفظ الاسم</button>
+   <p id="profileMessage" class="note" aria-live="polite">الاسم يُحفظ محلياً على هذا الجهاز فقط، وليس حساباً عاماً.</p>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>عن المنصة</h3><p>TanIT — منصة تعليمية تونسية مجانية.</p></div>
+ </section>
 </main>
+
 <footer class="footer"><div class="shell">TanIT · تونس 🇹🇳 <span style="float:left">نفهموا، نتعلموا، ونتقدموا مع بعضنا</span></div></footer>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+ <button class="nav-item active" data-page="home" aria-label="الرئيسية" aria-current="page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-10"/><path d="M9.2 20.5v-6.7h5.6v6.7"/></svg>
+  <span class="nav-label">الرئيسية</span>
+ </button>
+ <button class="nav-item" data-page="chat" aria-label="الحوار">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.4a7.8 7.8 0 0 1-8.1 7.5 8.5 8.5 0 0 1-3.6-.8L3.5 20l1.4-4.3a7.2 7.2 0 0 1-1-3.8 7.8 7.8 0 0 1 8.2-7.4 7.8 7.8 0 0 1 8.1 6.9Z"/><path d="M8.3 11.8h.1m3.5 0h.1m3.5 0h.1"/></svg>
+  <span class="nav-label">الحوار</span>
+ </button>
+ <button class="nav-item" data-page="search" aria-label="البحث">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+  <span class="nav-label">البحث</span>
+ </button>
+ <button class="nav-item" data-page="progress" aria-label="تقدّمي">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 16v-4"/><path d="M12 16V7.5"/><path d="M17.5 16V4.5"/></svg>
+  <span class="nav-label">تقدّمي</span>
+ </button>
+ <button class="nav-item" data-page="account" aria-label="حسابي">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/><path d="M18.2 5.3h2.3m-1.15-1.15v2.3"/></svg>
+  <span class="nav-label">حسابي</span>
+ </button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const state={lang:'ar',lessons:[],dictionary:null,visited:new Set(JSON.parse(localStorage.getItem('tanit-visited')||'[]')),favorites:new Set(JSON.parse(localStorage.getItem('tanit-fav')||'[]'))};
+'use strict';
 const $=s=>document.querySelector(s);
-const setStatus=t=>$('#loadStatus').textContent=t;
+const state={
+ lang:'ar',lessons:[],dictionary:null,current:null,
+ visited:new Set(readSet('tanit-visited')),
+ favorites:new Set(readSet('tanit-fav')),
+ completed:new Set(readSet('tanit-completed'))
+};
+function readSet(key){try{const x=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function persistSet(key,set){try{localStorage.setItem(key,JSON.stringify([...set]))}catch(e){}}
 function label(ar,fr){return state.lang==='ar'?ar:fr}
-function textOf(v){if(v==null)return '';if(typeof v==='string'||typeof v==='number')return String(v);if(Array.isArray(v))return v.map(textOf).filter(Boolean).join('\n\n');if(typeof v==='object'){let parts=[];for(const [k,x] of Object.entries(v)){if(x==null||typeof x==='boolean')continue;let s=textOf(x);if(s)parts.push((/title|name|titre/i.test(k)?'':k+': ')+s)}return parts.join('\n')}return ''}
-function findTitle(o,fallback){if(!o||typeof o!=='object')return fallback;for(const k of ['title','name','titre','lesson_title','عنوان','nom'])if(typeof o[k]==='string')return o[k];return fallback}
-function normalizeLessons(data,filename){let arr=Array.isArray(data)?data:(data&&Array.isArray(data.lessons)?data.lessons:(data&&Array.isArray(data.courses)?data.courses:[data]));return arr.filter(x=>x&&typeof x==='object').map((x,i)=>({id:filename+'-'+i,title:findTitle(x,filename.replace('.json','')),raw:x,level:(x.level||x.niveau||x.grade||''),subject:(x.subject||x.matiere||'')}))}
-async function loadJson(path){try{let r=await fetch(path,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+function showToast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
+function setStatus(message){$('#loadStatus').textContent=message}
+function textOf(v){
+ if(v==null)return '';
+ if(typeof v==='string'||typeof v==='number')return String(v);
+ if(Array.isArray(v))return v.map(textOf).filter(Boolean).join('\n\n');
+ if(typeof v==='object'){
+  const out=[];
+  for(const [k,x] of Object.entries(v)){
+   if(x==null||typeof x==='boolean')continue;
+   const value=textOf(x);
+   if(value)out.push((/title|name|titre|nom/i.test(k)?'':k+': ')+value);
+  }
+  return out.join('\n');
+ }
+ return '';
+}
+function findTitle(o,fallback){
+ if(!o||typeof o!=='object')return fallback;
+ for(const k of ['title','name','titre','lesson_title','عنوان','nom'])if(typeof o[k]==='string')return o[k];
+ return fallback;
+}
+function normalizeLessons(data,filename){
+ let arr=Array.isArray(data)?data:(data&&Array.isArray(data.lessons)?data.lessons:(data&&Array.isArray(data.courses)?data.courses:[data]));
+ return arr.filter(x=>x&&typeof x==='object').map((x,i)=>({
+  id:filename+'-'+i,title:findTitle(x,filename.replace('.json','')),raw:x,
+  level:String(x.level||x.niveau||x.grade||''),subject:String(x.subject||x.matiere||'')
+ }));
+}
+async function loadJson(path){
+ try{const r=await fetch('./'+path,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}
+}
 async function boot(){
- let files=['content.json','dictionary.json','lesson-svt1-1.json','lesson-svt1-2.json','lesson-svt1-3.json','lesson-svt1-4.json','lesson-svt1-5.json','lesson-svt1-6.json','lesson-svt1-7.json','lesson-svt1-8.json','lesson-svt1-9.json','lesson-svt1-10.json'];
- let results=await Promise.all(files.map(loadJson));
- if(results[1])state.dictionary=results[1];
- results.forEach((d,i)=>{if(!d)return;if(i===0)state.lessons.push(...normalizeLessons(d,files[i]));else if(i>1)state.lessons.push(...normalizeLessons(d,files[i]))});
- // Try a directory-independent content list: content.json may contain lesson references or metadata.
- if(results[0]&&state.lessons.length===0)state.lessons.push(...normalizeLessons(results[0],'content.json'));
- if(state.lessons.length){setStatus(state.lessons.length+' '+label('درس/دروس محمّلة','cours chargés'));renderLessons(state.lessons)}
- else setStatus(label('لم يتم العثور على ملفات JSON','Aucun fichier JSON détecté'));
+ const files=['content.json','dictionary.json',...Array.from({length:10},(_,i)=>`lesson-svt1-${i+1}.json`)];
+ const results=await Promise.all(files.map(loadJson));
+ state.dictionary=results[1];
+ results.forEach((data,i)=>{
+  if(!data)return;
+  if(i===0){
+   const normalized=normalizeLessons(data,files[i]);
+   state.lessons.push(...normalized);
+  }else if(i>1){
+   state.lessons.push(...normalizeLessons(data,files[i]));
+  }
+ });
+ // Avoid duplicate IDs if content.json references the same lessons.
+ const seen=new Set();
+ state.lessons=state.lessons.filter(item=>!seen.has(item.id)&&seen.add(item.id));
+ if(state.lessons.length){
+  setStatus(state.lessons.length+' '+label('درس محمّل','cours chargés'));
+  renderLessons(state.lessons);
+ }else{
+  setStatus(label('تعذّر تحميل الدروس','Contenu indisponible'));
+  $('#lessonList').innerHTML='<div class="empty">لم يتم العثور على ملفات JSON. تأكّد من وجود content.json وملفات الدروس في نفس مجلد index.html.</div>';
+ }
  updateProgress();
 }
-function renderLessons(items){let box=$('#lessonList');box.innerHTML='';if(!items.length){box.innerHTML='<div class="empty">'+label('ما لقيناش نتائج.','Aucun résultat.')+'</div>';return}
- items.forEach(item=>{let row=document.createElement('div');row.className='lesson-row';let info=document.createElement('div');let strong=document.createElement('strong');strong.textContent=item.title;let small=document.createElement('small');small.textContent=[item.level,item.subject].filter(Boolean).join(' · ')||'TanIT';info.append(strong,small);let btn=document.createElement('button');btn.className='open';btn.textContent=label('افتح الدرس','Ouvrir');btn.onclick=()=>openLesson(item);row.append(info,btn);box.append(row)})}
-function openLesson(item){$('#reader').classList.add('active');$('#readerTitle').textContent=item.title;$('#readerBody').textContent=textOf(item.raw);$('#reader').scrollIntoView({behavior:'smooth',block:'start'});state.visited.add(item.id);localStorage.setItem('tanit-visited',JSON.stringify([...state.visited]));updateProgress()}
-function updateProgress(){$('#visited').textContent=state.visited.size;$('#favCount').textContent=state.favorites.size}
-document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{let key=b.dataset.level;let found=state.lessons.filter(x=>(x.level||'').toLowerCase().includes(key.toLowerCase()));$('#listTitle').textContent=b.querySelector('h3').textContent;$('#listSub').textContent=label('الدروس المتاحة في هذا المستوى','Cours disponibles pour ce niveau');renderLessons(found.length?found:state.lessons)}));
-$('#searchBtn').onclick=()=>{let q=$('#searchInput').value.trim().toLowerCase();renderLessons(state.lessons.filter(x=>(x.title+' '+textOf(x.raw)).toLowerCase().includes(q)))};$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
+function renderLessons(items){
+ const box=$('#lessonList');box.innerHTML='';
+ if(!items.length){box.innerHTML='<div class="empty">ما لقيناش نتائج مطابقة.</div>';return}
+ items.forEach(item=>{
+  const row=document.createElement('div');row.className='lesson-row';
+  const info=document.createElement('div');
+  const strong=document.createElement('strong');strong.textContent=item.title;
+  const small=document.createElement('small');small.textContent=[item.level,item.subject].filter(Boolean).join(' · ')||'TanIT';
+  info.append(strong,small);
+  const btn=document.createElement('button');btn.className='open';btn.textContent='افتح الدرس';btn.onclick=()=>openLesson(item);
+  row.append(info,btn);box.append(row);
+ });
+}
+function openLesson(item){
+ state.current=item;
+ $('#reader').classList.add('active');
+ $('#readerTitle').textContent=item.title;
+ $('#readerBody').textContent=textOf(item.raw)||'لا يوجد نص قابل للعرض في بنية هذا الملف.';
+ $('#favBtn').textContent=state.favorites.has(item.id)?'★ في المفضّلة':'☆ أضف للمفضّلة';
+ $('#completeBtn').textContent=state.completed.has(item.id)?'✓ مكتمل':'✓ أكملت الدرس';
+ $('#reader').scrollIntoView({behavior:'smooth',block:'start'});
+ state.visited.add(item.id);persistSet('tanit-visited',state.visited);updateProgress();
+}
+function updateProgress(){
+ const visited=state.visited.size,fav=state.favorites.size,completed=state.completed.size,total=state.lessons.length;
+ $('#visited').textContent=visited;$('#favCount').textContent=fav;$('#completedCount').textContent=completed;
+ $('#progressVisited').textContent=visited;$('#progressFavorites').textContent=fav;
+ $('#progressCompleted').textContent=completed;$('#progressTotal').textContent=total;
+ const percent=total?Math.min(100,Math.round(completed/total*100)):0;
+ $('#progressFill').style.width=percent+'%';
+ $('#progressText').textContent=total?`أكملت ${completed} من ${total} درس (${percent}%).`:'سيظهر تقدّمك بعد تحميل الدروس.';
+}
+function showPage(page){
+ document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));
+ document.querySelectorAll('.nav-item').forEach(el=>{
+  const active=el.dataset.page===page;
+  el.classList.toggle('active',active);
+  if(active) el.setAttribute('aria-current','page');
+  else el.removeAttribute('aria-current');
+ });
+ $('#hero').classList.toggle('hidden',page!=='home');
+ if(page==='progress')updateProgress();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
+document.querySelectorAll('.level').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.level.toLowerCase();
+ const found=state.lessons.filter(x=>(x.level||'').toLowerCase().includes(key));
+ $('#listTitle').textContent=btn.querySelector('h3').textContent;
+ $('#listSub').textContent='الدروس المتاحة في هذا المستوى';
+ renderLessons(found.length?found:state.lessons);
+ document.querySelector('.results').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+function runLessonSearch(query){
+ const q=query.trim().toLowerCase();
+ if(!q){renderLessons(state.lessons);return}
+ renderLessons(state.lessons.filter(x=>(x.title+' '+x.level+' '+x.subject+' '+textOf(x.raw)).toLowerCase().includes(q)));
+ $('#listTitle').textContent='نتائج البحث';
+ $('#listSub').textContent='نتائج مطابقة لعبارة: '+query;
+}
+$('#searchBtn').onclick=()=>runLessonSearch($('#searchInput').value);
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
+$('#globalSearchBtn').onclick=()=>{
+ const q=$('#globalSearch').value.trim();
+ showPage('home');$('#searchInput').value=q;runLessonSearch(q);
+};
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('#globalSearchBtn').click()});
 $('#backBtn').onclick=()=>$('#reader').classList.remove('active');
-$('#dictBtn').onclick=()=>{if(!state.dictionary){alert(label('ملف القاموس dictionary.json غير موجود أو لم يتم تحميله.','Le fichier dictionary.json est introuvable ou n’a pas été chargé.'));return}let term=prompt(label('اكتب المصطلح الذي تبحث عنه:','Saisissez le terme à rechercher :'));if(!term)return;let raw=state.dictionary;let found=null;if(Array.isArray(raw)){found=raw.find(x=>JSON.stringify(x).toLowerCase().includes(term.toLowerCase()))}else if(typeof raw==='object'){found=raw[term]||Object.entries(raw).find(([k,v])=>k.toLowerCase().includes(term.toLowerCase())||JSON.stringify(v).toLowerCase().includes(term.toLowerCase()))?.[1]}alert(found?textOf(found):label('المصطلح غير موجود في القاموس.','Terme introuvable dans le lexique.'))};
-$('#langBtn').onclick=()=>{state.lang=state.lang==='ar'?'fr':'ar';document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[state.lang]);$('#langBtn').textContent=state.lang==='ar'?'Français':'العربية';$('#searchInput').placeholder=label('فتّش على درس أو كلمة...','Rechercher un cours ou un mot…');$('#searchBtn').textContent=label('بحث','Rechercher');$('#backBtn').textContent=label('← رجوع','← Retour');renderLessons(state.lessons)};
-$('#themeBtn').onclick=()=>{let dark=document.body.dataset.theme!=='dark';document.body.dataset.theme=dark?'dark':'';if(dark){document.documentElement.style.setProperty('--paper','#101a16');document.documentElement.style.setProperty('--ink','#edf4ef');document.documentElement.style.setProperty('--white','#192720');document.documentElement.style.setProperty('--line','#304238');document.querySelectorAll('.panel,.level,.lesson-row,.reader').forEach(x=>x.style.background='#192720')}else location.reload()};
+$('#favBtn').onclick=()=>{
+ if(!state.current)return;
+ const id=state.current.id; if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);
+ persistSet('tanit-fav',state.favorites);
+ $('#favBtn').textContent=state.favorites.has(id)?'★ في المفضّلة':'☆ أضف للمفضّلة';
+ updateProgress();showToast('تم تحديث المفضّلة');
+};
+$('#completeBtn').onclick=()=>{
+ if(!state.current)return;
+ state.completed.add(state.current.id);persistSet('tanit-completed',state.completed);
+ $('#completeBtn').textContent='✓ مكتمل';updateProgress();showToast('تم تسجيل إكمال الدرس');
+};
+function searchDictionary(term){
+ const q=term.trim().toLowerCase();if(!q)return null;
+ const raw=state.dictionary;if(!raw)return null;
+ if(Array.isArray(raw)){
+  return raw.find(x=>JSON.stringify(x).toLowerCase().includes(q))||null;
+ }
+ if(typeof raw==='object'){
+  const exact=Object.entries(raw).find(([k])=>k.toLowerCase()===q);
+  if(exact)return {[exact[0]]:exact[1]};
+  const match=Object.entries(raw).find(([k,v])=>k.toLowerCase().includes(q)||JSON.stringify(v).toLowerCase().includes(q));
+  return match?{[match[0]]:match[1]}:null;
+ }
+ return null;
+}
+function showDictionaryResult(){
+ const term=$('#dictSearch').value;
+ const found=searchDictionary(term);
+ $('#dictResult').textContent=!state.dictionary?'ملف dictionary.json غير محمّل.':found?textOf(found):'المصطلح غير موجود في القاموس.';
+}
+$('#dictSearchBtn').onclick=showDictionaryResult;
+$('#dictSearch').addEventListener('keydown',e=>{if(e.key==='Enter')showDictionaryResult()});
+$('#dictBtn').onclick=()=>{showPage('search');$('#dictSearch').focus()};
+$('#langBtn').onclick=()=>{
+ state.lang=state.lang==='ar'?'fr':'ar';
+ document.documentElement.lang=state.lang;
+ document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+ $('#langBtn').innerHTML=state.lang==='ar'?'<span style="font-size:11px;font-weight:800">FR</span>':'<span style="font-size:11px;font-weight:800">AR</span>';
+ document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[state.lang]);
+ $('#searchInput').placeholder=label('فتّش على درس أو كلمة...','Rechercher un cours ou un mot…');
+ $('#searchBtn').textContent=label('بحث','Rechercher');
+ renderLessons(state.lessons);
+};
+$('#themeBtn').onclick=()=>{
+ const dark=document.body.dataset.theme!=='light';
+ if(dark){
+  document.body.dataset.theme='light';
+  document.documentElement.style.colorScheme='light';
+  const light={bg:'#f3f7f3',surface:'#ffffff',surface2:'#e8f0ea',ink:'#172923',muted:'#66756e',line:'#dce5dd'};
+  Object.entries(light).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+  document.querySelector('.bottom-nav').style.background='rgba(255,255,255,.97)';
+  document.querySelector('.bottom-nav').style.borderTopColor='#dce5dd';
+ }else{
+  document.body.dataset.theme='dark';
+  document.documentElement.style.colorScheme='dark';
+  const darkVars={bg:'#0b100d',surface:'#121a15',surface2:'#17231b',ink:'#edf5ef',muted:'#91a398',line:'#293a30'};
+  Object.entries(darkVars).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+  document.querySelector('.bottom-nav').style.background='rgba(7,11,9,.97)';
+  document.querySelector('.bottom-nav').style.borderTopColor='#26372e';
+ }
+};
+$('#profileName').value=localStorage.getItem('tanit-profile-name')||'';
+$('#saveProfile').onclick=()=>{
+ const name=$('#profileName').value.trim();
+ if(!name){$('#profileMessage').textContent='اكتب اسم العرض أولاً.';return}
+ try{localStorage.setItem('tanit-profile-name',name);$('#profileMessage').textContent='تم حفظ الاسم على هذا الجهاز.';showToast('تم حفظ الاسم')}catch(e){$('#profileMessage').textContent='تعذّر الحفظ في هذا المتصفح.'}
+};
 boot();
 </script>
-</body></html>
+</body>
+</html>
