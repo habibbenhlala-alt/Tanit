@@ -1348,6 +1348,33 @@ function renderQuizCheckpoint(finalStage=false){
   });
 }
 
+/* ==================================================
+   CARD NAVIGATION — RESTORE MISSING CONTROLS
+================================================== */
+function nextCard(){
+  if(APP.cardIndex >= APP.cards.length - 1){
+    if(APP.quizzes.length){
+      renderQuizCheckpoint(true);
+    }else{
+      finishLesson();
+    }
+    return;
+  }
+
+  APP.cardIndex++;
+  renderCardStack();
+}
+
+function previousCard(){
+  if(APP.cardIndex <= 0)return;
+
+  APP.cardIndex--;
+  renderCardStack();
+}
+
+$('#nextCard').addEventListener('click',nextCard);
+$('#previousCard').addEventListener('click',previousCard);
+
 /* لا يمكن تجاوز سؤال نقطة التثبيت دون الإجابة */
 const originalNextCard=nextCard;
 nextCard=function(){
