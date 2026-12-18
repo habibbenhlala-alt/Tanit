@@ -1165,26 +1165,47 @@ function renderCardStack(){
     return;
   }
 
-  visible.reverse().forEach((card,reverseIndex)=>{
-    const realIndex=start+(visible.length-1-reverseIndex);
+  visible.forEach((card,index)=>{
+    const realIndex=start+index;
     const element=document.createElement('article');
-    element.className='study-card';
-    element.style.zIndex=String(reverseIndex+1);
 
-    if(realIndex===start)element.classList.add('top-card');
+    element.className='study-card';
+    element.style.zIndex=String(10-index);
+
+    if(index===0){
+      element.classList.add('top-card');
+    }
 
     element.innerHTML=`
-      <div class="card-number">TANIT · CARD ${realIndex+1}/${APP.cards.length}</div>
-      <div class="card-french" lang="fr">${safeText(card.fr)}</div>
-      <div class="card-arabic">${safeText(card.ar)}</div>
-      ${card.tip?`<div class="card-tip">معلومة: ${safeText(card.tip)}</div>`:''}
-      ${card.img?`<img src="${safeText(card.img)}" alt="" style="max-width:100%;max-height:120px;object-fit:contain;margin-top:12px;border-radius:12px">`:''}
-      <div class="stack-hint">اضغط للانتقال إلى البطاقة التالية</div>`;
+      <div class="card-number">
+        TANIT · CARD ${realIndex+1}/${APP.cards.length}
+      </div>
 
-    if(realIndex===start){
+      <div class="card-french" lang="fr">
+        ${safeText(card.fr)}
+      </div>
+
+      <div class="card-arabic">
+        ${safeText(card.ar)}
+      </div>
+
+      ${card.tip?`
+        <div class="card-tip">
+          معلومة: ${safeText(card.tip)}
+        </div>`:''}
+
+      ${card.img?`
+        <img src="${safeText(card.img)}"
+          alt=""
+          style="max-width:100%;max-height:120px;object-fit:contain;margin-top:12px;border-radius:12px">
+      `:''}
+    `;
+
+    if(index===0){
       element.addEventListener('click',nextCard);
       enableSwipe(element);
     }
+
     stack.appendChild(element);
   });
 
@@ -1192,37 +1213,14 @@ function renderCardStack(){
     Math.round((APP.cardIndex/Math.max(APP.cards.length,1))*100)+'%';
 
   $('#previousCard').disabled=APP.cardIndex===0;
+
   $('#nextCard').textContent=
-    APP.cardIndex>=APP.cards.length-1?'إنهاء البطاقات':'البطاقة التالية ←';
+    APP.cardIndex>=APP.cards.length-1
+    ?'إنهاء البطاقات'
+    :'البطاقة التالية ←';
 
   renderQuizCheckpoint();
-}
-function nextCard(){
-  if(APP.cardIndex<APP.cards.length-1){
-    const top=$('#lessonStack .top-card');
-    if(top)top.classList.add('fly-left');
-    setTimeout(()=>{
-      APP.cardIndex++;
-      renderCardStack();
-    },220);
-  }else{
-    $('#readerProgressBar').style.width='100%';
-    renderQuizCheckpoint(true);
-  }
-}
-function previousCard(){
-  if(APP.cardIndex>0){
-    APP.cardIndex--;
-    renderCardStack();
-  }
-}
-$('#nextCard').addEventListener('click',nextCard);
-$('#previousCard').addEventListener('click',previousCard);
-$('#readerBack').addEventListener('click',()=>{
-  if(APP.currentLevel)openLevel(APP.currentLevel);
-  else showPage('home');
-});
-  </script><script>
+     }
 /* ==================================================
    20 — QUIZ CHECKPOINTS
    سؤال بعد كل خمس بطاقات
