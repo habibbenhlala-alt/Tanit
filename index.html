@@ -821,26 +821,52 @@ async function fetchJSON(path){
    13 — CONTENT.JSON READER
    يدعم المستويات والمواد والمحاور والفصول
 ================================================== */
-function getLevels(data){
-  return Array.isArray(data?.levels)?data.levels:[];
-}
-function getSubjects(level){
-  return level?.subjects || level?.materials || level?.matieres || [];
-}
-function getChapters(subject){
-  const chapters=[];
-  const direct=subject?.chapters || subject?.chapters_list || [];
-  if(Array.isArray(direct))chapters.push(...direct);
+/* ==================================================
+   CONTENT READER — FIX
+================================================== */
 
-  const axes=subject?.axes || [];
-  if(Array.isArray(axes)){
-    axes.forEach(axis=>{
-      const nested=axis?.chapters || [];
-      if(Array.isArray(nested))chapters.push(...nested);
+function toArray(value){
+  if(Array.isArray(value)) return value;
+
+  if(value && typeof value === 'object'){
+    return Object.entries(value).map(([key,item])=>{
+      if(item && typeof item === 'object'){
+        return {id:item.id || key,...item};
+      }
+      return {id:key,title:key};
     });
   }
-  return chapters;
+
+  return [];
 }
+
+function getLevels(data){
+  return toArray(data?.levels);
+}
+
+function getSubjects(level){
+  return toArray(
+    level?.subjects ??
+    level?.materials ??
+    level?.matieres
+  );
+}
+
+function getChapters(subject){
+  const chapters=[];
+
+  toArray(subject?.chapters).forEach(chapter=>{
+    chapters.push(chapter);
+  });
+
+  toArray(subject?.axes).forEach(axis=>{
+    toArray(axis?.chapters).forEach(chapter=>{
+      chapters.push(chapter);
+    });
+  });
+
+  return chapters;
+     }
 function getLessonsFromChapter(chapter){
   return Array.isArray(chapter?.lessons)?chapter.lessons:[];
 }
