@@ -566,24 +566,26 @@ main{padding-top:22px}
 <!-- LESSON READER -->
 <section class="page" id="page-reader">
   <button class="back-link" id="readerBack">→ رجوع للدروس</button>
+
   <div id="lessonReader">
     <div class="reader-head">
       <div class="eyebrow">TANIT · LEARNING MODE</div>
       <h1 id="readerTitle">عنوان الدرس</h1>
-      <p id="readerSubtitle">تعلّم خطوة بخطوة</p>
-      <div class="reader-progress"><i id="readerProgressBar"></i></div>
+      <p id="readerSubtitle">تعلّم وافهم على راحتك</p>
+      <div class="reader-progress">
+        <i id="readerProgressBar"></i>
+      </div>
     </div>
-    <div class="stack-area">
-      <div class="lesson-stack" id="lessonStack"></div>
-      <div class="stack-hint" id="stackHint">اضغط على البطاقة لتنتقل إلى التالية</div>
-    </div>
-    <div class="stack-controls">
-      <button id="previousCard">السابق</button>
-      <button class="next-card" id="nextCard">البطاقة التالية ←</button>
-    </div>
+
+    <div id="lessonVideoArea"></div>
+    <div class="lesson-content" id="lessonContent"></div>
+    <div class="lesson-source" id="lessonSource"></div>
     <div id="quizArea"></div>
-    <div style="padding:15px">
-      <button class="primary-btn" id="finishLesson">أنهيت الدرس ✓</button>
+
+    <div class="lesson-actions">
+      <button class="primary-btn" id="finishLesson">
+        أنهيت الدرس وابدأ الاختبار ✓
+      </button>
     </div>
   </div>
 </section>
