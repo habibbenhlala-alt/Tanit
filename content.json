@@ -2,7 +2,26 @@
 {"id":"7","fr":"7ème année","ar":"7 إعدادي","subjects":[
 {"id":"math","icon":"📐","fr":"Mathématiques","ar":"الرياضيات","lessons":[]},
 {"id":"svt","icon":"🧬","fr":"SVT","ar":"علوم الحياة والأرض","lessons":[]},
-{"id":"phys","icon":"⚡","fr":"Physique","ar":"الفيزياء","lessons":[]}]},
+{"id":"phys","icon":"⚡","fr":"Physique","ar":"الفيزياء","lessons":[
+  {
+    "id":"phys7-lesson1-matiere",
+    "file":"lesson-phys7-01.json",
+    "fr":"Définition de la matière",
+    "ar":"تعريف المادة"
+  },
+  {
+    "id":"phys7-lesson2-etats-matiere",
+    "file":"lesson-phys7-02.json",
+    "fr":"Les états physiques de la matière",
+    "ar":"الحالات الفيزيائية للمادة"
+  },
+  {
+    "id":"phys7-lesson3-sources-eau",
+    "file":"lesson-phys7-03.json",
+    "fr":"Les sources de l’eau",
+    "ar":"مصادر الماء"
+  }
+],
 {"id":"8","fr":"8ème année","ar":"8 إعدادي","subjects":[
 {"id":"math","icon":"📐","fr":"Mathématiques","ar":"الرياضيات","lessons":[]},
 {"id":"svt","icon":"🧬","fr":"SVT","ar":"علوم الحياة والأرض","lessons":[]},
