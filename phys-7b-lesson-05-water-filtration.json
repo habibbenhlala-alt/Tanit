@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.0",
+  "id": "phys-7b-lesson-05-water-filtration",
+  "slug": "traitement-eau-filtration",
+  "project": "TanIT",
+  "subject": {
+    "ar": "فيزياء",
+    "fr": "Physique"
+  },
+  "level": {
+    "ar": "السنة السابعة أساسي",
+    "fr": "7ème année de base"
+  },
+  "chapter": {
+    "ar": "الماء في الطبيعة",
+    "fr": "L'eau dans la nature"
+  },
+  "title": {
+    "ar": "معالجة الماء بالتصفية",
+    "fr": "Traitement de l'eau par filtration"
+  },
+  "type": "lesson",
+  "language": {
+    "main": "ar",
+    "secondary": "fr"
+  },
+  "source": {
+    "ar": "الكتاب المدرسي الرسمي، الصفحات 28 إلى 31 (والتمارين ص 34-36)",
+    "fr": "Manuel officiel, pages 28 à 31 (exercices p. 34-36)"
+  },
+  "display": {
+    "shuffleCards": true,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "showExplanations": true
+  },
+  "objectives": [
+    {
+      "ar": "نفرّق بين المزيج المتجانس والمزيج غير المتجانس.",
+      "fr": "Distinguer le mélange homogène du mélange hétérogène."
+    },
+    {
+      "ar": "نعرف كيفاش نصقّيو الماء العكر بالترسيب والترشيح والإركس.",
+      "fr": "Savoir clarifier une eau trouble par décantation, filtration et centrifugation."
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-01",
+      "order": 1,
+      "type": "concept",
+      "title": {
+        "ar": "الترسيب: من الحياة اليومية",
+        "fr": "La décantation : du quotidien"
+      },
+      "content": {
+        "ar": "بعد الأمطار الغزيرة، الأنهار والأودية تجرف معاها الأوحال والتربة وتروح للسدود، ومع هذا ماء الحنفية اللي يجي من هذه السدود ينزل صافي. كيفاش تمّت المعالجة؟ وعلاش صاحب معصرة الزيتون يصرّف المرجين في حوض كبير ويخلّيه مدّة طويلة قبل ما يتخلّص منه؟",
+        "fr": "Après de fortes pluies, les fleuves et les oueds charrient boues et terre vers les barrages ; pourtant l'eau du robinet qui en vient arrive claire. Comment a-t-elle été traitée ? Et pourquoi le propriétaire d'une huilerie déverse-t-il les margines dans un grand bassin et les y laisse-t-il longtemps avant de s'en débarrasser ?"
+      },
+      "note": {
+        "ar": "الماء العكر ينجم يتصفّى جزئيًا بالترسيب: الأجسام الصلبة الأثقل تنزل للقاع، ويبقى السائل فوقها. أمّا الترسيب وحده ما يضمنش ماء صالح للشرب.",
+        "fr": "La décantation peut clarifier partiellement une eau trouble : les particules solides les plus lourdes se déposent au fond et le liquide reste au-dessus. La décantation seule ne garantit pas une eau potable."
+      }
+    },
+    {
+      "id": "card-02",
+      "order": 2,
+      "type": "experiment",
+      "title": {
+        "ar": "تجربتا الترسيب",
+        "fr": "Deux expériences de décantation"
+      },
+      "content": {
+        "ar": "تجربة 1: نسكبو في كأس كمية من الماء، ونضيفو خليطاً من الرمل وتربة الحديقة، ونخلّطو بمحرّك. نشوفو هل نجمّو نميّزو مكوّنات المزيج. نخليّو المزيج دقيقة أو دقيقتين ونلاحظو التغيّرات. نصف الحالة النهائية ونتثبّتو من عدد الطبقات وخاصياتها.",
+        "fr": "Expérience 1 : on verse de l'eau dans un verre, on ajoute un mélange de sable et de terre de jardin, on agite avec un agitateur. On observe si l'on peut distinguer les constituants. On laisse reposer une ou deux minutes et on observe les changements. On décrit l'état final, le nombre de couches et leurs propriétés."
+      },
+      "secondExperiment": {
+        "ar": "تجربة 2: نسكبو في أنبوبي اختبار شوية ماء حنفية. نزيدو في الأول شوية كحول وفي الثاني شوية زيت، ونرجّو المزيجين. نرجّعو الأنبوبين للحامل ونتركوهم شوية، ثم نلاحظو الحالة النهائية وهل كل مزيج من أكثر من طبقة. تُنجز التجربة بإشراف الأستاذ وبعيدًا عن اللهب، خاصة عند استعمال الكحول.",
+        "fr": "Expérience 2 : on verse de l'eau du robinet dans deux tubes à essai. On ajoute dans le premier un peu d'alcool, dans le second un peu d'huile, et on agite. On remet les tubes dans le support, on laisse reposer, puis on observe l'état final et le nombre de couches. L'expérience se réalise sous la supervision de l'enseignant et loin de toute flamme, surtout en présence d'alcool."
+      }
+    },
+    {
+      "id": "card-03",
+      "order": 3,
+      "type": "concept",
+      "title": {
+        "ar": "المزيج المتجانس",
+        "fr": "Le mélange homogène"
+      },
+      "content": {
+        "ar": "المزيج المتجانس هو الخليط اللي العين المجرّدة ما تنجمش تفرّق فيه بين مكوّناته. ينجم يكون موحّد المظهر، موش بالضرورة شفاف.",
+        "fr": "Un mélange homogène est un mélange dont on ne peut pas distinguer les constituants à l'œil nu. Il présente un aspect uniforme, sans être nécessairement transparent."
+      },
+      "examples": [
+        {
+          "ar": "الماء والكحول: ما نشوفوش الفرق بينهم",
+          "fr": "Eau et alcool : on ne distingue pas les deux liquides"
+        },
+        {
+          "ar": "الماء والحليب: يبدو موحّدًا بالعين المجرّدة",
+          "fr": "Eau et lait : le mélange paraît uniforme à l'œil nu"
+        }
+      ]
+    },
+    {
+      "id": "card-04",
+      "order": 4,
+      "type": "concept",
+      "title": {
+        "ar": "المزيج غير المتجانس",
+        "fr": "Le mélange hétérogène"
+      },
+      "content": {
+        "ar": "المزيج غير المتجانس هو الخليط اللي العين المجرّدة تنجّم تفرّق فيه بين مكوّنين على الأقل.",
+        "fr": "Un mélange hétérogène est un mélange dont l'œil nu permet de distinguer au moins deux constituants."
+      },
+      "examples": [
+        {
+          "ar": "الماء والزيت: نشوفو طبقتين",
+          "fr": "Eau et huile : on voit deux couches"
+        },
+        {
+          "ar": "الماء والوحل: نلاحظو جسيمات أو ترسّبات",
+          "fr": "Eau et boue : on observe des particules ou un dépôt"
+        },
+        {
+          "ar": "الماء والنفط: يتكوّن خليط غير متجانس",
+          "fr": "Eau et pétrole : ils forment un mélange hétérogène"
+        }
+      ]
+    },
+    {
+      "id": "card-05",
+      "order": 5,
+      "type": "concept",
+      "title": {
+        "ar": "قابلان للمزج + الترسيب",
+        "fr": "Miscibles + décantation"
+      },
+      "content": {
+        "ar": "إذا حصلنا من سائلين مختلفين على مزيج متجانس، نقولو إنّ السائلين قابلان للمزج. وكي نتركو خليطاً غير متجانس مدّة، تنجم الجسيمات الصلبة الأثقل تترسّب في قاع الكأس: هذه الطريقة اسمها الترسيب. بالترسيب نجمّو نفصلو جزءًا من المواد الصلبة عن السائل.",
+        "fr": "Si deux liquides différents donnent un mélange homogène, on dit qu'ils sont miscibles. Lorsqu'on laisse reposer un mélange hétérogène, les particules solides les plus lourdes peuvent se déposer au fond : cette méthode s'appelle la décantation. Elle permet de séparer une partie des solides du liquide."
+      }
+    },
+    {
+      "id": "card-06",
+      "order": 6,
+      "type": "activity",
+      "title": {
+        "ar": "سؤال الكتاب: نوع كل مزيج",
+        "fr": "Question du manuel : type de chaque mélange"
+      },
+      "content": {
+        "ar": "لو مزجنا الماء بالحليب، الماء بالنفط، الماء برحيق النعناع، الماء بالجير: شنوّة نعملو باش نعرفو نوع كل مزيج؟",
+        "fr": "Si on mélange l'eau au lait, l'eau au pétrole, l'eau à l'essence de menthe et l'eau à la chaux : que faire pour connaître le type de chaque mélange ?"
+      },
+      "note": {
+        "ar": "الجواب (من TanIT): نخلّطو كل مزيج ونلاحظوه بالعين المجرّدة. إذا ما نجمّوش نفرّقو بين مكوّناته فهو متجانس، وإذا نجمّو نفرّقو بين مكوّنين على الأقل فهو غير متجانس. الكتاب يعطي الماء مع الحليب مثالاً لمزيج يبدو متجانسًا، والماء مع النفط مثالاً لغير المتجانس. وبقيّة الأمزجة نحكمو عليها بالتجربة.",
+        "fr": "Réponse (TanIT) : on mélange chaque produit et on observe à l'œil nu. Si on ne distingue pas les constituants, le mélange est homogène ; si on en distingue au moins deux, il est hétérogène. Le manuel donne eau + lait comme exemple de mélange d'aspect homogène et eau + pétrole comme exemple hétérogène. Les autres mélanges sont à examiner par l'expérience."
+      }
+    },
+    {
+      "id": "card-07",
+      "order": 7,
+      "type": "concept",
+      "title": {
+        "ar": "الترشيح: لماذا؟",
+        "fr": "La filtration : pourquoi ?"
+      },
+      "content": {
+        "ar": "الترسيب بطيء، وما يضمنش ماء صافياً إذا كان المزيج فيه أجسام خفيفة أو جسيمات صغيرة تبقى معلّقة. فمّا طريقة أخرى تفصل بعض الأجسام الصلبة عن السائل: الترشيح.",
+        "fr": "La décantation est lente et ne garantit pas une eau claire si le mélange contient des corps légers ou de petites particules qui restent en suspension. Une autre méthode permet de séparer certains solides du liquide : la filtration."
+      }
+    },
+    {
+      "id": "card-08",
+      "order": 8,
+      "type": "experiment",
+      "title": {
+        "ar": "تجربة الترشيح: عصير برتقال",
+        "fr": "Expérience de filtration : jus d'orange"
+      },
+      "content": {
+        "ar": "باش نفصلو قطع أو فتات اللبّ عن عصير البرتقال، نحضّرو قمعاً ونبسطو فيه ورقة ترشيح مطوية. نسكبو فيه بلطف كأس العصير مع محرّك. نتابعو قطرات العصير وهي تنزل في الكأس التحتاني، ونلاحظو شنوّة بقى على ورقة الترشيح.",
+        "fr": "Pour séparer les morceaux ou fragments de pulpe du jus d'orange, on prépare un entonnoir avec un papier filtre plié. On y verse doucement un verre de jus agité. On suit les gouttes qui tombent dans le verre du dessous et on observe ce qui reste sur le papier filtre."
+      },
+      "observations": {
+        "ar": "ورقة الترشيح مثل مصفاة صغيرة: تخلّي السائل يمرّ وتحبس قطع اللبّ الصلبة. اللي ينزل تحت هو الرشيح، واللي يبقى فوق الورقة هو الجزء الصلب المحتجَز.",
+        "fr": "Le papier filtre agit comme un tamis : il laisse passer le liquide et retient les morceaux solides de pulpe. Ce qui tombe dessous est le filtrat ; les particules retenues restent sur le papier."
+      }
+    },
+    {
+      "id": "card-09",
+      "order": 9,
+      "type": "conclusion",
+      "title": {
+        "ar": "الرشيح",
+        "fr": "Le filtrat"
+      },
+      "content": {
+        "ar": "نستنتج (من الكتاب): زيادة على الترسيب، نجمّو نفصلو الطبقة السائلة من الطبقة الصلبة لمزيج غير متجانس بالترشيح. السائل اللي يمرّ عبر ورقة الترشيح ويتجمع في الكأس يسمّى رشيحًا.",
+        "fr": "Conclusion (manuel) : en plus de la décantation, on peut séparer la phase liquide de la phase solide d'un mélange hétérogène par filtration. Le liquide qui traverse le papier filtre et se recueille dans le verre est appelé filtrat."
+      },
+      "examples": [
+        {
+          "ar": "الرشيح: السائل اللي ينزل في الكأس التحتاني",
+          "fr": "Le filtrat : le liquide recueilli dans le verre du dessous"
+        },
+        {
+          "ar": "الجزء المحتجَز: الجسيمات اللي تبقى على ورقة الترشيح",
+          "fr": "Le résidu : les particules retenues sur le papier filtre"
+        }
+      ],
+      "note": {
+        "ar": "سؤال الكتاب: حضّر قهوة بجهاز كهربائي أو شوف كيفاش تتمّ العملية، وفسّر مراحلها. جواب مقترح من TanIT: الماء يسخن ثم يمرّ على مسحوق القهوة، ومرشّح الجهاز يحبس فتات القهوة الصلب ويمرّر المشروب السائل للكأس، فهذا ترشيح. ملاحظة: الترشيح وحده لا يضمن إزالة المواد الذائبة أو جعل الماء صالحًا للشرب.",
+        "fr": "Question du manuel : prépare un café avec une machine électrique ou observe la préparation et explique les étapes. Réponse proposée (TanIT) : l'eau chauffe puis passe sur la mouture ; le filtre retient les particules solides et laisse passer la boisson dans la tasse : c'est une filtration. Remarque : la filtration seule ne garantit pas l'élimination des substances dissoutes ni la potabilité de l'eau."
+      }
+    },
+    {
+      "id": "card-10",
+      "order": 10,
+      "type": "concept",
+      "title": {
+        "ar": "الإركس",
+        "fr": "La centrifugation"
+      },
+      "content": {
+        "ar": "هل فمّا طريقة أخرى نفصلو بها بعض مكوّنات مزيج غير متجانس؟ إخضاع المزيج لدوران سريع حول محور شاقولي يعجّل في ترسّب المكوّنات حسب كثافتها. هذه الطريقة اسمها الإركس أو الطرد المركزي.",
+        "fr": "Existe-t-il une autre méthode pour séparer certains constituants d'un mélange hétérogène ? Soumettre le mélange à une rotation rapide autour d'un axe vertical accélère la séparation des constituants selon leur densité. Cette méthode s'appelle la centrifugation."
+      },
+      "note": {
+        "ar": "تفسير مبسّط (TanIT): الترسيب العادي ياخذ وقت، أمّا الإركس فيسرّع عملية الفصل بالدوران. سؤال الكتاب: ابحث عن الغسّالة الآلية وفسّر قدرتها على عصر الثياب المبلولة. جواب مقترح من TanIT: في مرحلة العصر، تدور الحلة بسرعة، فيندفع الماء إلى الخارج عبر ثقوبها ويُفصل عن الثياب. هذا تطبيق لمبدأ الطرد المركزي.",
+        "fr": "Explication simplifiée (TanIT) : la décantation ordinaire prend du temps, tandis que la centrifugation accélère la séparation par rotation. Question du manuel : explique l'essorage du linge dans une machine à laver. Réponse proposée (TanIT) : pendant l'essorage, le tambour tourne rapidement et l'eau est évacuée à travers ses ouvertures. C'est une application du principe de centrifugation."
+      }
+    },
+    {
+      "id": "card-11",
+      "order": 11,
+      "type": "summary",
+      "title": {
+        "ar": "جدول الطرق الثلاث",
+        "fr": "Tableau des trois méthodes"
+      },
+      "content": {
+        "ar": "ثلاث طرق لفصل مكوّنات الأمزجة غير المتجانسة: الترسيب، الترشيح، الإركس.",
+        "fr": "Trois méthodes pour séparer les constituants des mélanges hétérogènes : décantation, filtration, centrifugation."
+      },
+      "table": [
+        {
+          "method": {
+            "ar": "الترسيب",
+            "fr": "Décantation"
+          },
+          "how": {
+            "ar": "نخلّيو المزيج يرتاح، فتترسّب الجسيمات الأثقل في القاع",
+            "fr": "On laisse reposer le mélange : les particules les plus lourdes se déposent au fond"
+          }
+        },
+        {
+          "method": {
+            "ar": "الترشيح",
+            "fr": "Filtration"
+          },
+          "how": {
+            "ar": "نمرّرو المزيج من ورقة ترشيح تحجز بعض الأجسام الصلبة",
+            "fr": "On fait passer le mélange à travers un papier filtre qui retient certains solides"
+          }
+        },
+        {
+          "method": {
+            "ar": "الإركس",
+            "fr": "Centrifugation"
+          },
+          "how": {
+            "ar": "نديرو المزيج بسرعة، فيتسارع فصل مكوّناته",
+            "fr": "On fait tourner rapidement le mélange, ce qui accélère la séparation de ses constituants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "card-12",
+      "order": 12,
+      "type": "summary",
+      "title": {
+        "ar": "الخلاصة",
+        "fr": "Résumé"
+      },
+      "content": {
+        "ar": "المزيج المتجانس يبدو موحّدًا ولا نميّزو مكوّناته بالعين المجرّدة، موش بالضرورة يكون شفافًا. أمّا المزيج غير المتجانس فنجمّو نميّزو فيه مكوّنين على الأقل. الترسيب والترشيح والإركس طرق تساعد على فصل مكوّنات الأمزجة غير المتجانسة. الترشيح والترسيب يساعدان على تصفية الماء من بعض الشوائب، لكن الماء الصافي موش بالضرورة صالح للشرب.",
+        "fr": "Un mélange homogène présente un aspect uniforme : on ne distingue pas ses constituants à l'œil nu, sans qu'il soit nécessairement transparent. Dans un mélange hétérogène, on distingue au moins deux constituants. La décantation, la filtration et la centrifugation aident à séparer les constituants des mélanges hétérogènes. La décantation et la filtration clarifient l'eau de certaines impuretés, mais une eau claire n'est pas nécessairement potable."
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": {
+        "ar": "مزيج",
+        "fr": "Mélange"
+      },
+      "meaning": {
+        "ar": "خليط من جسمين أو أكثر.",
+        "fr": "Mélange de deux corps ou plus."
+      }
+    },
+    {
+      "term": {
+        "ar": "مزيج متجانس",
+        "fr": "Mélange homogène"
+      },
+      "meaning": {
+        "ar": "مزيج لا نميّز مكوّناته بالعين المجرّدة ويبدو موحّدًا.",
+        "fr": "Mélange dont on ne distingue pas les constituants à l'œil nu et qui présente un aspect uniforme."
+      }
+    },
+    {
+      "term": {
+        "ar": "مزيج غير متجانس",
+        "fr": "Mélange hétérogène"
+      },
+      "meaning": {
+        "ar": "مزيج نميّز فيه مكوّنين على الأقل بالعين المجرّدة.",
+        "fr": "Mélange dont on distingue au moins deux constituants à l'œil nu."
+      }
+    },
+    {
+      "term": {
+        "ar": "العين المجرّدة",
+        "fr": "L'œil nu"
+      },
+      "meaning": {
+        "ar": "الرؤية دون استعمال أدوات تكبير مثل المجهر.",
+        "fr": "La vision sans instrument grossissant comme un microscope."
+      }
+    },
+    {
+      "term": {
+        "ar": "قابلان للمزج",
+        "fr": "Miscibles"
+      },
+      "meaning": {
+        "ar": "سائلان يكوّنان معًا مزيجًا متجانسًا.",
+        "fr": "Deux liquides qui forment ensemble un mélange homogène."
+      }
+    },
+    {
+      "term": {
+        "ar": "الترسيب",
+        "fr": "La décantation"
+      },
+      "meaning": {
+        "ar": "ترك المزيج يرتاح حتى تترسّب بعض الجسيمات في القاع.",
+        "fr": "Laisser reposer un mélange pour que certaines particules se déposent au fond."
+      }
+    },
+    {
+      "term": {
+        "ar": "الترشيح",
+        "fr": "La filtration"
+      },
+      "meaning": {
+        "ar": "فصل بعض الأجسام الصلبة عن السائل باستعمال مرشّح.",
+        "fr": "Séparer certains solides du liquide à l'aide d'un filtre."
+      }
+    },
+    {
+      "term": {
+        "ar": "الرشيح",
+        "fr": "Le filtrat"
+      },
+      "meaning": {
+        "ar": "السائل الذي يمرّ عبر المرشّح.",
+        "fr": "Le liquide qui traverse le filtre."
+      }
+    },
+    {
+      "term": {
+        "ar": "الإركس",
+        "fr": "La centrifugation"
+      },
+      "meaning": {
+        "ar": "طريقة فصل تعتمد على دوران سريع للمزيج.",
+        "fr": "Méthode de séparation qui utilise la rotation rapide d'un mélange."
+      }
+    },
+    {
+      "term": {
+        "ar": "عكر",
+        "fr": "Trouble"
+      },
+      "meaning": {
+        "ar": "غير صافٍ بسبب وجود جسيمات أو مواد معلّقة.",
+        "fr": "Qui n'est pas limpide à cause de particules ou de matières en suspension."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "سهل",
+        "fr": "Facile"
+      },
+      "question": {
+        "ar": "أكمل: المزيج اللي ما نجمّوش نفرّقو فيه بين مكوّناته بالعين المجرّدة هو مزيج ...",
+        "fr": "Complète : un mélange dont on ne distingue pas les constituants à l'œil nu est un mélange ..."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "غير متجانس",
+            "fr": "Hétérogène"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "متجانس",
+            "fr": "Homogène"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "عكر",
+            "fr": "Trouble"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "صلب",
+            "fr": "Solide"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ar": "المزيج المتجانس يبدو موحّدًا ولا نميّز مكوّناته بالعين المجرّدة. موش شرط يكون شفافًا.",
+        "fr": "Un mélange homogène présente un aspect uniforme : on ne distingue pas ses constituants à l'œil nu. Il n'est pas forcément transparent."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "classification",
+      "difficulty": {
+        "ar": "سهل",
+        "fr": "Facile"
+      },
+      "question": {
+        "ar": "صنّف: ماء وكحول، ماء وزيت، ماء ووحل، ماء وحليب، ماء ونفط.",
+        "fr": "Classe : eau et alcool, eau et huile, eau et boue, eau et lait, eau et pétrole."
+      },
+      "categories": [
+        {
+          "id": "homogeneous",
+          "label": {
+            "ar": "مزيج متجانس",
+            "fr": "Mélange homogène"
+          }
+        },
+        {
+          "id": "heterogeneous",
+          "label": {
+            "ar": "مزيج غير متجانس",
+            "fr": "Mélange hétérogène"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": {
+            "ar": "ماء وكحول",
+            "fr": "Eau et alcool"
+          },
+          "correctCategory": "homogeneous"
+        },
+        {
+          "id": "i2",
+          "text": {
+            "ar": "ماء وزيت",
+            "fr": "Eau et huile"
+          },
+          "correctCategory": "heterogeneous"
+        },
+        {
+          "id": "i3",
+          "text": {
+            "ar": "ماء ووحل",
+            "fr": "Eau et boue"
+          },
+          "correctCategory": "heterogeneous"
+        },
+        {
+          "id": "i4",
+          "text": {
+            "ar": "ماء وحليب",
+            "fr": "Eau et lait"
+          },
+          "correctCategory": "homogeneous"
+        },
+        {
+          "id": "i5",
+          "text": {
+            "ar": "ماء ونفط",
+            "fr": "Eau et pétrole"
+          },
+          "correctCategory": "heterogeneous"
+        }
+      ],
+      "explanation": {
+        "ar": "متجانس: ماء وكحول، وماء وحليب حسب المثال المدرسي من حيث المظهر بالعين. غير متجانس: ماء وزيت، ماء ووحل، ماء ونفط.",
+        "fr": "Homogènes : eau + alcool et eau + lait selon l'exemple scolaire, du point de vue de l'aspect à l'œil nu. Hétérogènes : eau + huile, eau + boue et eau + pétrole."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "truefalse",
+      "difficulty": {
+        "ar": "متوسّط",
+        "fr": "Moyen"
+      },
+      "question": {
+        "ar": "الماء والكحول سائلان قابلان للمزج.",
+        "fr": "L'eau et l'alcool sont deux liquides miscibles."
+      },
+      "correct": true,
+      "explanation": {
+        "ar": "صحيح. الماء والكحول يعطيان مزيجًا متجانسًا، لذلك نقولو إنّهما قابلان للمزج.",
+        "fr": "Vrai. L'eau et l'alcool donnent un mélange homogène : ils sont miscibles."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "truefalse",
+      "difficulty": {
+        "ar": "سهل",
+        "fr": "Facile"
+      },
+      "question": {
+        "ar": "الماء والزيت قابلان للمزج.",
+        "fr": "L'eau et l'huile sont miscibles."
+      },
+      "correct": false,
+      "explanation": {
+        "ar": "خطأ. الماء والزيت ينفصلان إلى طبقتين، وما يعطيانش مزيجًا متجانسًا.",
+        "fr": "Faux. L'eau et l'huile se séparent en deux couches et ne donnent pas un mélange homogène."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "متوسّط",
+        "fr": "Moyen"
+      },
+      "question": {
+        "ar": "ما هي الطريقة المناسبة لفصل قطع لبّ البرتقال عن العصير؟",
+        "fr": "Quelle méthode convient pour séparer les morceaux de pulpe du jus d'orange ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "الترسيب",
+            "fr": "Décantation"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الترشيح",
+            "fr": "Filtration"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الإركس",
+            "fr": "Centrifugation"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "التقطير",
+            "fr": "Distillation"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ar": "الترشيح، لأنّ ورقة الترشيح تحجز قطع اللبّ الصلبة وتسمح للسائل بالمرور.",
+        "fr": "La filtration : le papier filtre retient les morceaux solides de pulpe et laisse passer le liquide."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "متوسّط",
+        "fr": "Moyen"
+      },
+      "question": {
+        "ar": "علاش الترسيب ما يضمنش ماء صافياً دائمًا؟",
+        "fr": "Pourquoi la décantation ne garantit-elle pas toujours une eau claire ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لأنّ بعض الأجسام الخفيفة أو الجسيمات الصغيرة تبقى معلّقة",
+            "fr": "Parce que certains corps légers ou petites particules restent en suspension"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "لأنّ الماء يتبخّر",
+            "fr": "Parce que l'eau s'évapore"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لأنّ الأوحال تذوب دائمًا",
+            "fr": "Parce que les boues se dissolvent toujours"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لأنّ الكأس صغير",
+            "fr": "Parce que le verre est petit"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "ar": "بعض الأجسام الخفيفة أو الجسيمات الصغيرة ما تترسّبش بسرعة، وتنجم تبقى في السائل.",
+        "fr": "Certains corps légers ou petites particules ne se déposent pas rapidement et peuvent rester dans le liquide."
+      }
+    },
+    {
+      "id": "q7",
+      "type": "truefalse",
+      "difficulty": {
+        "ar": "سهل",
+        "fr": "Facile"
+      },
+      "question": {
+        "ar": "الترشيح يفصل بعض الأجسام الصلبة عن السائل في مزيج غير متجانس.",
+        "fr": "La filtration sépare certains solides du liquide dans un mélange hétérogène."
+      },
+      "correct": true,
+      "explanation": {
+        "ar": "صحيح. المرشّح يحجز بعض الجسيمات الصلبة ويسمح للسائل بالمرور.",
+        "fr": "Vrai. Le filtre retient certaines particules solides et laisse passer le liquide."
+      }
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "سهل",
+        "fr": "Facile"
+      },
+      "question": {
+        "ar": "شنوّة اسم السائل اللي يمرّ عبر ورقة الترشيح؟",
+        "fr": "Comment appelle-t-on le liquide qui traverse le papier filtre ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "الرشيح",
+            "fr": "Le filtrat"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "القطارة",
+            "fr": "Le distillat"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الراسب",
+            "fr": "Le dépôt"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "المزيج",
+            "fr": "Le mélange"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "ar": "السائل الذي يمرّ عبر المرشّح ويتجمع في الوعاء يسمّى الرشيح.",
+        "fr": "Le liquide qui traverse le filtre et se recueille dans le récipient s'appelle le filtrat."
+      }
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "متوسّط",
+        "fr": "Moyen"
+      },
+      "question": {
+        "ar": "الإركس يشبه في مبدئه...",
+        "fr": "La centrifugation ressemble, dans son principe, à ..."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "الترشيح",
+            "fr": "La filtration"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "ترسيبًا يتسارع بالدوران",
+            "fr": "Une décantation accélérée par la rotation"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "التبخير",
+            "fr": "L'évaporation"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "التبريد",
+            "fr": "Le refroidissement"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ar": "الإركس يعتمد على دوران سريع يساعد على تسريع فصل مكوّنات المزيج حسب كثافتها.",
+        "fr": "La centrifugation utilise une rotation rapide qui accélère la séparation des constituants selon leur densité."
+      }
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "difficulty": {
+        "ar": "صعب",
+        "fr": "Difficile"
+      },
+      "question": {
+        "ar": "علاش الماء اللي يوصل للحنفية يكون عادةً أوضح من ماء النهر العكر؟",
+        "fr": "Pourquoi l'eau qui arrive au robinet est-elle généralement plus claire que l'eau trouble d'une rivière ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لأنّ الأوحال تختفي وحدها",
+            "fr": "Parce que les boues disparaissent toutes seules"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "لأنّ الماء يخضع لمعالجة تشمل مراحل لإزالة الشوائب",
+            "fr": "Parce que l'eau subit un traitement comportant des étapes d'élimination des impuretés"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لأنّ السدّ يضخّ ماءً جديدًا",
+            "fr": "Parce que le barrage injecte de l'eau nouvelle"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لأنّ الأنهار ما تجرفش أوحالًا",
+            "fr": "Parce que les fleuves ne charrient pas de boues"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ar": "الماء يخضع لمعالجة لإزالة الشوائب. الترسيب والترشيح من طرق التصفية، لكن جعل الماء صالحًا للشرب قد يتطلب مراحل أخرى مثل التطهير.",
+        "fr": "L'eau subit un traitement pour éliminer les impuretés. La décantation et la filtration sont des méthodes de clarification, mais rendre l'eau potable peut nécessiter d'autres étapes comme la désinfection."
+      }
+    }
+  ]
+}
