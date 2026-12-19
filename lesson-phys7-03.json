@@ -1,0 +1,164 @@
+{
+  "id": "phys7-lesson3-sources-eau",
+  "fr": "Les sources de l’eau",
+  "ar": "مصادر الماء",
+  "video": "",
+  "src": "كتاب الفيزياء للسنة السابعة أساسي — ص 20 و21",
+  "parts": [
+    {
+      "ic": "🌍",
+      "fr": "1. Où trouve-t-on l’eau ?",
+      "ar": "وين نلقاو الماء؟",
+      "cards": [
+        {
+          "ic": "🌊",
+          "fr": "On trouve l’eau dans les mers, les océans et les lacs.",
+          "ar": "نلقاو الماء في البحار والمحيطات والبحيرات."
+        },
+        {
+          "ic": "🏞️",
+          "fr": "L’eau existe aussi dans les rivières, les oueds et les barrages.",
+          "ar": "الماء موجود زادة في الأنهار والأودية والسدود."
+        },
+        {
+          "ic": "⛰️",
+          "fr": "On trouve de l’eau sous la terre et sous forme de glace sur les hautes montagnes.",
+          "ar": "نلقاو الماء تحت الأرض، وعلى شكل ثلج فوق الجبال العالية."
+        },
+        {
+          "ic": "💧",
+          "fr": "Un puits permet d’accéder à l’eau souterraine.",
+          "ar": "البئر يخلّينا نوصلوا للماء الموجود تحت الأرض."
+        }
+      ]
+    },
+    {
+      "ic": "🧊",
+      "fr": "2. Les états de l’eau",
+      "ar": "حالات الماء",
+      "cards": [
+        {
+          "ic": "🌊",
+          "fr": "Dans la mer et les oueds, l’eau est généralement liquide.",
+          "ar": "في البحر والوادي، الماء يكون عادةً سائل."
+        },
+        {
+          "ic": "❄️",
+          "fr": "Sur les hautes montagnes et dans les régions polaires, l’eau peut être solide : glace ou neige.",
+          "ar": "فوق الجبال العالية وفي المناطق القطبية، الماء ينجم يكون صلب: ثلج أو جليد."
+        },
+        {
+          "ic": "☁️",
+          "fr": "Dans l’air, l’eau existe aussi sous forme de vapeur d’eau, à l’état gazeux.",
+          "ar": "في الجو، الماء موجود زادة كغاز يسمّى بخار الماء."
+        }
+      ]
+    },
+    {
+      "ic": "🧪",
+      "fr": "3. Détecter la présence d’eau",
+      "ar": "كيفاش نكشفو على وجود الماء؟",
+      "cards": [
+        {
+          "ic": "⚪",
+          "fr": "Le sulfate de cuivre anhydre est une poudre blanche-grisâtre.",
+          "ar": "كبريتات النحاس اللامائية مسحوق أبيض مائل للرمادي. التجربة تتعمل في المخبر وتحت إشراف الأستاذ."
+        },
+        {
+          "ic": "🔵",
+          "fr": "Au contact de l’eau, cette poudre devient bleue.",
+          "ar": "كي تلمس الماء، المسحوق هذا يولي أزرق."
+        },
+        {
+          "ic": "🧫",
+          "fr": "Dans l’expérience, le changement de couleur apparaît avec l’eau, mais pas avec l’huile ni le pétrole.",
+          "ar": "في التجربة، اللون يتبدّل مع الماء، أمّا الزيت والبترول ما يبدّلوش اللون."
+        },
+        {
+          "ic": "☁️",
+          "fr": "Si la poudre devient bleue après son exposition à l’air, cela indique la présence de vapeur d’eau dans l’air.",
+          "ar": "كي المسحوق يولي أزرق بعد ما يتعرّض للهواء، هذا يدلّ إنّ الهواء فيه بخار ماء."
+        }
+      ]
+    },
+    {
+      "ic": "⭐",
+      "fr": "À retenir",
+      "ar": "الخلاصة",
+      "cards": [
+        {
+          "ic": "💧",
+          "fr": "Dans la nature, l’eau existe à l’état liquide, solide et gazeux.",
+          "ar": "الماء موجود في الطبيعة سائل وصلب وغاز."
+        },
+        {
+          "ic": "🔵",
+          "fr": "Le sulfate de cuivre anhydre passe du blanc-gris au bleu en présence d’eau.",
+          "ar": "كبريتات النحاس اللامائية تتبدّل من أبيض رمادي إلى أزرق بوجود الماء."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "شنوّة اسم الماء في الحالة الغازية؟",
+      "options": [
+        "الجليد",
+        "بخار الماء",
+        "الندى"
+      ],
+      "answer": 1,
+      "explain": "الماء في الحالة الغازية يسمّى بخار الماء."
+    },
+    {
+      "q": "شنوّة لون كبريتات النحاس اللامائية قبل ما تلمس الماء؟",
+      "options": [
+        "أزرق",
+        "أبيض رمادي",
+        "أحمر"
+      ],
+      "answer": 1,
+      "explain": "لونها الأصلي أبيض مائل للرمادي."
+    },
+    {
+      "q": "وين نلقاو الماء في الطبيعة؟",
+      "options": [
+        "في البحار والأنهار والآبار",
+        "في الصخور فقط",
+        "في الهواء فقط"
+      ],
+      "answer": 0,
+      "explain": "الماء موجود في البحار والأنهار والآبار ومصادر أخرى."
+    },
+    {
+      "q": "شنوّة يصير للمسحوق اللامائي كي يلمس الماء؟",
+      "options": [
+        "يولي أزرق",
+        "يولي أسود",
+        "يبقى ديما أبيض"
+      ],
+      "answer": 0,
+      "explain": "وجود الماء يبدّل لونو إلى الأزرق."
+    },
+    {
+      "q": "في قمم الجبال العالية، الماء ينجم يكون…",
+      "options": [
+        "صلب على شكل ثلج",
+        "غاز فقط",
+        "معدوم"
+      ],
+      "answer": 0,
+      "explain": "في البرد الشديد يتجمّد الماء ويولي ثلج أو جليد."
+    },
+    {
+      "q": "تغيّر لون كبريتات النحاس اللامائية في الهواء يدلّ على وجود…",
+      "options": [
+        "زيت في الهواء",
+        "بخار ماء في الهواء",
+        "رمل في الهواء"
+      ],
+      "answer": 1,
+      "explain": "الماء وحده يسبّب تغيّر اللون، وهذا يدلّ على بخار الماء."
+    }
+  ]
+}

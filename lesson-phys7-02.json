@@ -1,0 +1,149 @@
+{
+  "id": "phys7-lesson2-etats-matiere",
+  "fr": "Les états physiques de la matière",
+  "ar": "الحالات الفيزيائية للمادّة في الطبيعة",
+  "video": "",
+  "src": "كتاب الفيزياء للسنة السابعة أساسي — ص 14 إلى 18",
+  "parts": [
+    {
+      "ic": "🧊",
+      "fr": "1. L’état solide",
+      "ar": "الحالة الصلبة",
+      "cards": [
+        {
+          "ic": "🪨",
+          "fr": "Un solide peut être tenu et retourné entre les mains.",
+          "ar": "الجسم الصلب ننجمو نشدّوه ونقلّبوه بين يدينا."
+        },
+        {
+          "ic": "✏️",
+          "fr": "Le bois, le fer, le sucre et la glace sont des exemples de solides.",
+          "ar": "الخشب والحديد والسكّر والثلج أمثلة على أجسام صلبة."
+        }
+      ]
+    },
+    {
+      "ic": "💧",
+      "fr": "2. L’état liquide",
+      "ar": "الحالة السائلة",
+      "cards": [
+        {
+          "ic": "🥛",
+          "fr": "Un liquide coule et prend la forme du récipient qui le contient.",
+          "ar": "السائل يسيل وياخذ شكل الإناء اللي نحطّوه فيه."
+        },
+        {
+          "ic": "🫗",
+          "fr": "L’eau, l’huile et le lait sont des exemples de liquides.",
+          "ar": "الماء والزيت والحليب أمثلة على سوائل."
+        }
+      ]
+    },
+    {
+      "ic": "🎈",
+      "fr": "3. L’état gazeux",
+      "ar": "الحالة الغازية",
+      "cards": [
+        {
+          "ic": "🌬️",
+          "fr": "Un gaz est difficile à voir ; on peut reconnaître sa présence grâce à ses effets.",
+          "ar": "الغاز يصعب نشوفوه؛ ننجمو نعرفو وجوده من التأثيرات متاعه."
+        },
+        {
+          "ic": "🎈",
+          "fr": "L’air gonfle un ballon. Quand l’air sort, on sent le vent sur le visage.",
+          "ar": "الهواء ينفّخ البالون. كي يخرج، نحسّو بالريح على وجهنا."
+        },
+        {
+          "ic": "⛵",
+          "fr": "Le vent peut pousser un bateau à voile : c’est un effet de l’air.",
+          "ar": "الريح تنجم تدزّ مركب شراعي: هذا تأثير الهواء."
+        },
+        {
+          "ic": "🫧",
+          "fr": "L’air et le dioxyde de carbone sont des exemples de gaz.",
+          "ar": "الهواء وثاني أكسيد الكربون أمثلة على الغازات."
+        }
+      ]
+    },
+    {
+      "ic": "⭐",
+      "fr": "À retenir",
+      "ar": "الخلاصة",
+      "cards": [
+        {
+          "ic": "🧊",
+          "fr": "Solide : on le tient. Liquide : il coule. Gaz : on le reconnaît par ses effets.",
+          "ar": "الصلب نشدّوه، السائل يسيل، والغاز نعرفوه من تأثيره."
+        },
+        {
+          "ic": "⚠️",
+          "fr": "Le monoxyde de carbone est un gaz dangereux. Les appareils à combustion ne doivent pas être utilisés dans une pièce fermée.",
+          "ar": "أحادي أكسيد الكربون غاز خطير. ما نستعملوش أجهزة الاحتراق في بلاصة مسكّرة، ولازم تهوئة آمنة."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "كيفاش نميّزو الجسم الصلب؟",
+      "options": [
+        "ننجمو نشدّوه ونقلّبوه",
+        "يسيل بين الأصابع",
+        "نعرفوه بالريح فقط"
+      ],
+      "answer": 0,
+      "explain": "الجسم الصلب قابل للمسك والتقليب."
+    },
+    {
+      "q": "الهواء ينجم ينفّخ بالونة.",
+      "options": [
+        "صحيح",
+        "غلط",
+        "كان إذا كان ملوّن"
+      ],
+      "answer": 0,
+      "explain": "الهواء يدخل للبالونة ويخلّيها تنتفخ."
+    },
+    {
+      "q": "شنوّة من هاذم جسم سائل؟",
+      "options": [
+        "الطباشير",
+        "الحليب",
+        "الثلج"
+      ],
+      "answer": 1,
+      "explain": "الحليب سائل."
+    },
+    {
+      "q": "المادّة توجد على قداش من حالة فيزيائية في الدرس؟",
+      "options": [
+        "حالتين",
+        "ثلاث حالات",
+        "أربع حالات"
+      ],
+      "answer": 1,
+      "explain": "الحالات هي صلبة وسائلة وغازية."
+    },
+    {
+      "q": "كيفاش نتعرّفو على وجود الغاز؟",
+      "options": [
+        "من تأثيره",
+        "باللمس المباشر ديما",
+        "من لونو ديما"
+      ],
+      "answer": 0,
+      "explain": "نتعرّفو على الغاز من آثاره، كيف حركة الهواء."
+    },
+    {
+      "q": "أيّ مثال ينتمي للحالة الصلبة؟",
+      "options": [
+        "زيت",
+        "بخار",
+        "ثلج"
+      ],
+      "answer": 2,
+      "explain": "الثلج ماء متجمّد، يعني جسم صلب."
+    }
+  ]
+}

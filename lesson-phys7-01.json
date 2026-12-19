@@ -1,0 +1,147 @@
+{
+  "id": "phys7-lesson1-matiere",
+  "fr": "Définition de la matière",
+  "ar": "تعريف المادّة",
+  "video": "",
+  "src": "كتاب الفيزياء للسنة السابعة أساسي — ص 11 إلى 13",
+  "parts": [
+    {
+      "ic": "🔎",
+      "fr": "1. نلاحظو الأشياء",
+      "ar": "نكتشفو الأشياء بحواسّنا",
+      "cards": [
+        {
+          "ic": "👀",
+          "fr": "Nous utilisons la vue, le toucher, l’odorat et l’ouïe pour reconnaître les objets.",
+          "ar": "نشوفو، نلمسو، نشمّو، ونسمعو. هكّا نميّزو بين الأشياء."
+        },
+        {
+          "ic": "✏️",
+          "fr": "Les objets peuvent différer par la forme, la taille, la couleur et l’odeur.",
+          "ar": "الأشياء تختلف في الشكل والحجم واللون والرائحة."
+        },
+        {
+          "ic": "🧱",
+          "fr": "La matière constitue les objets matériels et les êtres vivants.",
+          "ar": "المادّة هي اللي تكوّن الأشياء اللي ننجمو نلمسوها."
+        }
+      ]
+    },
+    {
+      "ic": "⚖️",
+      "fr": "2. Matériel ou non matériel ?",
+      "ar": "الأشياء المادّية وغير المادّية",
+      "cards": [
+        {
+          "ic": "📘",
+          "fr": "Un objet matériel est constitué de matière : un livre, une chaise ou un verre.",
+          "ar": "الشيء المادّي موجود وننجمو نلمسوه: كتاب، كرسي، ولا كأس."
+        },
+        {
+          "ic": "🌑",
+          "fr": "Une ombre n’est pas matérielle : on ne peut pas la toucher et elle change avec la lumière.",
+          "ar": "الظلّ موش مادّي: ما ننجموش نلمسوه ويتبدّل حسب الضوء."
+        },
+        {
+          "ic": "🔊",
+          "fr": "La lumière, le son et l’arc-en-ciel sont des exemples non matériels dans ce cours.",
+          "ar": "الضوء والصوت وقوس قزح أمثلة على أشياء غير مادّية في الدرس."
+        },
+        {
+          "ic": "🐈",
+          "fr": "Le corps d’un animal est matériel, comme le corps humain.",
+          "ar": "جسم الحيوان مادّي، كيف جسم الإنسان."
+        }
+      ]
+    },
+    {
+      "ic": "🛠️",
+      "fr": "3. La matière et la fonction",
+      "ar": "نختارو المادّة حسب الاستعمال",
+      "cards": [
+        {
+          "ic": "🖊️",
+          "fr": "On préfère souvent le stylo à encre car son écriture s’efface moins facilement.",
+          "ar": "غالبًا نفضّلو قلم الحبر خاطر كتابتو ما تتمحاشش بسهولة."
+        },
+        {
+          "ic": "✂️",
+          "fr": "La lame des ciseaux doit être dure et coupante ; le plastique ne convient pas.",
+          "ar": "شفرة المقصّ لازمها تكون قاسية وحادّة؛ البلاستيك ما يصلحش ليها."
+        },
+        {
+          "ic": "🪵",
+          "fr": "Une même matière, comme le bois, peut servir à fabriquer une table et une porte.",
+          "ar": "نفس المادّة، كيف الخشب، تنجم تصنع منها طاولة وباب."
+        },
+        {
+          "ic": "🧰",
+          "fr": "Un même objet peut être fabriqué avec plusieurs matières, comme le métal et le plastique.",
+          "ar": "الشيء الواحد ينجم يتصنع من أكثر من مادّة، كيف المعدن والبلاستيك في المقصّ."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "أيّ واحد من هاذم شيء مادّي؟",
+      "options": [
+        "الظلّ",
+        "الكتاب",
+        "الصوت"
+      ],
+      "answer": 1,
+      "explain": "الكتاب مادّي خاطر ننجمو نلمسوه."
+    },
+    {
+      "q": "علاش شفرة المقصّ تكون من مادّة صلبة؟",
+      "options": [
+        "باش تكون حادّة وتقُصّ",
+        "باش تكون شفّافة",
+        "باش تصدر صوت"
+      ],
+      "answer": 0,
+      "explain": "وظيفة الشفرة هي القصّ، لذلك يلزمها تكون حادّة."
+    },
+    {
+      "q": "الضوء مثال على شيء مادّي حسب تصنيف الدرس.",
+      "options": [
+        "صحيح",
+        "غلط",
+        "ما نعرفوش"
+      ],
+      "answer": 1,
+      "explain": "الضوء مصنّف في الدرس ضمن الأشياء غير المادّية."
+    },
+    {
+      "q": "شنوّة تنجم تصنع من الخشب؟",
+      "options": [
+        "طاولة وباب",
+        "ماء وهواء",
+        "صوت وضوء"
+      ],
+      "answer": 0,
+      "explain": "الخشب مادّة تنجم تدخل في صنع أشياء مختلفة."
+    },
+    {
+      "q": "شنوّة من الحواس نستعملوها للتعرّف على الأشياء؟",
+      "options": [
+        "البصر واللمس والشمّ والسمع",
+        "الذوق فقط",
+        "السمع فقط"
+      ],
+      "answer": 0,
+      "explain": "نستعملو الحواس الأربعة المذكورة في الدرس."
+    },
+    {
+      "q": "المقصّ ينجم يتصنع من أكثر من مادّة.",
+      "options": [
+        "صحيح",
+        "غلط",
+        "موش مذكور"
+      ],
+      "answer": 0,
+      "explain": "مثال الدرس: شفرتان من معدن ومقبض من بلاستيك."
+    }
+  ]
+}
