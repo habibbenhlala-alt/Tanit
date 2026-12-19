@@ -1392,3 +1392,808 @@ function nextCard(){
 
 function previousCard(){
   if(APP.cardIndex <= 0)return;
+/* ==================================================
+   17 — LOAD A LESSON
+================================================== */
+
+async function openLesson(lesson){
+  const file=getLessonFile(lesson);
+
+  if(!file){
+    toast('ملف الدرس غير محدد في content.json');
+    return;
+  }
+
+  APP.currentLesson=lesson;
+  APP.lessonData=null;
+  APP.quizzes=[];
+  APP.quizIndex=0;
+  APP.quizScore=0;
+
+  $('#readerTitle').textContent=getLessonTitle(lesson);
+  $('#readerSubtitle').textContent='جاري تحميل الدرس...';
+  $('#lessonContent').innerHTML='';
+  $('#lessonVideoArea').innerHTML='';
+  $('#lessonSource').textContent='';
+  $('#quizArea').innerHTML='';
+  $('#readerProgressBar').style.width='0%';
+  $('#finishLesson').hidden=false;
+
+  showPage('reader');
+
+  const data=await fetchJSON(file);
+
+  if(!data){
+    $('#readerSubtitle').textContent='تعذّر تحميل الدرس';
+    $('#lessonContent').innerHTML=
+      '<div class="empty-state">تأكد من وجود ملف الدرس في GitHub.</div>';
+    return;
+  }
+
+  APP.lessonData=data;
+  APP.quizzes=Array.isArray(data.quiz)?data.quiz:[];
+
+  const id=String(lesson.id||file);
+
+  if(!APP.visited.includes(id)){
+    APP.visited.push(id);
+    saveArray('tanit-visited',APP.visited);
+  }
+
+  renderFullLesson(data);
+
+  $('#readerSubtitle').textContent=
+    'درس تعليمي · '+APP.quizzes.length+' أسئلة في الاختبار النهائي';
+
+  updateProgress();
+}
+
+/* ==================================================
+   18 — FULL LESSON CONTENT
+================================================== */
+
+function renderFullLesson(data){
+  const content=$('#lessonContent');
+  content.innerHTML='';
+
+  const parts=Array.isArray(data.parts)?data.parts:[];
+  let pointCount=0;
+
+  parts.forEach((part,index)=>{
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=part.ar||part.title||('الجزء '+(index+1));
+
+    const title=document.createElement('h2');
+    title.textContent=heading;
+    section.appendChild(title);
+
+    const cards=Array.isArray(part.cards)?part.cards:[];
+
+    cards.forEach(card=>{
+      const point=document.createElement('div');
+      point.className='lesson-point';
+
+      if(card.ar){
+        const ar=document.createElement('div');
+        ar.className='lesson-ar';
+        ar.textContent=card.ar;
+        point.appendChild(ar);
+      }
+
+      if(card.img){
+        const img=document.createElement('img');
+        img.src=card.img;
+        img.alt='صورة توضيحية';
+        img.loading='lazy';
+        point.appendChild(img);
+      }
+
+      if(point.textContent.trim()||card.img){
+        section.appendChild(point);
+        pointCount++;
+      }
+    });
+
+    if(cards.length||part.ar||part.title){
+      content.appendChild(section);
+    }
+  });
+
+  const sections=Array.isArray(data.sections)?data.sections:[];
+
+  sections.forEach(item=>{
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const title=document.createElement('h2');
+    title.textContent=item.ar||item.title||'معلومة إضافية';
+    section.appendChild(title);
+
+    const point=document.createElement('div');
+    point.className='lesson-point';
+    point.textContent=item.ar||item.text||'';
+
+    section.appendChild(point);
+    content.appendChild(section);
+    pointCount++;
+  });
+
+  const summary=Array.isArray(data.summary)?data.summary:[];
+
+  if(summary.length){
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const title=document.createElement('h2');
+    title.textContent='الخلاصة';
+    section.appendChild(title);
+
+    summary.forEach(item=>{
+      const point=document.createElement('div');
+      point.className='lesson-point';
+      point.textContent=
+        typeof item==='string'
+          ?item
+          :(item.ar||item.text||'');
+
+      section.appendChild(point);
+    });
+
+    content.appendChild(section);
+  }
+
+  if(!pointCount){
+    content.innerHTML=
+      '<div class="empty-state">لا يوجد محتوى قابل للعرض في هذا الدرس.</div>';
+  }
+
+  renderLessonVideo(data);
+  renderLessonSource(data);
+
+  $('#readerProgressBar').style.width='100%';
+}
+
+/* ==================================================
+   19 — VIDEO
+================================================== */
+
+function renderLessonVideo(data){
+  const area=$('#lessonVideoArea');
+  area.innerHTML='';
+
+  let video=data.video||'';
+
+  if(typeof video==='object'&&video){
+    video=video.url||video.src||'';
+  }
+
+  if(!video)return;
+
+  const url=String(video);
+  let embed=url;
+
+  const youtube=
+    url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?]+)/);
+
+  if(youtube){
+    embed='https://www.youtube.com/embed/'+youtube[1];
+  }
+
+  const wrapper=document.createElement('div');
+  wrapper.className='lesson-video';
+
+  if(embed.includes('youtube.com/embed/')){
+    const iframe=document.createElement('iframe');
+    iframe.src=embed;
+    iframe.title='فيديو الدرس';
+    iframe.allowFullscreen=true;
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    wrapper.appendChild(iframe);
+  }else{
+    const videoElement=document.createElement('video');
+    videoElement.src=url;
+    videoElement.controls=true;
+    videoElement.playsInline=true;
+    wrapper.appendChild(videoElement);
+  }
+
+  area.appendChild(wrapper);
+}
+
+/* ==================================================
+   20 — SOURCE
+================================================== */
+
+function renderLessonSource(data){
+  const source=$('#lessonSource');
+  const value=data.src||data.source||'';
+
+  if(!value){
+    source.hidden=true;
+    source.textContent='';
+    return;
+  }
+
+  source.hidden=false;
+  source.textContent='المصدر: '+String(value);
+}
+     /* ==================================================
+   21 — FINAL QUIZ ONLY
+================================================== */
+
+function startFinalQuiz(){
+  if(!APP.quizzes.length){
+    finishLesson();
+    return;
+  }
+
+  APP.quizIndex=0;
+  APP.quizScore=0;
+  renderFinalQuizQuestion();
+}
+
+function renderFinalQuizQuestion(){
+  const area=$('#quizArea');
+  const q=APP.quizzes[APP.quizIndex];
+
+  if(!q){
+    finishLesson();
+    return;
+  }
+
+  let selected=null;
+  const total=APP.quizzes.length;
+
+  area.innerHTML=`
+    <div class="quiz-panel">
+      <div class="eyebrow">TANIT · FINAL TEST</div>
+      <h3>اختبار نهاية الدرس</h3>
+      <p>السؤال ${APP.quizIndex+1} من ${total}</p>
+      <strong>${safeText(q.q||'')}</strong>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <button class="primary-btn quiz-action" id="checkQuizAnswer">
+        تأكيد الإجابة
+      </button>
+    </div>`;
+
+  const options=$('#quizOptions');
+
+  (q.options||[]).forEach((option,index)=>{
+    const button=document.createElement('button');
+    button.className='quiz-option';
+    button.textContent=option;
+
+    button.addEventListener('click',()=>{
+      selected=index;
+
+      options.querySelectorAll('button').forEach(x=>{
+        x.classList.remove('selected');
+      });
+
+      button.classList.add('selected');
+    });
+
+    options.appendChild(button);
+  });
+
+  $('#checkQuizAnswer').addEventListener('click',()=>{
+    if(selected===null){
+      toast('اختار إجابة أولاً');
+      return;
+    }
+
+    const correct=Number(q.answer);
+    const isCorrect=selected===correct;
+
+    if(isCorrect)APP.quizScore++;
+
+    options.querySelectorAll('button').forEach((button,index)=>{
+      button.disabled=true;
+
+      if(index===correct)button.classList.add('correct');
+
+      if(index===selected&&!isCorrect){
+        button.classList.add('incorrect');
+      }
+    });
+
+    $('#quizFeedback').innerHTML=`
+      <strong>${isCorrect?'إجابة صحيحة ✓':'الإجابة غير صحيحة'}</strong>
+      <div>الإجابة الصحيحة: ${safeText(q.options?.[correct]||'')}</div>
+      ${q.explain?'<div>التفسير: '+safeText(q.explain)+'</div>':''}
+    `;
+
+    const next=$('#checkQuizAnswer');
+
+    next.textContent=
+      APP.quizIndex===total-1
+        ?'عرض النتيجة'
+        :'السؤال التالي ←';
+
+    next.onclick=()=>{
+      APP.quizIndex++;
+
+      if(APP.quizIndex>=total){
+        finishLesson();
+      }else{
+        renderFinalQuizQuestion();
+      }
+    };
+  });
+
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ==================================================
+   22 — FINISH LESSON
+================================================== */
+
+function finishLesson(){
+  const id=String(
+    APP.currentLesson?.id||
+    getLessonFile(APP.currentLesson)
+  );
+
+  if(!APP.completed.includes(id)){
+    APP.completed.push(id);
+    saveArray('tanit-completed',APP.completed);
+  }
+
+  const total=APP.quizzes.length;
+  const score=APP.quizScore||0;
+
+  $('#quizArea').innerHTML=`
+    <div class="quiz-panel" style="text-align:center">
+      <div style="font-size:38px;color:#25bb78">✓</div>
+      <h3>أحسنت! أكملت الدرس</h3>
+      ${
+        total
+          ?'<p>نتيجتك: '+score+' من '+total+'</p>'
+          :'<p>تم إكمال الدرس بنجاح.</p>'
+      }
+      <p>تم تسجيل تقدّمك على هذا الجهاز.</p>
+      <button class="primary-btn" id="backToChapters">
+        العودة إلى الدروس
+      </button>
+    </div>`;
+
+  $('#finishLesson').hidden=true;
+
+  $('#backToChapters').addEventListener('click',()=>{
+    if(APP.currentSubject){
+      openSubject(APP.currentSubject);
+    }else{
+      showPage('home');
+    }
+  });
+
+  toast('تم تسجيل إكمال الدرس');
+  updateProgress();
+}
+
+$('#finishLesson').addEventListener('click',()=>{
+  startFinalQuiz();
+});
+
+/* ==================================================
+   23 — SEARCH: LESSONS + DICTIONARY
+================================================== */
+
+async function loadDictionary(){
+  APP.dictionary=await fetchJSON('dictionary.json');
+}
+
+function searchLessons(query){
+  const q=query.trim().toLowerCase();
+  if(!q)return [];
+
+  const results=[];
+
+  APP.catalog.forEach(item=>{
+    item.lessons.forEach(lesson=>{
+      const title=getLessonTitle(lesson);
+      const chapter=getChapterTitle(lesson._chapter||{});
+
+      const haystack=[
+        title,
+        lesson.fr,
+        lesson.ar,
+        lesson.id,
+        chapter,
+        getSubjectTitle(item.subject),
+        getLevelTitle(item.level)
+      ].join(' ').toLowerCase();
+
+      if(haystack.includes(q)){
+        results.push({lesson,item});
+      }
+    });
+  });
+
+  return results;
+}
+
+function searchDictionary(query){
+  if(!APP.dictionary)return [];
+
+  const q=query.trim().toLowerCase();
+  if(!q)return [];
+
+  const entries=Array.isArray(APP.dictionary)
+    ?APP.dictionary
+    :Object.entries(APP.dictionary).map(([fr,value])=>({fr,ar:value}));
+
+  return entries.filter(entry=>
+    JSON.stringify(entry).toLowerCase().includes(q)
+  ).slice(0,10);
+}
+
+function runGlobalSearch(query){
+  const box=$('#globalSearchResults');
+  const q=query.trim();
+
+  if(!q){
+    box.innerHTML='';
+    return;
+  }
+
+  const lessons=searchLessons(q);
+  const terms=searchDictionary(q);
+
+  let html='';
+
+  html+=`<div class="eyebrow">الدروس (${lessons.length})</div>`;
+
+  if(lessons.length){
+    lessons.slice(0,15).forEach(({lesson})=>{
+      const title=getLessonTitle(lesson);
+
+      html+=`
+        <button class="content-card search-result"
+          data-id="${safeText(lesson.id)}">
+          <span class="content-icon">📘</span>
+          <span class="content-info">
+            <strong>${safeText(title)}</strong>
+            <small>درس تعليمي</small>
+          </span>
+          <span class="content-count">فتح</span>
+        </button>`;
+    });
+  }else{
+    html+='<p class="muted">لا توجد دروس مطابقة.</p>';
+  }
+
+  html+=`<div class="eyebrow" style="margin-top:18px">القاموس (${terms.length})</div>`;
+
+  if(terms.length){
+    terms.forEach(term=>{
+      html+=`
+        <div class="content-card">
+          <span class="content-info">
+            <strong>${safeText(term.fr||term.term||'')}</strong>
+            <small>${safeText(term.ar||term.translation||'')}</small>
+          </span>
+        </div>`;
+    });
+  }else{
+    html+='<p class="muted">لا توجد مصطلحات مطابقة.</p>';
+  }
+
+  box.innerHTML=html;
+
+  box.querySelectorAll('.search-result').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const id=button.dataset.id;
+
+      for(const item of APP.catalog){
+        const lesson=item.lessons.find(x=>String(x.id)===id);
+
+        if(lesson){
+          openLesson(lesson);
+          break;
+        }
+      }
+    });
+  });
+}
+
+$('#globalSearchInput').addEventListener('input',event=>{
+  runGlobalSearch(event.target.value);
+});
+
+/* ==================================================
+   24 — ACCOUNT SEARCH STATUS
+================================================== */
+
+function accountSearchStatus(){
+  $('#accountSearchStatus').textContent=
+    'البحث عن الحسابات يحتاج ربط خدمة المستخدمين المشتركة. لن نعرض نتائج غير حقيقية.';
+       }
+     /* ==================================================
+   25 — THEME SETTINGS
+================================================== */
+
+function applyTheme(theme){
+  APP.theme=theme==='light'?'light':'dark';
+  document.documentElement.dataset.theme=APP.theme;
+  localStorage.setItem('tanit-theme',APP.theme);
+
+  const setting=$('#themeSetting');
+  if(setting)setting.value=APP.theme;
+}
+
+function toggleTheme(){
+  applyTheme(APP.theme==='dark'?'light':'dark');
+}
+
+$('#themeSetting').addEventListener('change',event=>{
+  applyTheme(event.target.value);
+});
+
+/* ==================================================
+   26 — LANGUAGE SETTINGS
+================================================== */
+
+function applyLanguage(language){
+  APP.lang=language==='fr'?'fr':'ar';
+
+  document.documentElement.lang=APP.lang;
+  document.documentElement.dir=APP.lang==='ar'?'rtl':'ltr';
+
+  localStorage.setItem('tanit-language',APP.lang);
+
+  const setting=$('#languageSetting');
+  if(setting)setting.value=APP.lang;
+
+  toast(APP.lang==='ar'?'تم تغيير اللغة':'Langue modifiée');
+}
+
+$('#languageSetting').addEventListener('change',event=>{
+  applyLanguage(event.target.value);
+});
+
+/* ==================================================
+   27 — PROFILE SETTINGS
+================================================== */
+
+$('#saveDisplayName').addEventListener('click',()=>{
+  const name=$('#displayName').value.trim();
+
+  if(!name){
+    $('#profileFeedback').textContent='اكتب اسم العرض أولاً.';
+    return;
+  }
+
+  localStorage.setItem('tanit-display-name',name);
+
+  $('#profileFeedback').textContent=
+    'تم حفظ اسم العرض على هذا الجهاز.';
+
+  toast('تم حفظ الاسم');
+});
+
+/* ==================================================
+   28 — SHARE TANIT
+================================================== */
+
+$('#shareTanIT').addEventListener('click',async()=>{
+  const shareData={
+    title:'TanIT — تعلم بطريقة أسهل',
+    text:'منصة TanIT التعليمية التونسية 🇹🇳\nنفهموا، نتعلموا، ونتقدموا مع بعضنا.',
+    url:location.origin+location.pathname
+  };
+
+  try{
+    if(navigator.share){
+      await navigator.share(shareData);
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(
+        shareData.text+'\n'+shareData.url
+      );
+
+      toast('تم نسخ رابط TanIT');
+    }else{
+      toast('المشاركة غير مدعومة في هذا المتصفح');
+    }
+  }catch(error){
+    if(error.name!=='AbortError'){
+      toast('تعذّرت المشاركة');
+    }
+  }
+});
+
+/* ==================================================
+   29 — LOCAL-FIRST CACHE
+================================================== */
+
+const memoryCache={};
+
+async function fetchJSON(path){
+  if(!path)return null;
+
+  if(memoryCache[path]){
+    return memoryCache[path];
+  }
+
+  const cacheKey='tanit-json-cache:'+path;
+
+  try{
+    const cleanPath=String(path).replace(/^\.?\//,'');
+
+    const response=await fetch('./'+cleanPath,{
+      cache:'no-cache'
+    });
+
+    if(!response.ok){
+      throw new Error('HTTP '+response.status);
+    }
+
+    const data=await response.json();
+
+    memoryCache[path]=data;
+
+    try{
+      localStorage.setItem(cacheKey,JSON.stringify(data));
+    }catch(error){}
+
+    return data;
+
+  }catch(error){
+    try{
+      const saved=localStorage.getItem(cacheKey);
+
+      if(saved){
+        const data=JSON.parse(saved);
+        memoryCache[path]=data;
+        return data;
+      }
+    }catch(error){}
+
+    console.error('TanIT fetchJSON error:',path,error);
+    return null;
+  }
+}
+     /* ==================================================
+   30 — PROGRESS
+================================================== */
+
+function updateProgress(){
+  const visited=APP.visited.length;
+  const completed=APP.completed.length;
+  const favorites=APP.favorites.length;
+
+  const total=APP.catalog.reduce(
+    (sum,item)=>sum+item.lessons.length,0
+  );
+
+  const percent=total
+    ?Math.min(100,Math.round(completed/total*100))
+    :0;
+
+  $('#statVisited').textContent=visited;
+  $('#statCompleted').textContent=completed;
+  $('#statFavorites').textContent=favorites;
+  $('#statTotal').textContent=total;
+
+  $('#progressFill').style.width=percent+'%';
+
+  $('#progressDescription').textContent=
+    `أكملت ${completed} من ${total} درس · ${percent}%`;
+
+  $('#totalLessonsBadge').textContent=
+    total+' درس في الفهرس';
+}
+
+/* ==================================================
+   31 — READER BACK NAVIGATION
+================================================== */
+
+$('#readerBack').addEventListener('click',()=>{
+  if(APP.currentSubject){
+    openSubject(APP.currentSubject);
+  }else if(APP.currentLevel){
+    openLevel(APP.currentLevel);
+  }else{
+    showPage('home');
+  }
+});
+
+/* ==================================================
+   32 — FIREBASE CHAT CONNECTION POINT
+================================================== */
+
+const TANIT_CHAT={
+  initialized:false,
+
+  start(){
+    const state=$('#chatConnectionState');
+
+    if(state){
+      state.textContent=
+        'واجهة المحادثة جاهزة، في انتظار ربط كود Firebase الأصلي.';
+    }
+
+    const users=$('#onlineUsers');
+
+    if(users){
+      users.textContent='لم يتم تحميل قائمة الحاضرين.';
+    }
+
+    const messages=$('#chatMessages');
+
+    if(messages){
+      messages.innerHTML=
+        '<div class="empty-state">لم يتم تحميل خدمة المحادثة بعد.</div>';
+    }
+
+    const notice=$('#chatNotice');
+
+    if(notice){
+      notice.textContent=
+        'لم يتم تغيير إعدادات Firebase أو إنشاء رسائل تجريبية.';
+    }
+  }
+};
+
+TANIT_CHAT.start();
+
+/* ==================================================
+   33 — START APPLICATION
+================================================== */
+
+async function startTanIT(){
+  applyTheme(APP.theme);
+  applyLanguage(APP.lang);
+
+  $('#displayName').value=
+    localStorage.getItem('tanit-display-name')||'';
+
+  $('#levelGrid').innerHTML=
+    '<div class="empty-state">جاري تحميل المستويات...</div>';
+
+  const content=await fetchJSON('content.json');
+
+  if(!content){
+    $('#levelGrid').innerHTML=
+      '<div class="empty-state">تعذّر تحميل content.json. تحقق من وجود الملف في جذر المشروع.</div>';
+
+    $('#totalLessonsBadge').textContent='المحتوى غير متاح';
+
+    console.error('TanIT: content.json could not be loaded');
+    return;
+  }
+
+  APP.content=content;
+
+  buildCatalog();
+
+  const levels=getLevels(APP.content);
+
+  console.log('TanIT levels:',levels);
+
+  renderLevels();
+  updateProgress();
+
+  await loadDictionary();
+
+  $('#storageStatus').textContent=
+    'الحفظ المحلي مفعّل على هذا الجهاز';
+
+  console.log('TanIT ready:',{
+    levels:levels.length,
+    subjects:APP.catalog.length,
+    lessons:APP.catalog.reduce(
+      (n,item)=>n+item.lessons.length,0
+    )
+  });
+
+  if(!levels.length){
+    $('#levelGrid').innerHTML=
+      '<div class="empty-state">تم تحميل content.json لكن لم يتم العثور على مستويات. يلزم مراجعة بنية الملف.</div>';
+  }
+}
+
+startTanIT();
