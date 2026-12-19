@@ -1,32 +1,27 @@
+
 {
   "schemaVersion": "1.0",
   "id": "phys-7b-lesson-04-water-life",
   "slug": "importance-eau-vie",
   "project": "TanIT",
   "subject": {
-    "ar": "فيزياء",
-    "fr": "Physique"
+    "ar": "فيزياء"
   },
   "level": {
-    "ar": "السنة السابعة أساسي",
-    "fr": "7ème année de base"
+    "ar": "السنة السابعة أساسي"
   },
   "chapter": {
-    "ar": "الماء في الطبيعة",
-    "fr": "L'eau dans la nature"
+    "ar": "الماء في الطبيعة"
   },
   "title": {
-    "ar": "أهميّة الماء في الحياة",
-    "fr": "Importance de l'eau dans la vie"
+    "ar": "أهميّة الماء في الحياة"
   },
   "type": "lesson",
   "language": {
-    "main": "ar",
-    "secondary": "fr"
+    "main": "ar"
   },
   "source": {
-    "ar": "الكتاب المدرسي الرسمي، الصفحات 22 إلى 24 (حسب الملف المرسل؛ يُرجى التثبت من الصفحات)",
-    "fr": "Manuel officiel, pages 22 à 24 (selon le fichier fourni ; pages à vérifier)"
+    "ar": "الكتاب المدرسي الرسمي، الصفحات 22 إلى 24 (يُرجى التثبت من الصفحات)"
   },
   "display": {
     "shuffleCards": true,
@@ -36,16 +31,13 @@
   },
   "objectives": [
     {
-      "ar": "نعرف أنّ المشروبات وأغلب المواد الغذائية تحتوي على الماء.",
-      "fr": "Savoir que les boissons et la plupart des aliments contiennent de l'eau."
+      "ar": "نعرف أنّ المشروبات وأغلب المواد الغذائية تحتوي على الماء."
     },
     {
-      "ar": "نفهم أنّ الماء مكوّن أساسي في جسم الإنسان والحيوان والنبات.",
-      "fr": "Comprendre que l'eau est un constituant essentiel du corps humain, des animaux et des plantes."
+      "ar": "نفهم أنّ الماء مكوّن أساسي في جسم الإنسان والحيوان والنبات."
     },
     {
-      "ar": "نفهم لماذا الماء ضروري للحياة.",
-      "fr": "Comprendre pourquoi l'eau est indispensable à la vie."
+      "ar": "نفهم لماذا الماء ضروري للحياة."
     }
   ],
   "cards": [
@@ -54,21 +46,17 @@
       "order": 1,
       "type": "concept",
       "title": {
-        "ar": "الماء في المشروبات",
-        "fr": "L'eau dans les boissons"
+        "ar": "الماء في المشروبات"
       },
       "content": {
-        "ar": "عندما نشرب عصير الغلال أو مشروبًا غازيًا، نشعر بأنّ العطش يخفّ. فهل تحتوي هذه المشروبات على الماء؟ يمكن التحقّق من ذلك بتجربة ينجزها الأستاذ في القسم.",
-        "fr": "Quand on boit un jus de fruits ou une boisson gazeuse, la sensation de soif diminue. Ces boissons contiennent-elles de l'eau ? On peut le vérifier par une expérience réalisée par l'enseignant en classe."
+        "ar": "عندما نشرب عصير الغلال أو مشروباً غازياً، نشعر بأنّ العطش يخفّ. فهل تحتوي هذه المشروبات على الماء؟ يمكن التحقّق من ذلك بتجربة مدرسية يشرف عليها الأستاذ."
       },
       "examples": [
         {
-          "ar": "عصير الغلال",
-          "fr": "Jus de fruits"
+          "ar": "عصير الغلال"
         },
         {
-          "ar": "مشروب غازي",
-          "fr": "Boisson gazeuse"
+          "ar": "مشروب غازي"
         }
       ]
     },
@@ -77,16 +65,13 @@
       "order": 2,
       "type": "experiment",
       "title": {
-        "ar": "الكشف عن الماء",
-        "fr": "Mise en évidence de l'eau"
+        "ar": "الكشف عن وجود الماء"
       },
       "content": {
-        "ar": "في تجربة مدرسية يشرف عليها الأستاذ، تُستعمل كبريتات النحاس اللامائية، وهي مسحوق أبيض، للكشف عن وجود الماء في عينات مختلفة. لا تُنجز هذه التجربة في المنزل ولا يُلمس المسحوق أو يُتذوّق.",
-        "fr": "Lors d'une démonstration scolaire encadrée par l'enseignant, le sulfate de cuivre anhydre, une poudre blanche, sert à détecter la présence d'eau dans différents échantillons. Cette expérience ne doit pas être réalisée à la maison ; la poudre ne doit être ni touchée ni goûtée."
+        "ar": "تُستعمل كبريتات النحاس اللامائية، وهي مسحوق أبيض، للكشف عن وجود الماء في العينات. تُجرى التجربة في المخبر وتحت إشراف الأستاذ. لا تلمس المسحوق ولا تتذوّقه."
       },
       "observations": {
-        "ar": "عند وجود الماء، يتغيّر لون كبريتات النحاس اللامائية من الأبيض إلى الأزرق. في العينات المذكورة في الدرس، ظهر اللون الأزرق مع عصير البرتقال والمشروب الغازي والخبز، ولم يظهر مع الزيت وقطعة السكر.",
-        "fr": "En présence d'eau, le sulfate de cuivre anhydre passe du blanc au bleu. Dans les échantillons présentés dans la leçon, le changement de couleur apparaît avec le jus d'orange, la boisson gazeuse et le pain, mais pas avec l'huile ni le morceau de sucre."
+        "ar": "عند وجود الماء، يتغيّر لون كبريتات النحاس اللامائية من الأبيض إلى الأزرق. في العينات المذكورة في الدرس، ظهر اللون الأزرق مع عصير البرتقال والمشروب الغازي والخبز، ولم يظهر مع الزيت وقطعة السكر."
       }
     },
     {
@@ -94,26 +79,21 @@
       "order": 3,
       "type": "conclusion",
       "title": {
-        "ar": "استنتاج",
-        "fr": "Conclusion"
+        "ar": "ماذا نستنتج؟"
       },
       "content": {
-        "ar": "تحتوي المشروبات المعتادة وأغلب المواد الغذائية على الماء. وتساعد كبريتات النحاس اللامائية على الكشف عن وجوده بتغيّر لونها من الأبيض إلى الأزرق.",
-        "fr": "Les boissons courantes et la plupart des aliments contiennent de l'eau. Le sulfate de cuivre anhydre permet de détecter sa présence en passant du blanc au bleu."
+        "ar": "تحتوي المشروبات المعتادة وأغلب المواد الغذائية على الماء. ويمكن الكشف عن وجوده باستعمال كبريتات النحاس اللامائية التي يتغيّر لونها من الأبيض إلى الأزرق."
       },
       "examples": [
         {
-          "ar": "العصير والمشروب الغازي والخبز: تحتوي العينات المستعملة منها على ماء.",
-          "fr": "Jus, boisson gazeuse et pain : les échantillons utilisés contiennent de l'eau."
+          "ar": "العصير والمشروب الغازي والخبز: أظهرت العينات المستعملة وجود الماء."
         },
         {
-          "ar": "في التجربة المذكورة، الزيت والسكر n'ont pas provoqué le changement de couleur.",
-          "fr": "Dans l'expérience présentée, l'huile et le sucre n'ont pas provoqué le changement de couleur."
+          "ar": "الزيت والسكر: لم يظهر الاختبار وجود الماء في العينات المستعملة."
         }
       ],
       "note": {
-        "ar": "نتيجة التجربة تخصّ العينات المستعملة وظروف الاختبار؛ ولا ينبغي تعميمها دون دليل على كل أنواع المواد أو كل العينات.",
-        "fr": "Le résultat dépend des échantillons utilisés et des conditions du test ; il ne faut pas le généraliser sans preuve à toutes les matières ni à tous les échantillons."
+        "ar": "نتيجة التجربة تخصّ العينات المستعملة وظروف الاختبار، ولا يمكن تعميمها على جميع أنواع المواد."
       }
     },
     {
@@ -121,22 +101,18 @@
       "order": 4,
       "type": "concept",
       "title": {
-        "ar": "هل كل السوائل تحتوي على الماء؟",
-        "fr": "Tous les liquides contiennent-ils de l'eau ?"
+        "ar": "هل كل السوائل تحتوي على الماء؟"
       },
       "content": {
-        "ar": "لا يمكن القول إنّ كل السوائل تحتوي على الماء. فالزيت، في العينة المستعملة في التجربة المدرسية، لم يُظهر تغيّر لون كبريتات النحاس اللامائية. لذلك نرفض العبارة «كل السوائل تحتوي على الماء» باعتبارها عبارة عامة غير صحيحة.",
-        "fr": "On ne peut pas affirmer que tous les liquides contiennent de l'eau. Dans l'échantillon d'huile utilisé lors de l'expérience scolaire, le sulfate de cuivre anhydre n'a pas changé de couleur. L'affirmation « tous les liquides contiennent de l'eau » est donc fausse en tant que généralisation."
+        "ar": "لا تحتوي كل السوائل بالضرورة على الماء. ففي التجربة المدرسية، لم يُظهر اختبار عينة الزيت وجود الماء. لذلك لا يمكن القول إنّ جميع السوائل تحتوي عليه."
       },
       "examples": [
         {
-          "ar": "الزيت سائل، لكن العينة المختبرة لم تُظهر وجود الماء بهذا الاختبار.",
-          "fr": "L'huile est un liquide, mais l'échantillon testé n'a pas révélé la présence d'eau avec ce test."
+          "ar": "الزيت سائل، لكن العينة المستعملة لم تُظهر وجود الماء بهذا الاختبار."
         }
       ],
       "note": {
-        "ar": "لا نعمّم نتيجة عينة واحدة على كل المنتجات التجارية؛ فقد تختلف التركيبات.",
-        "fr": "On ne généralise pas le résultat d'un seul échantillon à tous les produits commerciaux : leurs compositions peuvent varier."
+        "ar": "قد تختلف تركيبة المنتجات التجارية، لذلك لا نعمّم نتيجة عينة واحدة على جميع المنتجات."
       }
     },
     {
@@ -144,12 +120,10 @@
       "order": 5,
       "type": "concept",
       "title": {
-        "ar": "الماء في الكائنات الحيّة",
-        "fr": "L'eau dans les êtres vivants"
+        "ar": "الماء في الكائنات الحيّة"
       },
       "content": {
-        "ar": "يحتاج الإنسان والحيوان والنبات إلى الماء. نشعر بالعطش عندما يفقد الجسم الماء، وقد تذبل النبتة عندما لا تحصل على كمية كافية منه.",
-        "fr": "L'être humain, les animaux et les plantes ont besoin d'eau. Nous ressentons la soif lorsque notre corps perd de l'eau, et une plante peut se flétrir lorsqu'elle n'en reçoit pas suffisamment."
+        "ar": "يحتاج الإنسان والحيوان والنبات إلى الماء. نشعر بالعطش عندما يحتاج الجسم إلى الماء، وقد تذبل النبتة عندما لا تحصل على كمية كافية منه."
       }
     },
     {
@@ -157,16 +131,13 @@
       "order": 6,
       "type": "experiment",
       "title": {
-        "ar": "ملاحظات حول العرق والنبتة",
-        "fr": "Observations sur la sueur et la plante"
+        "ar": "ملاحظات حول العرق والنبتة"
       },
       "content": {
-        "ar": "في عرض تجريبي يشرف عليه الأستاذ، يمكن ملاحظة تغيّر لون كبريتات النحاس اللامائية عند وجود ماء في العرق أو في عينة نباتية رطبة. وتُقارن النتائج بعينة جافة، دون أن ينجز التلميذ التجربة بنفسه.",
-        "fr": "Lors d'une démonstration encadrée par l'enseignant, on peut observer le changement de couleur du sulfate de cuivre anhydre en présence d'eau dans la sueur ou dans un échantillon végétal humide. Le résultat peut être comparé à celui d'un échantillon sec, sans manipulation par les élèves."
+        "ar": "يمكن للأستاذ أن يبيّن وجود الماء في العرق أو في عينة نباتية رطبة باستعمال كبريتات النحاس اللامائية، مع مقارنة النتيجة بعينة جافة. لا ينجز التلميذ التجربة بنفسه."
       },
       "observations": {
-        "ar": "تغيّر اللون إلى الأزرق يدلّ على وجود الماء في العينة. أمّا سرعة ظهور اللون وحدها فلا تكفي لتحديد كمية الماء بدقّة.",
-        "fr": "Le changement de couleur vers le bleu indique la présence d'eau dans l'échantillon. La vitesse d'apparition de la couleur, à elle seule, ne permet pas de déterminer précisément la quantité d'eau."
+        "ar": "تحوّل المسحوق إلى اللون الأزرق يدلّ على وجود الماء في العينة. أمّا سرعة ظهور اللون وحدها فلا تحدّد كمية الماء بدقّة."
       }
     },
     {
@@ -174,16 +145,13 @@
       "order": 7,
       "type": "conclusion",
       "title": {
-        "ar": "الماء ضروري للحياة",
-        "fr": "L'eau est indispensable à la vie"
+        "ar": "الماء ضروري للحياة"
       },
       "content": {
-        "ar": "الماء مكوّن أساسي في الكائنات الحيّة، وهو ضروري لقيامها بوظائفها. نقص الماء قد يسبّب العطش عند الإنسان والحيوان وذبول النبات.",
-        "fr": "L'eau est un constituant essentiel des êtres vivants et elle est nécessaire au fonctionnement de leur organisme. Le manque d'eau peut provoquer la soif chez l'être humain et les animaux, ainsi que le flétrissement des plantes."
+        "ar": "الماء مكوّن أساسي في الكائنات الحيّة، وهو ضروري لقيامها بوظائفها. نقص الماء قد يسبّب العطش عند الإنسان والحيوان وذبول النبات."
       },
       "note": {
-        "ar": "مثال: العرق يحتوي على الماء، وهذا يبيّن أنّ الجسم يفقد جزءًا من الماء أثناء التعرّق.",
-        "fr": "Exemple : la sueur contient de l'eau, ce qui montre que le corps perd une partie de son eau lorsqu'il transpire."
+        "ar": "يحتوي العرق على الماء، وهذا يبيّن أنّ الجسم يفقد جزءاً من الماء أثناء التعرّق."
       }
     },
     {
@@ -191,25 +159,20 @@
       "order": 8,
       "type": "summary",
       "title": {
-        "ar": "الماء في الطبيعة: الحالات الفيزيائية الثلاث",
-        "fr": "L'eau dans la nature : les trois états physiques"
+        "ar": "حالات الماء في الطبيعة"
       },
       "content": {
-        "ar": "يوجد الماء في الطبيعة في ثلاث حالات فيزيائية: سائلة مثل مياه البحار والأنهار، وصلبة مثل الثلج والجليد، وغازية مثل بخار الماء الموجود في الهواء.",
-        "fr": "Dans la nature, l'eau existe sous trois états physiques : liquide, comme l'eau des mers et des fleuves ; solide, comme la neige et la glace ; et gazeux, sous forme de vapeur d'eau présente dans l'air."
+        "ar": "يوجد الماء في الطبيعة في ثلاث حالات فيزيائية: سائلة مثل مياه البحار والأنهار، وصلبة مثل الثلج والجليد، وغازية مثل بخار الماء الموجود في الهواء."
       },
       "examples": [
         {
-          "ar": "سائل: مياه البحار والأنهار والسدود.",
-          "fr": "Liquide : eau des mers, des fleuves et des barrages."
+          "ar": "الحالة السائلة: مياه البحار والأنهار والسدود."
         },
         {
-          "ar": "صلب: الثلج والجليد.",
-          "fr": "Solide : neige et glace."
+          "ar": "الحالة الصلبة: الثلج والجليد."
         },
         {
-          "ar": "غازي: بخار الماء في الهواء.",
-          "fr": "Gazeux : vapeur d'eau dans l'air."
+          "ar": "الحالة الغازية: بخار الماء في الهواء."
         }
       ]
     },
@@ -218,94 +181,76 @@
       "order": 9,
       "type": "summary",
       "title": {
-        "ar": "الخلاصة",
-        "fr": "Résumé"
+        "ar": "الخلاصة"
       },
       "content": {
-        "ar": "تحتوي المشروبات وأغلب المواد الغذائية على الماء. ويمكن الكشف عن وجوده بكبريتات النحاس اللامائية التي تتحوّل من الأبيض إلى الأزرق. الماء مكوّن أساسي للكائنات الحية وضروري للحياة.",
-        "fr": "Les boissons et la plupart des aliments contiennent de l'eau. On peut détecter sa présence avec le sulfate de cuivre anhydre, qui passe du blanc au bleu. L'eau est un constituant essentiel des êtres vivants et elle est indispensable à la vie."
+        "ar": "تحتوي المشروبات وأغلب المواد الغذائية على الماء. ويمكن الكشف عن وجوده بكبريتات النحاس اللامائية التي تتحوّل من الأبيض إلى الأزرق. الماء مكوّن أساسي للكائنات الحيّة وضروري للحياة."
       }
     }
   ],
   "vocabulary": [
     {
       "term": {
-        "ar": "إزالة العطش",
-        "fr": "Désaltération"
+        "ar": "إزالة العطش"
       },
       "meaning": {
-        "ar": "الإحساس بأنّ العطش قد خفّ بعد الشرب.",
-        "fr": "Action de calmer ou de faire disparaître la soif."
+        "ar": "الإحساس بأنّ العطش قد خفّ بعد الشرب."
       }
     },
     {
       "term": {
-        "ar": "المادة الغذائية",
-        "fr": "Aliment"
+        "ar": "المادة الغذائية"
       },
       "meaning": {
-        "ar": "مادة نأكلها أو نشربها لتلبية حاجات الجسم.",
-        "fr": "Substance que l'on mange ou boit pour répondre aux besoins du corps."
+        "ar": "مادة نأكلها أو نشربها لتلبية حاجات الجسم."
       }
     },
     {
       "term": {
-        "ar": "المكوّن الأساسي",
-        "fr": "Constituant essentiel"
+        "ar": "المكوّن الأساسي"
       },
       "meaning": {
-        "ar": "عنصر مهمّ يدخل في تركيب الشيء.",
-        "fr": "Élément important qui entre dans la composition d'une chose."
+        "ar": "عنصر مهمّ يدخل في تركيب الشيء."
       }
     },
     {
       "term": {
-        "ar": "الكائن الحي",
-        "fr": "Être vivant"
+        "ar": "الكائن الحي"
       },
       "meaning": {
-        "ar": "إنسان أو حيوان أو نبات.",
-        "fr": "Être comme un humain, un animal ou une plante."
+        "ar": "كائن مثل الإنسان أو الحيوان أو النبات."
       }
     },
     {
       "term": {
-        "ar": "الجفاف",
-        "fr": "Sécheresse"
+        "ar": "الجفاف"
       },
       "meaning": {
-        "ar": "حالة نقص الماء.",
-        "fr": "État caractérisé par un manque d'eau."
+        "ar": "حالة تتميّز بنقص الماء."
       }
     },
     {
       "term": {
-        "ar": "التعرّق",
-        "fr": "Transpiration"
+        "ar": "التعرّق"
       },
       "meaning": {
-        "ar": "إفراز العرق من الجسم.",
-        "fr": "Production de sueur par le corps."
+        "ar": "إفراز العرق من الجسم."
       }
     },
     {
       "term": {
-        "ar": "لبّ الخبز",
-        "fr": "Mie de pain"
+        "ar": "لبّ الخبز"
       },
       "meaning": {
-        "ar": "الجزء اللّيّن الموجود داخل الخبز.",
-        "fr": "Partie tendre située à l'intérieur du pain."
+        "ar": "الجزء اللّيّن الموجود داخل الخبز."
       }
     },
     {
       "term": {
-        "ar": "كبريتات النحاس اللامائية",
-        "fr": "Sulfate de cuivre anhydre"
+        "ar": "كبريتات النحاس اللامائية"
       },
       "meaning": {
-        "ar": "مادة كيميائية بيضاء تستعمل في المختبر للكشف عن الماء، ويتحوّل لونها إلى الأزرق بوجوده.",
-        "fr": "Substance chimique blanche utilisée en laboratoire pour détecter l'eau ; elle devient bleue en sa présence."
+        "ar": "مادة كيميائية بيضاء تُستعمل في المختبر للكشف عن الماء، ويتحوّل لونها إلى الأزرق عند وجوده."
       }
     }
   ],
@@ -314,154 +259,130 @@
       "id": "q1",
       "type": "mcq",
       "difficulty": {
-        "ar": "سهل",
-        "fr": "Facile"
+        "ar": "سهل"
       },
       "question": {
-        "ar": "أكمل: الماء مكوّن ... للكائنات الحيّة.",
-        "fr": "Complète : l'eau est un constituant ... des êtres vivants."
+        "ar": "أكمل: الماء مكوّن ... للكائنات الحيّة."
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "ar": "ثانوي",
-            "fr": "Secondaire"
+            "ar": "ثانوي"
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "أساسي",
-            "fr": "Essentiel"
+            "ar": "أساسي"
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "غير ضروري",
-            "fr": "Non nécessaire"
+            "ar": "غير ضروري"
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "وحيد",
-            "fr": "Unique"
+            "ar": "وحيد"
           }
         }
       ],
       "correctOptionId": "b",
       "explanation": {
-        "ar": "الماء مكوّن أساسي للكائنات الحيّة وضروري للحياة.",
-        "fr": "L'eau est un constituant essentiel des êtres vivants et elle est indispensable à la vie."
+        "ar": "الماء مكوّن أساسي للكائنات الحيّة وضروري للحياة."
       }
     },
     {
       "id": "q2",
       "type": "mcq",
       "difficulty": {
-        "ar": "سهل",
-        "fr": "Facile"
+        "ar": "سهل"
       },
       "question": {
-        "ar": "ما وظيفة كبريتات النحاس اللامائية في التجربة؟",
-        "fr": "Quel est le rôle du sulfate de cuivre anhydre dans l'expérience ?"
+        "ar": "ما وظيفة كبريتات النحاس اللامائية في التجربة؟"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "ar": "الكشف عن وجود الماء",
-            "fr": "Détecter la présence d'eau"
+            "ar": "الكشف عن وجود الماء"
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "قياس درجة الحرارة",
-            "fr": "Mesurer la température"
+            "ar": "قياس درجة الحرارة"
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "إنتاج الماء",
-            "fr": "Produire de l'eau"
+            "ar": "إنتاج الماء"
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "تلوين الزيت",
-            "fr": "Colorer l'huile"
+            "ar": "تلوين الزيت"
           }
         }
       ],
       "correctOptionId": "a",
       "explanation": {
-        "ar": "يتحوّل لون كبريتات النحاس اللامائية من الأبيض إلى الأزرق عند وجود الماء.",
-        "fr": "Le sulfate de cuivre anhydre passe du blanc au bleu en présence d'eau."
+        "ar": "يتحوّل لون كبريتات النحاس اللامائية من الأبيض إلى الأزرق عند وجود الماء."
       }
     },
     {
       "id": "q3",
       "type": "truefalse",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "كلّ السوائل تحتوي بالضرورة على الماء.",
-        "fr": "Tous les liquides contiennent nécessairement de l'eau."
+        "ar": "كلّ السوائل تحتوي بالضرورة على الماء."
       },
       "correct": false,
       "explanation": {
-        "ar": "العبارة خاطئة؛ لا يمكن تعميم وجود الماء على كل السوائل.",
-        "fr": "L'affirmation est fausse : on ne peut pas généraliser la présence d'eau à tous les liquides."
+        "ar": "العبارة خاطئة؛ لا يمكن تعميم وجود الماء على جميع السوائل."
       }
     },
     {
       "id": "q4",
       "type": "truefalse",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "كلّ المواد الغذائية تحتوي على الماء.",
-        "fr": "Tous les aliments contiennent de l'eau."
+        "ar": "كلّ المواد الغذائية تحتوي على الماء."
       },
       "correct": false,
       "explanation": {
-        "ar": "نقول إنّ أغلب المواد الغذائية تحتوي على الماء، وليس جميعها.",
-        "fr": "On dit que la plupart des aliments contiennent de l'eau, et non pas tous."
+        "ar": "أغلب المواد الغذائية تحتوي على الماء، وليس بالضرورة جميعها."
       }
     },
     {
       "id": "q5",
       "type": "classification",
       "difficulty": {
-        "ar": "سهل",
-        "fr": "Facile"
+        "ar": "سهل"
       },
       "question": {
-        "ar": "صنّف المواد حسب نتيجة التجربة المذكورة في الدرس.",
-        "fr": "Classe les produits selon le résultat de l'expérience présentée dans la leçon."
+        "ar": "صنّف المواد حسب نتيجة التجربة المذكورة في الدرس."
       },
       "categories": [
         {
           "id": "with-water",
           "label": {
-            "ar": "أظهرت وجود الماء",
-            "fr": "Présence d'eau détectée"
+            "ar": "أظهر الاختبار وجود الماء"
           }
         },
         {
           "id": "not-detected",
           "label": {
-            "ar": "لم يظهر الاختبار وجود الماء",
-            "fr": "Eau non détectée par le test"
+            "ar": "لم يُظهر الاختبار وجود الماء"
           }
         }
       ],
@@ -469,230 +390,196 @@
         {
           "id": "i1",
           "text": {
-            "ar": "عصير البرتقال",
-            "fr": "Jus d'orange"
+            "ar": "عصير البرتقال"
           },
           "correctCategory": "with-water"
         },
         {
           "id": "i2",
           "text": {
-            "ar": "الزيت المستعمل في التجربة",
-            "fr": "Huile utilisée dans l'expérience"
+            "ar": "الزيت المستعمل في التجربة"
           },
           "correctCategory": "not-detected"
         },
         {
           "id": "i3",
           "text": {
-            "ar": "المشروب الغازي",
-            "fr": "Boisson gazeuse"
+            "ar": "المشروب الغازي"
           },
           "correctCategory": "with-water"
         },
         {
           "id": "i4",
           "text": {
-            "ar": "الخبز",
-            "fr": "Pain"
+            "ar": "الخبز"
           },
           "correctCategory": "with-water"
         },
         {
           "id": "i5",
           "text": {
-            "ar": "قطعة السكر المستعملة",
-            "fr": "Morceau de sucre utilisé"
+            "ar": "قطعة السكر المستعملة"
           },
           "correctCategory": "not-detected"
         },
         {
           "id": "i6",
           "text": {
-            "ar": "الماء",
-            "fr": "Eau"
+            "ar": "الماء"
           },
           "correctCategory": "with-water"
         }
       ],
       "explanation": {
-        "ar": "تغيّر اللون إلى الأزرق يدلّ على وجود الماء في العينة المختبرة.",
-        "fr": "Le changement de couleur vers le bleu indique la présence d'eau dans l'échantillon testé."
+        "ar": "تحوّل اللون إلى الأزرق يدلّ على وجود الماء في العينة المختبرة."
       }
     },
     {
       "id": "q6",
       "type": "mcq",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "لماذا يمكن أن تجعل الرطوبة كبريتات النحاس اللامائية زرقاء؟",
-        "fr": "Pourquoi l'humidité peut-elle faire devenir bleu le sulfate de cuivre anhydre ?"
+        "ar": "لماذا يمكن أن تجعل الرطوبة كبريتات النحاس اللامائية زرقاء؟"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "ar": "لأنّ العينة تحتوي على الماء",
-            "fr": "Parce que l'échantillon contient de l'eau"
+            "ar": "لأنّ العينة تحتوي على الماء"
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "لأنّ العينة ساخنة",
-            "fr": "Parce que l'échantillon est chaud"
+            "ar": "لأنّ العينة ساخنة"
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "لأنّ العينة صلبة",
-            "fr": "Parce que l'échantillon est solide"
+            "ar": "لأنّ العينة صلبة"
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "لأنّ العينة ملوّنة",
-            "fr": "Parce que l'échantillon est coloré"
+            "ar": "لأنّ العينة ملوّنة"
           }
         }
       ],
       "correctOptionId": "a",
       "explanation": {
-        "ar": "يتغيّر لون كبريتات النحاس اللامائية عند وجود الماء.",
-        "fr": "Le sulfate de cuivre anhydre change de couleur en présence d'eau."
+        "ar": "يتغيّر لون كبريتات النحاس اللامائية عند وجود الماء."
       }
     },
     {
       "id": "q7",
       "type": "truefalse",
       "difficulty": {
-        "ar": "سهل",
-        "fr": "Facile"
+        "ar": "سهل"
       },
       "question": {
-        "ar": "النبتة الطازجة تكون عادة أكثر رطوبة من النبتة الجافة.",
-        "fr": "Une plante fraîche est généralement plus humide qu'une plante sèche."
+        "ar": "النبتة الطازجة تكون عادة أكثر رطوبة من النبتة الجافة."
       },
       "correct": true,
       "explanation": {
-        "ar": "النبتة الطازجة تحتوي عادة على ماء أكثر من النبتة التي جفّت.",
-        "fr": "Une plante fraîche contient généralement plus d'eau qu'une plante qui a séché."
+        "ar": "النبتة الطازجة تحتوي عادة على ماء أكثر من النبتة التي جفّت."
       }
     },
     {
       "id": "q8",
       "type": "mcq",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "ما الذي يمكن أن يحدث للنبتة إذا لم تحصل على ماء كافٍ؟",
-        "fr": "Que peut-il arriver à une plante si elle ne reçoit pas assez d'eau ?"
+        "ar": "ما الذي يمكن أن يحدث للنبتة إذا لم تحصل على ماء كافٍ؟"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "ar": "تذبل",
-            "fr": "Elle se flétrit"
+            "ar": "تذبل"
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "تتحوّل إلى حجر",
-            "fr": "Elle devient une pierre"
+            "ar": "تتحوّل إلى حجر"
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "تنتج ماءً",
-            "fr": "Elle produit de l'eau"
+            "ar": "تنتج ماءً"
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "لا تتأثّر أبدًا",
-            "fr": "Elle n'est jamais affectée"
+            "ar": "لا تتأثّر أبداً"
           }
         }
       ],
       "correctOptionId": "a",
       "explanation": {
-        "ar": "نقص الماء قد يسبّب ذبول النبتة.",
-        "fr": "Le manque d'eau peut provoquer le flétrissement de la plante."
+        "ar": "نقص الماء قد يسبّب ذبول النبتة."
       }
     },
     {
       "id": "q9",
       "type": "mcq",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "في أيّ حالات فيزيائية يوجد الماء في الطبيعة؟",
-        "fr": "Sous quels états physiques l'eau existe-t-elle dans la nature ?"
+        "ar": "في أيّ حالات فيزيائية يوجد الماء في الطبيعة؟"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "ar": "سائل فقط",
-            "fr": "Liquide seulement"
+            "ar": "سائل فقط"
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "صلب فقط",
-            "fr": "Solide seulement"
+            "ar": "صلب فقط"
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "سائل وصلب وغازي",
-            "fr": "Liquide, solide et gazeux"
+            "ar": "سائل وصلب وغازي"
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "غازي فقط",
-            "fr": "Gazeux seulement"
+            "ar": "غازي فقط"
           }
         }
       ],
       "correctOptionId": "c",
       "explanation": {
-        "ar": "يوجد الماء سائلاً وصلبًا وغازيًا، مثل الماء السائل والثلج وبخار الماء.",
-        "fr": "L'eau existe à l'état liquide, solide et gazeux, comme l'eau liquide, la glace et la vapeur d'eau."
+        "ar": "يوجد الماء سائلاً وصلباً وغازياً، مثل الماء السائل والثلج وبخار الماء."
       }
     },
     {
       "id": "q10",
       "type": "truefalse",
       "difficulty": {
-        "ar": "متوسّط",
-        "fr": "Moyen"
+        "ar": "متوسّط"
       },
       "question": {
-        "ar": "الماء يغطّي نحو ثلاثة أرباع سطح الأرض.",
-        "fr": "L'eau couvre environ les trois quarts de la surface terrestre."
+        "ar": "الماء يغطّي نحو ثلاثة أرباع سطح الأرض."
       },
       "correct": true,
       "explanation": {
-        "ar": "صحيح، فالماء يغطي نحو 71% من سطح الأرض، أي قرابة ثلاثة أرباعه.",
-        "fr": "Vrai : l'eau couvre environ 71 % de la surface terrestre, soit près des trois quarts."
+        "ar": "صحيح، فالماء يغطي نحو 71% من سطح الأرض، أي قرابة ثلاثة أرباعه."
       }
     }
   ]
