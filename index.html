@@ -2040,12 +2040,18 @@ function updateProgress(){
 }
 
 /* ==================================================
-   31 — BACK NAVIGATION
+   31 — READER BACK NAVIGATION
 ================================================== */
-$('#readerBack').addEventListener('click',()=>{
-  $('#finishLesson').hidden=false;
-});
 
+$('#readerBack').addEventListener('click',()=>{
+  if(APP.currentSubject){
+    openSubject(APP.currentSubject);
+  }else if(APP.currentLevel){
+    openLevel(APP.currentLevel);
+  }else{
+    showPage('home');
+  }
+});
 /* ==================================================
    32 — FIREBASE CHAT CONNECTION POINT
    قسم مستقل حتى لا يتداخل مع بقية التطبيق
