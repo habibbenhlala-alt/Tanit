@@ -1,4 +1,3 @@
-
 {
   "levels": [
     {
@@ -43,6 +42,84 @@
               "file": "lesson-phys7-03.json",
               "fr": "Les sources de l’eau",
               "ar": "مصادر الماء"
+            },
+            {
+              "id": "phys7-lesson4-water-life",
+              "file": "lesson-phys7-04.json",
+              "fr": "L’importance de l’eau dans la vie",
+              "ar": "أهميّة الماء في الحياة"
+            },
+            {
+              "id": "phys7-lesson5-water-filtration",
+              "file": "lesson-phys7-05.json",
+              "fr": "Le traitement de l’eau par filtration",
+              "ar": "معالجة الماء بالتصفية"
+            },
+            {
+              "id": "phys7-lesson6-water-distillation",
+              "file": "lesson-phys7-06.json",
+              "fr": "Le traitement de l’eau par distillation",
+              "ar": "معالجة الماء بالتقطير"
+            },
+            {
+              "id": "phys7-lesson7-drinking-water",
+              "file": "lesson-phys7-07.json",
+              "fr": "L’eau potable",
+              "ar": "الماء الشروب"
+            },
+            {
+              "id": "phys7-lesson8-water-pollution-1",
+              "file": "lesson-phys7-08.json",
+              "fr": "La protection de l’eau contre la pollution (1)",
+              "ar": "المحافظة على الماء من التلوّث (1)"
+            },
+            {
+              "id": "phys7-lesson9-water-pollution-2",
+              "file": "lesson-phys7-09.json",
+              "fr": "La protection de l’eau contre la pollution (2)",
+              "ar": "المحافظة على الماء من التلوّث (2)"
+            },
+            {
+              "id": "phys7-lesson10-atmospheric-pressure",
+              "file": "lesson-phys7-10.json",
+              "fr": "La pression atmosphérique : preuve de son existence",
+              "ar": "الضغط الجوي - إثبات وجوده"
+            },
+            {
+              "id": "phys7-lesson11-measure-pressure",
+              "file": "lesson-phys7-11.json",
+              "fr": "La mesure de la pression atmosphérique",
+              "ar": "قيس الضغط الجوي"
+            },
+            {
+              "id": "phys7-lesson12-measure-pressure-part2",
+              "file": "lesson-phys7-12.json",
+              "fr": "La mesure de la pression atmosphérique",
+              "ar": "قيس الضغط الجوي"
+            },
+            {
+              "id": "phys7-lesson13-air-pollution",
+              "file": "lesson-phys7-13.json",
+              "fr": "La pollution de l’air : causes et dangers",
+              "ar": "تلوّث الهواء - مسبّباته ومخاطره"
+            },
+            {
+              "id": "phys7-lesson14-reducing-air-pollution",
+              "file": "lesson-phys7-14.json",
+              "fr": "La réduction de la pollution de l’air",
+              "ar": "الحدّ من تلوّث الهواء"
+            },
+            {
+              "id": "phys7-lesson15-ozone-layer",
+              "file": "lesson-phys7-15.json",
+              "fr": "La couche d’ozone",
+              "ar": "طبقة الأوزون"
+            },
+            {
+              "id": "phys7-lesson16-volume",
+              "file": "lesson-phys7-16.json",
+              "fr": "Le volume",
+              "ar": "الحجم"
             }
           ]
         }
@@ -66,8 +143,7 @@
           "fr": "SVT",
           "ar": "علوم الحياة والأرض",
           "lessons": []
-        },
-        {
+        },        {
           "id": "phys",
           "icon": "⚡",
           "fr": "Physique",
@@ -214,8 +290,7 @@
                       "file": "lesson-svt1-bouturage.json",
                       "fr": "Le bouturage",
                       "ar": "التعقيل"
-                    },
-                    {
+                    },                    {
                       "id": "svt1-marcottage-greffage",
                       "file": "lesson-svt1-marcottage-greffage.json",
                       "fr": "Le marcottage et le greffage",
