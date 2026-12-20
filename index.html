@@ -1392,6 +1392,10 @@ function nextCard(){
 
 function previousCard(){
   if(APP.cardIndex <= 0)return;
+
+  APP.cardIndex--;
+  renderCardStack();
+}
 /* ==================================================
    17 — LOAD A LESSON
 ================================================== */
