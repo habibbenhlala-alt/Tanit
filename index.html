@@ -1467,11 +1467,23 @@ function renderFullLesson(data){
     const section=document.createElement('section');
     section.className='lesson-part';
 
-    const heading=part.ar||part.title||('الجزء '+(index+1));
+const title=document.createElement('h2');
 
-    const title=document.createElement('h2');
-    title.textContent=heading;
-    section.appendChild(title);
+if(part.fr){
+  const fr=document.createElement('div');
+  fr.className='lesson-fr';
+  fr.textContent=part.fr;
+  title.appendChild(fr);
+}
+
+if(part.ar||part.title){
+  const ar=document.createElement('div');
+  ar.className='lesson-ar';
+  ar.textContent=part.ar||part.title;
+  title.appendChild(ar);
+}
+
+section.appendChild(title);
 
     const cards=Array.isArray(part.cards)?part.cards:[];
 
