@@ -1455,113 +1455,177 @@ async function openLesson(lesson){
 /* ==================================================
    18 — FULL LESSON CONTENT
 ================================================== */
+function lessonValue(value){
+  if(value===null||value===undefined)return '';
+  if(typeof value==='string'||typeof value==='number')return String(value);
+  if(typeof value==='object'){
+    return String(value.ar||value.fr||value.text||value.value||'');
+  }
+  return '';
+}
 
 function renderFullLesson(data){
   const content=$('#lessonContent');
   content.innerHTML='';
-
-  const parts=Array.isArray(data.parts)?data.parts:[];
   let pointCount=0;
 
-  parts.forEach((part,index)=>{
+  function addText(parent,value,className){
+    const text=lessonValue(value);
+    if(!text)return;
+    const el=document.createElement('div');
+    if(className)el.className=className;
+    el.textContent=text;
+    parent.appendChild(el);
+    pointCount++;
+  }
+
+  function renderCard(card,parent){
+    const point=document.createElement('div');
+    point.className='lesson-point';
+
+    addText(point,card.title,'lesson-ar');
+    addText(point,card.fr,'lesson-fr');
+    addText(point,card.ar,'lesson-ar');
+    addText(point,card.content,'lesson-ar');
+    addText(point,card.observations,'lesson-ar');
+    addText(point,card.conclusions,'lesson-ar');
+
+    if(Array.isArray(card.examples)){
+      card.examples.forEach(example=>{
+        addText(point,example,'lesson-ar');
+      });
+    }
+
+    if(card.note){
+      const note=document.createElement('div');
+      note.className='lesson-ar';
+      note.textContent='ملاحظة: '+lessonValue(card.note);
+      point.appendChild(note);
+      pointCount++;
+    }
+
+    if(card.img||card.image){
+      const img=document.createElement('img');
+      img.src=card.img||card.image;
+      img.alt='صورة توضيحية';
+      img.loading='lazy';
+      point.appendChild(img);
+    }
+
+    if(point.textContent.trim()||card.img||card.image){
+      parent.appendChild(point);
+    }
+  }
+
+  function renderSection(title,cards){
     const section=document.createElement('section');
     section.className='lesson-part';
 
-const title=document.createElement('h2');
+    if(title){
+      const heading=document.createElement('h2');
+      heading.className='lesson-ar';
+      heading.textContent=lessonValue(title);
+      section.appendChild(heading);
+    }
 
-if(part.fr){
-  const fr=document.createElement('div');
-  fr.className='lesson-fr';
-  fr.textContent=part.fr;
-  title.appendChild(fr);
-}
-
-if(part.ar||part.title){
-  const ar=document.createElement('div');
-  ar.className='lesson-ar';
-  ar.textContent=part.ar||part.title;
-  title.appendChild(ar);
-}
-
-section.appendChild(title);
-
-    const cards=Array.isArray(part.cards)?part.cards:[];
-
-    cards.forEach(card=>{
-      const point=document.createElement('div');
-      point.className='lesson-point';
-
-      if(card.fr){
-        const fr=document.createElement('div');
-        fr.className='lesson-fr';
-        fr.textContent=card.fr;
-        point.appendChild(fr);
-      }
-
-      if(card.ar){
-        const ar=document.createElement('div');
-        ar.className='lesson-ar';
-        ar.textContent=card.ar;
-        point.appendChild(ar);
-      }
-
-      if(card.img){
-        const img=document.createElement('img');
-        img.src=card.img;
-        img.alt='صورة توضيحية';
-        img.loading='lazy';
-        point.appendChild(img);
-      }
-
-      if(point.textContent.trim()||card.img){
-        section.appendChild(point);
-        pointCount++;
-      }
+    (Array.isArray(cards)?cards:[]).forEach(card=>{
+      renderCard(card,section);
     });
 
-    if(cards.length||part.ar||part.title){
+    if(section.children.length){
       content.appendChild(section);
     }
+  }
+
+  /* الدروس الجديدة: cards */
+  if(Array.isArray(data.cards)&&data.cards.length){
+    renderSection(data.title,data.cards);
+  }
+
+  /* الدروس القديمة: parts */
+  const parts=Array.isArray(data.parts)?data.parts:[];
+
+  parts.forEach(part=>{
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=document.createElement('h2');
+
+    if(part.fr){
+      const fr=document.createElement('div');
+      fr.className='lesson-fr';
+      fr.textContent=lessonValue(part.fr);
+      heading.appendChild(fr);
+    }
+
+    if(part.ar||part.title){
+      const ar=document.createElement('div');
+      ar.className='lesson-ar';
+      ar.textContent=lessonValue(part.ar||part.title);
+      heading.appendChild(ar);
+    }
+
+    section.appendChild(heading);
+
+    (Array.isArray(part.cards)?part.cards:[]).forEach(card=>{
+      renderCard(card,section);
+    });
+
+    content.appendChild(section);
   });
 
+  /* الأقسام الإضافية القديمة */
   const sections=Array.isArray(data.sections)?data.sections:[];
 
   sections.forEach(item=>{
-    const section=document.createElement('section');
-    section.className='lesson-part';
-
-    const title=document.createElement('h2');
-    title.textContent=item.ar||item.title||'معلومة إضافية';
-    section.appendChild(title);
-
-    const point=document.createElement('div');
-    point.className='lesson-point';
-    point.textContent=item.ar||item.text||'';
-
-    section.appendChild(point);
-    content.appendChild(section);
-    pointCount++;
+    renderSection(item.ar||item.title||'معلومة إضافية',[
+      {content:item.text||item.ar}
+    ]);
   });
 
-  const summary=Array.isArray(data.summary)?data.summary:[];
-
-  if(summary.length){
+  /* الخلاصة */
+  if(Array.isArray(data.summary)&&data.summary.length){
     const section=document.createElement('section');
     section.className='lesson-part';
 
-    const title=document.createElement('h2');
-    title.textContent='الخلاصة';
-    section.appendChild(title);
+    const heading=document.createElement('h2');
+    heading.textContent='الخلاصة';
+    section.appendChild(heading);
 
-    summary.forEach(item=>{
+    data.summary.forEach(item=>{
       const point=document.createElement('div');
       point.className='lesson-point';
-      point.textContent=
-        typeof item==='string'
-          ?item
-          :(item.ar||item.text||'');
+      point.textContent=lessonValue(item);
+      section.appendChild(point);
+      pointCount++;
+    });
+
+    content.appendChild(section);
+  }
+
+  /* المفردات */
+  if(Array.isArray(data.vocabulary)&&data.vocabulary.length){
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=document.createElement('h2');
+    heading.textContent='المفردات';
+    section.appendChild(heading);
+
+    data.vocabulary.forEach(item=>{
+      const point=document.createElement('div');
+      point.className='lesson-point';
+
+      if(typeof item==='object'){
+        point.textContent=
+          lessonValue(item.term||item.word||item.fr)+' : '+
+          lessonValue(item.ar||item.definition||item.meaning);
+      }else{
+        point.textContent=lessonValue(item);
+      }
 
       section.appendChild(point);
+      pointCount++;
     });
 
     content.appendChild(section);
@@ -1576,7 +1640,11 @@ section.appendChild(title);
   renderLessonSource(data);
 
   $('#readerProgressBar').style.width='100%';
-}
+     }
+
+
+    
+
 
 /* ==================================================
    19 — VIDEO
