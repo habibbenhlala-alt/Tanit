@@ -1699,7 +1699,7 @@ function renderLessonVideo(data){
 
 function renderLessonSource(data){
   const source=$('#lessonSource');
-  const value=data.src||data.source||'';
+  const value=lessonValue(data.src||data.source||'');
 
   if(!value){
     source.hidden=true;
@@ -1708,7 +1708,7 @@ function renderLessonSource(data){
   }
 
   source.hidden=false;
-  source.textContent='المصدر: '+String(value);
+  source.textContent='المصدر: '+value;
 }
      /* ==================================================
    21 — FINAL QUIZ ONLY
