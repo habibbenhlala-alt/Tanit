@@ -1737,12 +1737,39 @@ function renderFinalQuizQuestion(){
   let selected=null;
   const total=APP.quizzes.length;
 
+  const questionText=lessonValue(q.question||q.q);
+  const rawOptions=Array.isArray(q.options)?q.options:[];
+
+  const optionsData=rawOptions.map(option=>{
+    if(typeof option==='object'){
+      return {
+        id:option.id,
+        text:lessonValue(option.text||option.ar||option.fr)
+      };
+    }
+
+    return {
+      id:null,
+      text:lessonValue(option)
+    };
+  });
+
+  let correctIndex=-1;
+
+  if(q.correctOptionId!==undefined){
+    correctIndex=optionsData.findIndex(
+      option=>String(option.id)===String(q.correctOptionId)
+    );
+  }else{
+    correctIndex=Number(q.answer);
+  }
+
   area.innerHTML=`
     <div class="quiz-panel">
       <div class="eyebrow">TANIT · FINAL TEST</div>
       <h3>اختبار نهاية الدرس</h3>
       <p>السؤال ${APP.quizIndex+1} من ${total}</p>
-      <strong>${safeText(q.q||'')}</strong>
+      <strong id="quizQuestion"></strong>
       <div id="quizOptions"></div>
       <div id="quizFeedback" class="quiz-feedback"></div>
       <button class="primary-btn quiz-action" id="checkQuizAnswer">
@@ -1750,18 +1777,20 @@ function renderFinalQuizQuestion(){
       </button>
     </div>`;
 
+  $('#quizQuestion').textContent=questionText;
+
   const options=$('#quizOptions');
 
-  (q.options||[]).forEach((option,index)=>{
+  optionsData.forEach((option,index)=>{
     const button=document.createElement('button');
     button.className='quiz-option';
-    button.textContent=option;
+    button.textContent=option.text;
 
     button.addEventListener('click',()=>{
       selected=index;
 
-      options.querySelectorAll('button').forEach(x=>{
-        x.classList.remove('selected');
+      options.querySelectorAll('button').forEach(el=>{
+        el.classList.remove('selected');
       });
 
       button.classList.add('selected');
@@ -1776,26 +1805,45 @@ function renderFinalQuizQuestion(){
       return;
     }
 
-    const correct=Number(q.answer);
-    const isCorrect=selected===correct;
+    const isCorrect=selected===correctIndex;
 
     if(isCorrect)APP.quizScore++;
 
     options.querySelectorAll('button').forEach((button,index)=>{
       button.disabled=true;
 
-      if(index===correct)button.classList.add('correct');
+      if(index===correctIndex){
+        button.classList.add('correct');
+      }
 
       if(index===selected&&!isCorrect){
         button.classList.add('incorrect');
       }
     });
 
-    $('#quizFeedback').innerHTML=`
-      <strong>${isCorrect?'إجابة صحيحة ✓':'الإجابة غير صحيحة'}</strong>
-      <div>الإجابة الصحيحة: ${safeText(q.options?.[correct]||'')}</div>
-      ${q.explain?'<div>التفسير: '+safeText(q.explain)+'</div>':''}
-    `;
+    const feedback=$('#quizFeedback');
+    const result=document.createElement('strong');
+
+    result.textContent=isCorrect
+      ?'إجابة صحيحة ✓'
+      :'الإجابة غير صحيحة';
+
+    feedback.appendChild(result);
+
+    const correct=document.createElement('div');
+    correct.textContent=
+      'الإجابة الصحيحة: '+
+      (optionsData[correctIndex]?.text||'غير محددة');
+
+    feedback.appendChild(correct);
+
+    const explanation=lessonValue(q.explanation||q.explain);
+
+    if(explanation){
+      const explain=document.createElement('div');
+      explain.textContent='التفسير: '+explanation;
+      feedback.appendChild(explain);
+    }
 
     const next=$('#checkQuizAnswer');
 
@@ -1815,8 +1863,11 @@ function renderFinalQuizQuestion(){
     };
   });
 
-  area.scrollIntoView({behavior:'smooth',block:'start'});
-}
+  area.scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+       }
 
 /* ==================================================
    22 — FINISH LESSON
