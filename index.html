@@ -1479,6 +1479,13 @@ function renderFullLesson(data){
       const point=document.createElement('div');
       point.className='lesson-point';
 
+      if(card.fr){
+        const fr=document.createElement('div');
+        fr.className='lesson-fr';
+        fr.textContent=card.fr;
+        point.appendChild(fr);
+      }
+
       if(card.ar){
         const ar=document.createElement('div');
         ar.className='lesson-ar';
