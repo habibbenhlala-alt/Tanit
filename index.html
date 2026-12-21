@@ -898,19 +898,30 @@ function getLessonsFromChapter(chapter){
 function getLessonFile(lesson){
   return lesson?.file || lesson?.path || lesson?.json || lesson?.url || '';
 }
+
 function getLessonTitle(lesson){
   return pickText(lesson?.title) ||
-         lesson?.fr || lesson?.name ||
-         lesson?.id || 'درس بدون عنوان';
+         lesson?.ar || lesson?.fr ||
+         lesson?.name || lesson?.id || 'درس بدون عنوان';
 }
+
 function getChapterTitle(chapter){
   return pickText(chapter?.title) ||
-         chapter?.fr || chapter?.name || 'فصل';
+         chapter?.ar || chapter?.fr || chapter?.name || 'فصل';
 }
+
 function getSubjectTitle(subject){
   return pickText(subject?.title) ||
-         subject?.fr || subject?.name || subject?.id || 'مادة';
+         subject?.ar || subject?.fr ||
+         subject?.name || subject?.id || 'مادة';
 }
+
+function getLevelTitle(level){
+  return pickText(level?.title) ||
+         level?.ar || level?.fr ||
+         level?.name || level?.id || 'مستوى';
+}
+
 function getLevelTitle(level){
   return pickText(level?.title) ||
          level?.fr || level?.name || level?.id || 'مستوى';
