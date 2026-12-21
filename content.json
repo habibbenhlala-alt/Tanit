@@ -95,11 +95,9 @@
             {"id":"phys7-lesson28","file":"lesson-phys7-28.json","ar":"شدة التيار الكهربائي"},
             {"id":"phys7-lesson29","file":"lesson-phys7-29.json","ar":"قيس شدة التيار الكهربائي"},
             {"id":"phys7-lesson30","file":"lesson-phys7-30.json","ar":"خاصية شدة التيار الكهربائي في دارة بالتسلسل"}
-          ]
-        }
+         }
       ]
-    }
-
+    },
     {
       "id": "8",
       "fr": "8ème année",
