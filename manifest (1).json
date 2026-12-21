@@ -1,0 +1,157 @@
+{
+  "project": "TanIT",
+  "subject": "phys",
+  "level": 8,
+  "title": "العلوم الفيزيائية - السنة الثامنة أساسي",
+  "lessonCount": 21,
+  "lessons": [
+    {
+      "id": "phys8-01",
+      "title": "تراصّ المادة",
+      "file": "lessons/phys8_01.json",
+      "pages": "13-27",
+      "chapter": "المادة في الطبيعة"
+    },
+    {
+      "id": "phys8-02",
+      "title": "المحاليل المائية",
+      "file": "lessons/phys8_02.json",
+      "pages": "28-33",
+      "chapter": "المادة في الطبيعة"
+    },
+    {
+      "id": "phys8-03",
+      "title": "تركيز محلول مائي",
+      "file": "lessons/phys8_03.json",
+      "pages": "34-38",
+      "chapter": "المادة في الطبيعة"
+    },
+    {
+      "id": "phys8-04",
+      "title": "الإشباع والانحلالية",
+      "file": "lessons/phys8_04.json",
+      "pages": "39-50",
+      "chapter": "المادة في الطبيعة"
+    },
+    {
+      "id": "phys8-05",
+      "title": "بنية المادة وتجزئتها",
+      "file": "lessons/phys8_05.json",
+      "pages": "51-63",
+      "chapter": "المادة في الطبيعة"
+    },
+    {
+      "id": "phys8-06",
+      "title": "الضغط الجوي",
+      "file": "lessons/phys8_06.json",
+      "pages": "64-65",
+      "chapter": "الضغط الجوي والاحتراق"
+    },
+    {
+      "id": "phys8-07",
+      "title": "الطقس والتقلبات الجوية",
+      "file": "lessons/phys8_07.json",
+      "pages": "66-74",
+      "chapter": "الضغط الجوي والاحتراق"
+    },
+    {
+      "id": "phys8-08",
+      "title": "دور الهواء في الاحتراق",
+      "file": "lessons/phys8_08.json",
+      "pages": "75-77",
+      "chapter": "الضغط الجوي والاحتراق"
+    },
+    {
+      "id": "phys8-09",
+      "title": "الاحتراق التام وغير التام",
+      "file": "lessons/phys8_09.json",
+      "pages": "78-87",
+      "chapter": "الضغط الجوي والاحتراق"
+    },
+    {
+      "id": "phys8-10",
+      "title": "توزيع التيار الكهربائي",
+      "file": "lessons/phys8_10.json",
+      "pages": "88-87",
+      "chapter": "الكهرمغناطيس"
+    },
+    {
+      "id": "phys8-11",
+      "title": "التوتر الكهربائي وقياسه",
+      "file": "lessons/phys8_11.json",
+      "pages": "88-100",
+      "chapter": "الكهرمغناطيس"
+    },
+    {
+      "id": "phys8-12",
+      "title": "توزيع التوتر في الدارة",
+      "file": "lessons/phys8_12.json",
+      "pages": "101-102",
+      "chapter": "الكهرمغناطيس"
+    },
+    {
+      "id": "phys8-13",
+      "title": "ملاءمة قطبي المولد والمستقبل",
+      "file": "lessons/phys8_13.json",
+      "pages": "103-107",
+      "chapter": "الكهرمغناطيس"
+    },
+    {
+      "id": "phys8-14",
+      "title": "مفهوم الرؤية ومصادر الضوء",
+      "file": "lessons/phys8_14.json",
+      "pages": "108-113",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-15",
+      "title": "كواشف الضوء وشروط الرؤية",
+      "file": "lessons/phys8_15.json",
+      "pages": "114-120",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-16",
+      "title": "الخصائص البصرية للأوساط",
+      "file": "lessons/phys8_16.json",
+      "pages": "121-124",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-17",
+      "title": "الانتشار المستقيمي للضوء",
+      "file": "lessons/phys8_17.json",
+      "pages": "125-127",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-18",
+      "title": "الحزم الضوئية",
+      "file": "lessons/phys8_18.json",
+      "pages": "128-132",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-19",
+      "title": "الغرفة المظلمة وآلة التصوير",
+      "file": "lessons/phys8_19.json",
+      "pages": "133-136",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-20",
+      "title": "الظل والظليل",
+      "file": "lessons/phys8_20.json",
+      "pages": "137-141",
+      "chapter": "الضوء"
+    },
+    {
+      "id": "phys8-21",
+      "title": "أطوار القمر والخسوف والكسوف",
+      "file": "lessons/phys8_21.json",
+      "pages": "142-145",
+      "chapter": "الضوء"
+    }
+  ],
+  "note": "حزمة أولية مرتبة وفق خريطة الكتاب. الدروس المختصرة تحتاج مراجعة تفصيلية للأنشطة والتمارين والرسوم قبل اعتبارها نسخة نهائية للنشر."
+}
