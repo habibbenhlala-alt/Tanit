@@ -1,2 +1,88 @@
-{"name":"TANIT — Apprendre autrement","short_name":"TANIT","description":"نفهموا، نتعلموا، ونتقدموا مع بعضنا","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#06382b","theme_color":"#0b5d46","lang":"ar","dir":"rtl","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
-  
+{
+  "project": "TanIT",
+  "subject": "svt",
+  "level": "8",
+  "language": "ar",
+  "lessons": [
+    {
+      "id": "svt8_01_water",
+      "file": "lessons/svt8_01_water.json",
+      "ar": "تغطية حاجة النبات الأخضر للماء"
+    },
+    {
+      "id": "svt8_02_mineral",
+      "file": "lessons/svt8_02_mineral.json",
+      "ar": "تغطية حاجة النبات الأخضر للأملاح المعدنية"
+    },
+    {
+      "id": "svt8_03_photosynthesis",
+      "file": "lessons/svt8_03_photosynthesis.json",
+      "ar": "التركيب الضوئي"
+    },
+    {
+      "id": "svt8_04_photosynthesis_factors",
+      "file": "lessons/svt8_04_photosynthesis_factors.json",
+      "ar": "تحسين الإنتاج النباتي بالتأثير على شروط التركيب الضوئي"
+    },
+    {
+      "id": "svt8_05_vegetative",
+      "file": "lessons/svt8_05_vegetative.json",
+      "ar": "التكاثر الخضري عند النبات الزهري"
+    },
+    {
+      "id": "svt8_06_sexual",
+      "file": "lessons/svt8_06_sexual.json",
+      "ar": "التكاثر الجنسي عند النبات الزهري"
+    },
+    {
+      "id": "svt8_07_germination",
+      "file": "lessons/svt8_07_germination.json",
+      "ar": "الإنبات والنمو"
+    },
+    {
+      "id": "svt8_08_biofarming",
+      "file": "lessons/svt8_08_biofarming.json",
+      "ar": "الفلاحة البيولوجية"
+    },
+    {
+      "id": "svt8_09_diet_types",
+      "file": "lessons/svt8_09_diet_types.json",
+      "ar": "تنوع الأنظمة الغذائية عند الحيوانات"
+    },
+    {
+      "id": "svt8_10_animal_feed",
+      "file": "lessons/svt8_10_animal_feed.json",
+      "ar": "تحسين الإنتاج الحيواني بالتأثير على غذائه"
+    },
+    {
+      "id": "svt8_11_birds_reproduction",
+      "file": "lessons/svt8_11_birds_reproduction.json",
+      "ar": "التكاثر عند الطيور"
+    },
+    {
+      "id": "svt8_12_animal_reproduction_improve",
+      "file": "lessons/svt8_12_animal_reproduction_improve.json",
+      "ar": "تحسين إنتاج بعض الحيوانات بالتأثير على تكاثرها"
+    },
+    {
+      "id": "svt8_13_animal_growth_study",
+      "file": "lessons/svt8_13_animal_growth_study.json",
+      "ar": "دراسة النمو عند بعض الحيوانات"
+    },
+    {
+      "id": "svt8_14_animal_growth_improve",
+      "file": "lessons/svt8_14_animal_growth_improve.json",
+      "ar": "تحسين الإنتاج الحيواني بالتأثير على النمو"
+    },
+    {
+      "id": "svt8_15_food_relationships",
+      "file": "lessons/svt8_15_food_relationships.json",
+      "ar": "العلاقات الغذائية بين الكائنات الحية"
+    },
+    {
+      "id": "svt8_16_ecological_balance",
+      "file": "lessons/svt8_16_ecological_balance.json",
+      "ar": "التوازن البيئي"
+    }
+  ]
+}
