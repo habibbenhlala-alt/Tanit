@@ -1,130 +1,107 @@
+
 {
   "levels": [
     {
       "id": "7",
-      "fr": "7ème année",
-      "ar": "7 إعدادي",
+      "ar": "السابعة أساسي",
       "subjects": [
         {
           "id": "math",
           "icon": "📐",
-          "fr": "Mathématiques",
           "ar": "الرياضيات",
-          "lessons": []
+          "lessons": [
+            {"id":"math7-01","file":"math-7b-lesson-01-natural-number-operations.json","ar":"العمليات على الأعداد الصحيحة الطبيعية"},
+            {"id":"math7-02","file":"math-7b-lesson-02-powers-natural-numbers.json","ar":"قوى الأعداد الصحيحة الطبيعية"},
+            {"id":"math7-03","file":"math-7b-lesson-03-divisibility-factors.json","ar":"قواسم عدد صحيح طبيعي ومضاعفاته"},
+            {"id":"math7-04","file":"math-7b-lesson-04-decimal-numbers.json","ar":"الأعداد العشرية"},
+            {"id":"math7-05","file":"math-7b-lesson-05-relative-decimals.json","ar":"الأعداد العشرية النسبية"},
+            {"id":"math7-06","file":"math-7b-lesson-06-fraction-notations.json","ar":"كتابات مختلفة لعدد كسري"},
+            {"id":"math7-07","file":"math-7b-lesson-07-compare-fractions.json","ar":"مقارنة الأعداد الكسرية"},
+            {"id":"math7-08","file":"math-7b-lesson-08-fraction-operations.json","ar":"العمليات على الأعداد الكسرية"},
+            {"id":"math7-09","file":"math-7b-lesson-09-approximation-percentages-scale.json","ar":"القيم التقريبية والنسب المائوية والسلم"},
+            {"id":"math7-10","file":"math-7b-lesson-10-literal-expressions-equations.json","ar":"عبارات حرفية ومعادلات"},
+            {"id":"math7-11","file":"math-7b-lesson-11-direct-proportionality.json","ar":"وضعيات تناسب طردي"},
+            {"id":"math7-12","file":"math-7b-lesson-12-inverse-proportionality.json","ar":"وضعيات تناسب عكسي"},
+            {"id":"math7-13","file":"math-7b-lesson-13-statistics.json","ar":"وضعيات إحصائية"},
+            {"id":"math7-14","file":"math-7b-lesson-14-probability.json","ar":"أمثلة لوضعيات عشوائية"},
+            {"id":"math7-15","file":"math-7b-lesson-15-perpendicular-bisector.json","ar":"المتوسط العمودي لقطعة مستقيم"},
+            {"id":"math7-16","file":"math-7b-lesson-16-perpendicular-parallel-properties.json","ar":"خاصيات التعامد والتوازي"},
+            {"id":"math7-17","file":"math-7b-lesson-17-distance-point-line.json","ar":"بعد نقطة عن مستقيم"},
+            {"id":"math7-18","file":"math-7b-lesson-18-circle-line-position.json","ar":"الوضعية النسبية لدائرة ومستقيم"},
+            {"id":"math7-19","file":"math-7b-lesson-19-angles.json","ar":"الزوايا"},
+            {"id":"math7-20","file":"math-7b-lesson-20-axial-symmetry.json","ar":"التناظر المحوري"},
+            {"id":"math7-21","file":"math-7b-lesson-21-triangle-construction.json","ar":"أنشطة بناء مثلث"},
+            {"id":"math7-22","file":"math-7b-lesson-22-notable-lines-triangle.json","ar":"المستقيمات المعتبرة في المثلث"},
+            {"id":"math7-23","file":"math-7b-lesson-23-special-triangles.json","ar":"المثلثات الخاصة"},
+            {"id":"math7-24","file":"math-7b-lesson-24-quadrilaterals-rectangle-square-rhombus.json","ar":"المستطيل والمعين والمربع"},
+            {"id":"math7-25","file":"math-7b-lesson-25-parallelogram.json","ar":"متوازي الأضلاع"},
+            {"id":"math7-26","file":"math-7b-lesson-26-right-prism.json","ar":"الموشور القائم"},
+            {"id":"math7-27","file":"math-7b-lesson-27-right-cylinder.json","ar":"الأسطوانة الدائرية القائمة"}
+          ]
         },
         {
           "id": "svt",
           "icon": "🧬",
-          "fr": "SVT",
           "ar": "علوم الحياة والأرض",
-          "lessons": []
+          "lessons": [
+            {"id":"svt7-01","file":"lesson-svt7-01.json","ar":"مكوّنات الوسط البيئي"},
+            {"id":"svt7-02","file":"lesson-svt7-02.json","ar":"العلاقات بين مكوّنات الوسط البيئي"},
+            {"id":"svt7-03","file":"lesson-svt7-03.json","ar":"تنوّع الأوساط البيئية"},
+            {"id":"svt7-04","file":"lesson-svt7-04.json","ar":"خصائص الصخور الرسوبية"},
+            {"id":"svt7-05","file":"lesson-svt7-05.json","ar":"فوائد الصخور الرسوبية واستعمالاتها"},
+            {"id":"svt7-06","file":"lesson-svt7-06.json","ar":"مكوّنات التربة وخصائصها وأنواعها"},
+            {"id":"svt7-07","file":"lesson-svt7-07.json","ar":"التربة وعلاقتها بالكائنات الحية"},
+            {"id":"svt7-08","file":"lesson-svt7-08.json","ar":"المحافظة على التربة"},
+            {"id":"svt7-09","file":"lesson-svt7-09.json","ar":"تنوّع الفقاريات وتصنيفها"},
+            {"id":"svt7-10","file":"lesson-svt7-10.json","ar":"تنوّع الحيوانات اللافقارية وتصنيفها"},
+            {"id":"svt7-11","file":"lesson-svt7-11.json","ar":"تنوّع النباتات الزهرية وتصنيفها"},
+            {"id":"svt7-12","file":"lesson-svt7-12.json","ar":"تنوّع الكائنات الدقيقة"},
+            {"id":"svt7-13","file":"lesson-svt7-13.json","ar":"الخلية: الوحدة التركيبية للكائنات الحية"},
+            {"id":"svt7-14","file":"lesson-svt7-14.json","ar":"دور الإنسان في المحافظة على التنوع البيولوجي"}
+          ]
         },
         {
           "id": "phys",
           "icon": "⚡",
-          "fr": "Physique",
           "ar": "الفيزياء",
           "lessons": [
-            {
-              "id": "phys7-lesson1-matiere",
-              "file": "lesson-phys7-01.json",
-              "fr": "Définition de la matière",
-              "ar": "تعريف المادة"
-            },
-            {
-              "id": "phys7-lesson2-etats-matiere",
-              "file": "lesson-phys7-02.json",
-              "fr": "Les états physiques de la matière",
-              "ar": "الحالات الفيزيائية للمادة"
-            },
-            {
-              "id": "phys7-lesson3-sources-eau",
-              "file": "lesson-phys7-03.json",
-              "fr": "Les sources de l’eau",
-              "ar": "مصادر الماء"
-            },
-            {
-              "id": "phys7-lesson4-water-life",
-              "file": "lesson-phys7-04.json",
-              "fr": "L’importance de l’eau dans la vie",
-              "ar": "أهميّة الماء في الحياة"
-            },
-            {
-              "id": "phys7-lesson5-water-filtration",
-              "file": "lesson-phys7-05.json",
-              "fr": "Le traitement de l’eau par filtration",
-              "ar": "معالجة الماء بالتصفية"
-            },
-            {
-              "id": "phys7-lesson6-water-distillation",
-              "file": "lesson-phys7-06.json",
-              "fr": "Le traitement de l’eau par distillation",
-              "ar": "معالجة الماء بالتقطير"
-            },
-            {
-              "id": "phys7-lesson7-drinking-water",
-              "file": "lesson-phys7-07.json",
-              "fr": "L’eau potable",
-              "ar": "الماء الشروب"
-            },
-            {
-              "id": "phys7-lesson8-water-pollution-1",
-              "file": "lesson-phys7-08.json",
-              "fr": "La protection de l’eau contre la pollution (1)",
-              "ar": "المحافظة على الماء من التلوّث (1)"
-            },
-            {
-              "id": "phys7-lesson9-water-pollution-2",
-              "file": "lesson-phys7-09.json",
-              "fr": "La protection de l’eau contre la pollution (2)",
-              "ar": "المحافظة على الماء من التلوّث (2)"
-            },
-            {
-              "id": "phys7-lesson10-atmospheric-pressure",
-              "file": "lesson-phys7-10.json",
-              "fr": "La pression atmosphérique : preuve de son existence",
-              "ar": "الضغط الجوي - إثبات وجوده"
-            },
-            {
-              "id": "phys7-lesson11-measure-pressure",
-              "file": "lesson-phys7-11.json",
-              "fr": "La mesure de la pression atmosphérique",
-              "ar": "قيس الضغط الجوي"
-            },
-            {
-              "id": "phys7-lesson12-measure-pressure-part2",
-              "file": "lesson-phys7-12.json",
-              "fr": "La mesure de la pression atmosphérique",
-              "ar": "قيس الضغط الجوي"
-            },
-            {
-              "id": "phys7-lesson13-air-pollution",
-              "file": "lesson-phys7-13.json",
-              "fr": "La pollution de l’air : causes et dangers",
-              "ar": "تلوّث الهواء - مسبّباته ومخاطره"
-            },
-            {
-              "id": "phys7-lesson14-reducing-air-pollution",
-              "file": "lesson-phys7-14.json",
-              "fr": "La réduction de la pollution de l’air",
-              "ar": "الحدّ من تلوّث الهواء"
-            },
-            {
-              "id": "phys7-lesson15-ozone-layer",
-              "file": "lesson-phys7-15.json",
-              "fr": "La couche d’ozone",
-              "ar": "طبقة الأوزون"
-            },
-            {
-              "id": "phys7-lesson16-volume",
-              "file": "lesson-phys7-16.json",
-              "fr": "Le volume",
-              "ar": "الحجم"
-            }
+            {"id":"phys7-lesson1-matiere","file":"lesson-phys7-01.json","ar":"تعريف المادة"},
+            {"id":"phys7-lesson2-etats-matiere","file":"lesson-phys7-02.json","ar":"الحالات الفيزيائية للمادة"},
+            {"id":"phys7-lesson3-sources-eau","file":"lesson-phys7-03.json","ar":"مصادر الماء"},
+            {"id":"phys7-lesson4-water-life","file":"lesson-phys7-04.json","ar":"أهمية الماء في الحياة"},
+            {"id":"phys7-lesson5-water-filtration","file":"lesson-phys7-05.json","ar":"معالجة الماء بالتصفية"},
+            {"id":"phys7-lesson6-water-distillation","file":"lesson-phys7-06.json","ar":"معالجة الماء بالتقطير"},
+            {"id":"phys7-lesson7-drinking-water","file":"lesson-phys7-07.json","ar":"الماء الشروب"},
+            {"id":"phys7-lesson8-water-pollution-1","file":"lesson-phys7-08.json","ar":"المحافظة على الماء من التلوث (1)"},
+            {"id":"phys7-lesson9-water-pollution-2","file":"lesson-phys7-09.json","ar":"المحافظة على الماء من التلوث (2)"},
+            {"id":"phys7-lesson10-atmospheric-pressure","file":"lesson-phys7-10.json","ar":"الضغط الجوي: إثبات وجوده"},
+            {"id":"phys7-lesson11-measure-pressure","file":"lesson-phys7-11.json","ar":"قيس الضغط الجوي"},
+            {"id":"phys7-lesson12-measure-pressure-part2","file":"lesson-phys7-12.json","ar":"قيس الضغط الجوي (تتمة)"},
+            {"id":"phys7-lesson13-air-pollution","file":"lesson-phys7-13.json","ar":"تلوث الهواء: مسبّباته ومخاطره"},
+            {"id":"phys7-lesson14-reducing-air-pollution","file":"lesson-phys7-14.json","ar":"الحد من تلوث الهواء"},
+            {"id":"phys7-lesson15-ozone-layer","file":"lesson-phys7-15.json","ar":"طبقة الأوزون"},
+            {"id":"phys7-lesson16-volume","file":"lesson-phys7-16.json","ar":"الحجم"},
+            {"id":"phys7-lesson17","file":"lesson-phys7-17.json","ar":"الكتلة"},
+            {"id":"phys7-lesson18","file":"lesson-phys7-18.json","ar":"خصائص الأجسام الصلبة والسائلة"},
+            {"id":"phys7-lesson19","file":"lesson-phys7-19.json","ar":"خصائص الأجسام الغازية"},
+            {"id":"phys7-lesson20","file":"lesson-phys7-20.json","ar":"التجمّد والانصهار"},
+            {"id":"phys7-lesson21","file":"lesson-phys7-21.json","ar":"التبخير والإسالة"},
+            {"id":"phys7-lesson22","file":"lesson-phys7-22.json","ar":"دورة الماء في الطبيعة"},
+            {"id":"phys7-lesson23","file":"lesson-phys7-23.json","ar":"المغانط الطبيعية والاصطناعية"},
+            {"id":"phys7-lesson24","file":"lesson-phys7-24.json","ar":"التمغنط"},
+            {"id":"phys7-lesson25","file":"lesson-phys7-25.json","ar":"قطبا المغنط"},
+            {"id":"phys7-lesson26","file":"lesson-phys7-26.json","ar":"الدارة الكهربائية"},
+            {"id":"phys7-lesson27","file":"lesson-phys7-27.json","ar":"التيار الكهربائي: تأثيراته واتجاهه"},
+            {"id":"phys7-lesson28","file":"lesson-phys7-28.json","ar":"شدة التيار الكهربائي"},
+            {"id":"phys7-lesson29","file":"lesson-phys7-29.json","ar":"قيس شدة التيار الكهربائي"},
+            {"id":"phys7-lesson30","file":"lesson-phys7-30.json","ar":"خاصية شدة التيار الكهربائي في دارة بالتسلسل"}
           ]
         }
       ]
-    },
+    }
+  ]
+}
+
     {
       "id": "8",
       "fr": "8ème année",
