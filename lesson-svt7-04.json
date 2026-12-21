@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "svt7-04-roches-sedimentaires",
+  "slug": "roches-sedimentaires",
+  "project": "TanIT",
+  "subject": "علوم الحياة والأرض",
+  "level": "السنة السابعة أساسي",
+  "chapter": "خصائص الصخور الرسوبية",
+  "title": "خصائص الصخور الرسوبية",
+  "type": "lesson",
+  "language": "ar",
+  "source": {
+    "book": "كتاب علوم الحياة والأرض للسنة السابعة من التعليم الأساسي – تونس",
+    "pages": "40-51",
+    "note": "صياغة تعليمية مبسطة اعتماداً على المحاور والأنشطة الواردة في الكتاب، وليست نقلاً حرفياً."
+  },
+  "display": {
+    "direction": "rtl",
+    "language": "ar"
+  },
+  "objectives": [
+    "التعرّف إلى الصخور الرسوبية.",
+    "وصف بعض خصائصها ومكوّناتها.",
+    "فهم المراحل العامة لتكوّن الصخور الرسوبية."
+  ],
+  "cards": [
+    {
+      "id": "svt7-04-roches-sedimentaires-card-1",
+      "order": 1,
+      "type": "explanation",
+      "title": "ما الصخور الرسوبية؟",
+      "content": "هي صخور تتكوّن عادة من تراكم رواسب ثم تماسكها وتصلبها عبر زمن طويل.",
+      "examples": [
+        "من أمثلتها الحجر الجيري والحجر الرملي وبعض أنواع الطين المتصلب."
+      ]
+    },
+    {
+      "id": "svt7-04-roches-sedimentaires-card-2",
+      "order": 2,
+      "type": "explanation",
+      "title": "الرواسب",
+      "content": "قد تكون الرواسب حبيبات رمل أو طين أو بقايا أصداف وكائنات حية.",
+      "examples": [
+        "تنقل المياه والرياح بعض الحبيبات ثم تترسب عندما تضعف سرعة النقل."
+      ]
+    },
+    {
+      "id": "svt7-04-roches-sedimentaires-card-3",
+      "order": 3,
+      "type": "explanation",
+      "title": "التطبق",
+      "content": "تظهر بعض الصخور الرسوبية في طبقات متراكبة، وقد تختلف الطبقات في اللون أو حجم الحبيبات.",
+      "examples": [
+        "يساعد التطبق على ملاحظة تاريخ ترسب المواد."
+      ]
+    },
+    {
+      "id": "svt7-04-roches-sedimentaires-card-4",
+      "order": 4,
+      "type": "explanation",
+      "title": "الأحافير",
+      "content": "قد تحفظ الصخور الرسوبية آثار كائنات قديمة أو بقاياها، وتسمى هذه الآثار أحافير.",
+      "examples": [
+        "تساعد الأحافير على التعرف إلى كائنات وبيئات عاشت في الماضي."
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "الصخور الرسوبية",
+      "definition": "صخور تنتج عن تراكم الرواسب وتماسكها."
+    },
+    {
+      "term": "الرواسب",
+      "definition": "مواد مثل الرمل والطين وبقايا الكائنات تترسب."
+    },
+    {
+      "term": "التطبق",
+      "definition": "ترتب الصخور في طبقات."
+    },
+    {
+      "term": "الأحافير",
+      "definition": "بقايا أو آثار كائنات قديمة محفوظة في الصخور."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "svt7-04-roches-sedimentaires-q1",
+      "type": "mcq",
+      "question": "أي صخر يعد مثالاً شائعاً للصخور الرسوبية؟",
+      "options": [
+        {
+          "text": "الحجر الجيري",
+          "correct": true
+        },
+        {
+          "text": "الزجاج",
+          "correct": false
+        },
+        {
+          "text": "البلاستيك",
+          "correct": false
+        }
+      ],
+      "correctAnswer": 0,
+      "explanation": "الحجر الجيري من الصخور الرسوبية."
+    },
+    {
+      "id": "svt7-04-roches-sedimentaires-q2",
+      "type": "truefalse",
+      "question": "قد تحتوي الصخور الرسوبية على أحافير.",
+      "statement": "قد تحتوي الصخور الرسوبية على أحافير.",
+      "answer": true,
+      "correctAnswer": 0,
+      "explanation": "صحيح، إذ يمكن أن تحفظ بقايا أو آثار كائنات قديمة."
+    },
+    {
+      "id": "svt7-04-roches-sedimentaires-q3",
+      "type": "mcq",
+      "question": "ما المقصود بالتطبق؟",
+      "options": [
+        {
+          "text": "ترتب الصخور في طبقات",
+          "correct": true
+        },
+        {
+          "text": "ذوبان الصخور كلياً",
+          "correct": false
+        },
+        {
+          "text": "تحول الماء إلى بخار",
+          "correct": false
+        }
+      ],
+      "correctAnswer": 0,
+      "explanation": "التطبق هو ظهور الصخور على شكل طبقات."
+    }
+  ]
+}
