@@ -918,14 +918,10 @@ function getSubjectTitle(subject){
 
 function getLevelTitle(level){
   return pickText(level?.title) ||
-         level?.ar || level?.fr ||
+         level?.fr || level?.ar ||
          level?.name || level?.id || 'مستوى';
 }
 
-function getLevelTitle(level){
-  return pickText(level?.title) ||
-         level?.fr || level?.name || level?.id || 'مستوى';
-}
 
 /* نبني فهرساً واحداً دون إظهار أسماء المحاور */
 function buildCatalog(){
