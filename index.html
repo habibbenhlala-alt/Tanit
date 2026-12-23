@@ -1037,6 +1037,7 @@ function openLevel(level){
   showPage('library');
 }
 
+
 /* ==================================================
    16 — CHAPTERS / LESSONS
 ================================================== */
@@ -1072,7 +1073,9 @@ function openSubject(subject){
   }
 
   finishLibraryList(chapters.length+' فصول · '+lessons.length+' درس');
+  showPage('library');
 }
+
 function openChapter(chapter){
   const lessons=getLessonsFromChapter(chapter);
   $('#libraryTitle').textContent=getChapterTitle(chapter);
@@ -1097,6 +1100,7 @@ function openChapter(chapter){
   }
   finishLibraryList(lessons.length+' درس');
 }
+
 function addLibraryRow(item){
   const row=document.createElement('button');
   row.className='content-card';
@@ -1107,6 +1111,7 @@ function addLibraryRow(item){
   row.addEventListener('click',item.action);
   $('#libraryList').appendChild(row);
 }
+
 function addLessonRow(lesson){
   const done=APP.completed.includes(String(lesson.id));
   addLibraryRow({
@@ -1116,13 +1121,7 @@ function addLessonRow(lesson){
     action:()=>openLesson(lesson)
   });
 }
-function finishLibraryList(footer){
-  $('#libraryFooter').textContent=footer;
-}
-$('#libraryBack').addEventListener('click',()=>{
-  if(APP.currentSubject)openLevel(APP.currentLevel);
-  else showPage('home');
-});
+
 
 /* ==================================================
    17 — LOAD A LESSON FILE
