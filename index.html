@@ -1038,6 +1038,7 @@ function openLevel(level){
 }
 
 
+
 /* ==================================================
    16 — CHAPTERS / LESSONS
 ================================================== */
@@ -1098,6 +1099,7 @@ function openChapter(chapter){
       });
     });
   }
+
   finishLibraryList(lessons.length+' درس');
 }
 
@@ -1121,6 +1123,15 @@ function addLessonRow(lesson){
     action:()=>openLesson(lesson)
   });
 }
+
+function finishLibraryList(footer){
+  $('#libraryFooter').textContent=footer;
+}
+
+$('#libraryBack').addEventListener('click',()=>{
+  if(APP.currentSubject)openLevel(APP.currentLevel);
+  else showPage('home');
+});
 
 
 /* ==================================================
