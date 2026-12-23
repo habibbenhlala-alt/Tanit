@@ -2153,9 +2153,9 @@ $('#shareTanIT').addEventListener('click',async()=>{
     }
   }
 });
-
+     
 /* ==================================================
-   29 — LOCAL-FIRST CACHE
+   29 — LOCAL-FIRST CACHE — FIX
 ================================================== */
 
 const memoryCache={};
@@ -2163,17 +2163,15 @@ const memoryCache={};
 async function fetchJSON(path){
   if(!path)return null;
 
-  if(memoryCache[path]){
-    return memoryCache[path];
-  }
-
-  const cacheKey='tanit-json-cache:'+path;
+  const cleanPath=String(path).replace(/^\.?\//,'');
+  const cacheKey='tanit-json-cache:'+cleanPath;
 
   try{
-    const cleanPath=String(path).replace(/^\.?\//,'');
+    const separator=cleanPath.includes('?')?'&':'?';
+    const freshPath='./'+cleanPath+separator+'_tanit='+Date.now();
 
-    const response=await fetch('./'+cleanPath,{
-      cache:'no-cache'
+    const response=await fetch(freshPath,{
+      cache:'no-store'
     });
 
     if(!response.ok){
@@ -2182,8 +2180,6 @@ async function fetchJSON(path){
 
     const data=await response.json();
 
-    memoryCache[path]=data;
-
     try{
       localStorage.setItem(cacheKey,JSON.stringify(data));
     }catch(error){}
@@ -2191,20 +2187,25 @@ async function fetchJSON(path){
     return data;
 
   }catch(error){
+
+    // لا نعرض فهرساً قديماً إذا فشل تحميل content.json
+    if(cleanPath==='content.json'){
+      console.error('TanIT: latest content.json could not be loaded:',error);
+      return null;
+    }
+
+    // الملفات الأخرى يمكن استعمال نسختها المحفوظة عند انقطاع الإنترنت
     try{
       const saved=localStorage.getItem(cacheKey);
+      if(saved)return JSON.parse(saved);
+    }catch(storageError){}
 
-      if(saved){
-        const data=JSON.parse(saved);
-        memoryCache[path]=data;
-        return data;
-      }
-    }catch(error){}
-
-    console.error('TanIT fetchJSON error:',path,error);
+    console.error('TanIT fetchJSON error:',cleanPath,error);
     return null;
   }
 }
+
+
      /* ==================================================
    30 — PROGRESS
 ================================================== */
