@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08110c">
+<meta name="description" content="TanIT — منصة تعليمية تونسية مجانية">
+<link rel="manifest" href="./manifest%20(1).json">
+<link rel="icon" href="./icon.svg">
+<title>TanIT — نفهموا، نتعلموا، ونتقدموا مع بعضنا</title>
+
+<!-- ==================================================
+     01 — DESIGN SYSTEM
+     الألوان والخطوط والمتغيرات العامة
+================================================== -->
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#08110c;
+  --surface:#101b14;
+  --surface-2:#16251b;
+  --surface-3:#1d3023;
+  --ink:#edf7ef;
+  --muted:#94a99a;
+  --line:#293c30;
+  --green:#42e39a;
+  --green-dark:#0c5a3c;
+  --gold:#d8bd78;
+  --danger:#ff7777;
+  --radius:20px;
+  --shadow:0 18px 50px rgba(0,0,0,.22);
+  --nav-bg:rgba(7,12,9,.97);
+}
+
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f6f2;
+  --surface:#ffffff;
+  --surface-2:#e8f0e9;
+  --surface-3:#dce9df;
+  --ink:#17271c;
+  --muted:#65786a;
+  --line:#d7e2d9;
+  --green:#087c4b;
+  --green-dark:#075d3c;
+  --nav-bg:rgba(255,255,255,.97);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.65;
+  padding-bottom:100px;
+  transition:background .25s,color .25s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+[hidden]{display:none!important}
+
+/* ==================================================
+   02 — GLOBAL LAYOUT
+================================================== */
+.shell{
+  width:min(1120px,calc(100% - 32px));
+  margin-inline:auto;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:80;
+  background:color-mix(in srgb,var(--bg) 91%,transparent);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topinner{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+.brand-mark{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border:1px solid #39845e;
+  border-radius:14px;
+  color:var(--green);
+  background:var(--surface-2);
+  font-size:21px;
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:var(--muted);
+  font-weight:700;
+}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--surface);
+  color:var(--green);
+}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+main{padding-top:22px}
+.page{display:none;animation:pageIn .22s ease}
+.page.active{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:none}
+}
+
+/* ==================================================
+   03 — BUTTONS & COMPONENTS
+================================================== */
+.primary-btn,.soft-btn,.danger-btn{
+  border:0;border-radius:13px;
+  padding:11px 17px;
+  font-weight:800;
+}
+.primary-btn{background:var(--green);color:#062314}
+.soft-btn{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.danger-btn{background:#4b2020;color:#ffdada}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:12px;
+  margin:8px 0 18px;
+}
+.section-head h1,.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.eyebrow{
+  color:var(--green);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.6px;
+}
+.muted{color:var(--muted)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:5px 10px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:750;
+}
+.field{
+  width:100%;
+  min-height:47px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--surface-2);
+  color:var(--ink);
+  outline:none;
+}
+.empty-state{
+  padding:24px;
+  border:1px dashed var(--line);
+  border-radius:17px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--surface);
+}
+.toast{
+  position:fixed;
+  z-index:2000;
+  bottom:105px;
+  left:50%;
+  transform:translate(-50%,15px);
+  opacity:0;
+  pointer-events:none;
+  padding:11px 18px;
+  border-radius:30px;
+  background:#173b29;
+  color:#eafff0;
+  box-shadow:var(--shadow);
+  transition:.22s;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style><!-- ==================================================
+     04 — HOME / LEVELS
+================================================== -->
+<style>
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:27px 23px;
+  border:1px solid #24583b;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(66,227,154,.2),transparent 38%),
+    linear-gradient(135deg,#102e1d,#09150e 75%);
+  color:#f1fff5;
+}
+.hero h1{font-size:clamp(25px,5vw,40px);line-height:1.25;margin:9px 0}
+.hero p{color:#bad3c1;max-width:620px;margin:0}
+.hero-stat{
+  display:flex;gap:9px;flex-wrap:wrap;margin-top:20px
+}
+.hero-stat span{
+  border:1px solid #356346;
+  border-radius:30px;padding:6px 11px;
+  color:#d7f6e1;font-size:11px;
+}
+.level-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;margin-top:18px;
+}
+.level-card{
+  position:relative;
+  overflow:hidden;
+  text-align:right;
+  padding:17px;
+  min-height:135px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:var(--surface);
+  color:var(--ink);
+  transition:transform .2s,border-color .2s;
+}
+.level-card:active{transform:scale(.97)}
+.level-card:hover{border-color:var(--green)}
+.level-card .level-no{
+  color:var(--green);
+  font-size:10px;font-weight:900;letter-spacing:1px;
+}
+.level-card h3{font-size:19px;margin:8px 0 2px}
+.level-card p{font-size:11px;color:var(--muted);margin:0}
+.level-card .level-arrow{
+  position:absolute;left:15px;bottom:14px;
+  color:var(--green);font-size:20px;
+}
+
+/* ==================================================
+   05 — SUBJECTS / CHAPTERS / LESSONS
+================================================== */
+.list-stack{display:grid;gap:11px;margin-top:15px}
+.content-card{
+  display:flex;align-items:center;gap:13px;
+  width:100%;text-align:right;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--surface);
+  color:var(--ink);
+  transition:.2s;
+}
+.content-card:active{transform:scale(.985)}
+.content-icon{
+  width:47px;height:47px;flex:none;
+  display:grid;place-items:center;
+  border-radius:14px;
+  background:var(--surface-2);
+  color:var(--green);
+}
+.content-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7}
+.content-info{flex:1;min-width:0}
+.content-info strong{display:block;font-size:14px}
+.content-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.content-count{
+  color:var(--green);font-size:11px;font-weight:850;
+  white-space:nowrap;
+}
+.list-footer{
+  text-align:center;
+  padding:15px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid var(--line);
+  margin-top:13px;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--green);font-size:13px;font-weight:800;
+  margin:4px 0 15px;
+  background:none;border:0;padding:5px 0;
+}
+
+
+  /* ==================================================
+   06 — FULL LESSON READER
+================================================== */
+#lessonReader{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  margin-top:15px;
+  box-shadow:var(--shadow);
+}
+.reader-head{
+  padding:20px;
+  border-bottom:1px solid var(--line);
+}
+.reader-head h1{font-size:23px;margin:9px 0}
+.reader-head p{font-size:13px;color:var(--muted);margin:0}
+.reader-progress{
+  height:5px;border-radius:9px;
+  background:var(--surface-2);
+  overflow:hidden;margin-top:15px;
+}
+.reader-progress i{
+  display:block;height:100%;width:0;
+  background:#24b978;transition:width .25s;
+}
+.lesson-content{
+  padding:18px;
+  display:grid;
+  gap:18px;
+}
+.lesson-video{
+  margin:15px;
+  overflow:hidden;
+  border-radius:16px;
+  background:#000;
+  aspect-ratio:16/9;
+}
+.lesson-video iframe,
+.lesson-video video{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.lesson-part{
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--surface-2);
+}
+.lesson-part h2{
+  font-size:19px;
+  margin:0 0 14px;
+  color:var(--green);
+}
+.lesson-point{
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  line-height:1.9;
+  font-size:15px;
+  white-space:pre-wrap;
+}
+.lesson-point:last-child{border-bottom:0}
+.lesson-point img{
+  display:block;
+  max-width:100%;
+  max-height:260px;
+  object-fit:contain;
+  margin:12px auto;
+  border-radius:12px;
+}
+.lesson-ar{
+  direction:rtl;
+  text-align:right;
+}
+.lesson-fr{
+  direction:ltr;
+  text-align:left;
+}
+.lesson-source{
+  margin:15px;
+  padding:12px;
+  border-radius:12px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:11px;
+}
+.lesson-actions{
+  padding:15px;
+}
+.quiz-panel{
+  margin:15px;
+  padding:18px;
+  border-radius:18px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.quiz-panel h3{margin:0 0 12px}
+.quiz-panel p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:12px;
+  margin-top:9px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+}
+.quiz-option.selected{
+  border-color:#20b875;
+  background:rgba(32,184,117,.13);
+}
+.quiz-option.correct{
+  border-color:#20b875;
+  background:rgba(32,184,117,.17);
+}
+.quiz-option.incorrect{
+  border-color:#d65c5c;
+  background:rgba(214,92,92,.13);
+}
+.quiz-feedback{
+  font-size:13px;
+  line-height:1.9;
+  margin-top:12px;
+}
+.quiz-action{margin-top:14px}
+
+/* ==================================================
+   07 — QUIZ
+================================================== */
+.quiz-panel{
+  margin:15px;
+  padding:18px;
+  border-radius:19px;
+  background:var(--reader-card);
+  color:var(--reader-ink);
+  border:1px solid var(--reader-line);
+}
+.quiz-panel h3{margin:0 0 8px}
+.quiz-panel p{font-size:13px;color:var(--reader-muted)}
+.quiz-option{
+  display:block;width:100%;text-align:right;
+  padding:11px 13px;margin-top:8px;
+  border:1px solid var(--reader-line);
+  border-radius:12px;
+  background:transparent;color:var(--reader-ink);
+}
+.quiz-option.selected{border-color:#20b875;background:rgba(32,184,117,.13)}
+.quiz-option.correct{border-color:#20b875;background:rgba(32,184,117,.17)}
+.quiz-option.incorrect{border-color:#d65c5c;background:rgba(214,92,92,.13)}
+.quiz-feedback{font-size:12px;margin-top:12px;line-height:1.8}
+.quiz-action{margin-top:13px}
+
+/* ==================================================
+   08 — SETTINGS / SEARCH / CHAT
+================================================== */
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px 0;border-bottom:1px solid var(--line);
+}
+.setting-row:last-child{border:0}
+.setting-row strong{display:block;font-size:13px}
+.setting-row small{display:block;color:var(--muted);font-size:11px}
+.setting-row select{max-width:135px}
+.search-results{display:grid;gap:9px;margin-top:13px}
+.chat-shell{display:grid;gap:12px}
+.chat-state{
+  border:1px solid var(--line);border-radius:16px;
+  padding:14px;background:var(--surface);
+}
+.chat-messages{
+  min-height:210px;max-height:48vh;overflow:auto;
+  padding:12px;border:1px solid var(--line);
+  border-radius:16px;background:var(--surface);
+}
+.chat-compose{display:flex;gap:8px}
+.chat-compose input{flex:1;min-width:0}
+@media(min-width:700px){
+  .level-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stack-area{padding:25px}
+}
+@media(max-width:420px){
+  .hero{padding:22px 17px}
+  .study-card{padding:19px}
+  .study-card .card-french{font-size:17px}
+}
+</style>
+
+<!-- ==================================================
+     09 — TOP BAR
+================================================== -->
+<!-- TanIT: design pass 1 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+body{font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+.eyebrow,.brand small{font-size:11px;letter-spacing:.5px}
+.pill,.hero-stat span{font-size:12px}
+.topbar,.bottom-nav{background:var(--nav-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero{background:#0c5a3c;border-color:#0c5a3c}
+.hero p{color:#e3f2e8}
+.card{box-shadow:none;padding:20px}
+.bottom-nav{box-shadow:none!important}
+.section-head{margin:16px 0 22px}
+.page{animation:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topinner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">T</span>
+      <span>TanIT<small>APPRENDRE AUTREMENT</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="topTheme" aria-label="تغيير المظهر">
+        <svg viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+      </button>
+      <button class="icon-btn" id="topSearch" aria-label="البحث">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="eyebrow">ÉDUCATION · TUNISIE</div>
+    <h1>نفهموا، نتعلموا،<br>ونتقدموا مع بعضنا 🇹🇳</h1>
+    <p>مساحة تعليمية تجمع الدروس، التفسير، التمارين والتقدّم في تجربة واحدة.</p>
+    <div class="hero-stat">
+      <span id="totalLessonsBadge">نحضّروا المحتوى...</span>
+      <span>مجاني للجميع</span>
+      <span>إعداد استديوهات حبيب نصير</span>
+    </div>
+  </div>
+  <div class="section-head" style="margin-top:25px">
+    <div><h2>اختار مستواك</h2><p>ابدأ من المستوى الدراسي المناسب ليك.</p></div>
+  </div>
+  <div class="level-grid" id="levelGrid"></div>
+</section>
+
+<!-- CONTENT NAVIGATION -->
+<section class="page" id="page-library">
+  <button class="back-link" id="libraryBack">→ رجوع</button>
+  <div class="section-head">
+    <div><div class="eyebrow" id="libraryEyebrow">TANIT LIBRARY</div>
+    <h1 id="libraryTitle">الدروس</h1><p id="librarySubtitle"></p></div>
+    <span class="pill" id="libraryCount">0</span>
+  </div>
+  <div class="list-stack" id="libraryList"></div>
+  <div class="list-footer" id="libraryFooter"></div>
+</section>
+
+<!-- LESSON READER -->
+<section class="page" id="page-reader">
+  <button class="back-link" id="readerBack">→ رجوع للدروس</button>
+
+  <div id="lessonReader">
+    <div class="reader-head">
+      <div class="eyebrow">TANIT · LEARNING MODE</div>
+      <h1 id="readerTitle">عنوان الدرس</h1>
+      <p id="readerSubtitle">تعلّم وافهم على راحتك</p>
+      <div class="reader-progress">
+        <i id="readerProgressBar"></i>
+      </div>
+    </div>
+
+    <div id="lessonVideoArea"></div>
+    <div class="lesson-content" id="lessonContent"></div>
+    <div class="lesson-source" id="lessonSource"></div>
+    <div id="quizArea"></div>
+
+    <div class="lesson-actions">
+      <button class="primary-btn" id="finishLesson">
+        أنهيت الدرس وابدأ الاختبار ✓
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="page-chat">
+  <div class="section-head">
+    <div><div class="eyebrow">TANIT COMMUNITY</div><h1>الحوار الجماعي</h1>
+    <p>تواصل وتبادل المعرفة مع بقية التلاميذ.</p></div>
+  </div>
+  <div class="chat-shell">
+    <div class="chat-state" id="chatConnectionState">جارٍ التحقق من اتصال المحادثة...</div>
+    <div class="chat-state">
+      <strong>المتصلون الآن</strong>
+      <div id="onlineUsers" class="muted">في انتظار خدمة Firebase.</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="empty-state">جارٍ تحميل المحادثة...</div>
+    </div>
+    <form class="chat-compose" id="chatForm">
+      <input class="field" id="chatInput" maxlength="1000" placeholder="اكتب رسالتك..." autocomplete="off">
+      <button class="primary-btn" type="submit">إرسال</button>
+    </form>
+    <p class="muted" id="chatNotice" style="font-size:11px">
+      المحادثة مرتبطة بنظام Firebase القديم. لن نعرض رسائل وهمية إذا لم يتم تحميل الربط.
+    </p>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="page" id="page-search">
+  <div class="section-head">
+    <div><div class="eyebrow">DISCOVER TANIT</div><h1>البحث</h1>
+    <p>ابحث عن درس أو مصطلح أو حساب.</p></div>
+  </div>
+  <div class="card">
+    <input class="field" id="globalSearchInput" placeholder="فتّش على درس، كلمة أو حساب...">
+    <div class="search-results" id="globalSearchResults"></div>
+    <div class="muted" id="accountSearchStatus" style="font-size:11px;margin-top:12px">
+      بحث الحسابات يعتمد على خدمة المستخدمين المتصلة.
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="page" id="page-progress">
+  <div class="section-head">
+    <div><div class="eyebrow">YOUR JOURNEY</div><h1>تقدّمي</h1>
+    <p>تابع رحلتك التعليمية على هذا الجهاز.</p></div>
+  </div>
+  <div class="level-grid">
+    <div class="card"><strong id="statVisited">0</strong><small class="muted">دروس فتحتها</small></div>
+    <div class="card"><strong id="statCompleted">0</strong><small class="muted">دروس أكملتها</small></div>
+    <div class="card"><strong id="statFavorites">0</strong><small class="muted">المفضّلة</small></div>
+    <div class="card"><strong id="statTotal">0</strong><small class="muted">كل الدروس</small></div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <div class="progress-track" style="height:9px;background:var(--surface-2);border-radius:20px;overflow:hidden">
+      <div id="progressFill" style="height:100%;width:0;background:var(--green)"></div>
+    </div>
+    <p id="progressDescription" class="muted" style="font-size:12px;margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- ACCOUNT / SETTINGS -->
+<section class="page" id="page-account">
+  <div class="section-head">
+    <div><div class="eyebrow">PERSONAL SPACE</div><h1>حسابي والإعدادات</h1>
+    <p>خصّص تجربة TanIT كما تحب.</p></div>
+  </div>
+  <div class="card">
+    <h3>الملف الشخصي</h3>
+    <input class="field" id="displayName" placeholder="اسم العرض" style="margin-top:12px">
+    <button class="primary-btn" id="saveDisplayName" style="margin-top:10px">حفظ الاسم</button>
+    <p id="profileFeedback" class="muted" style="font-size:11px"></p>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3>التفضيلات</h3>
+    <div class="setting-row">
+      <div><strong>لغة الواجهة</strong><small>العربية أو الفرنسية</small></div>
+      <select class="field" id="languageSetting">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div><strong>المظهر</strong><small>فاتح أو داكن</small></div>
+      <select class="field" id="themeSetting">
+        <option value="dark">داكن</option>
+        <option value="light">فاتح</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div><strong>مشاركة TanIT</strong><small>عرّف أصحابك بالمنصة</small></div>
+      <button class="soft-btn" id="shareTanIT">مشاركة</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3>مركز البيانات</h3>
+    <p class="muted" style="font-size:12px">يحفظ هذا الجهاز إعداداتك وتقدّمك، ويمكنه الاحتفاظ بالمحتوى الذي تم تحميله لاستخدامه دون اتصال عند توفره.</p>
+    <div class="setting-row">
+      <div><strong>حالة التخزين</strong><small id="storageStatus">محلي على هذا الجهاز</small></div>
+      <span class="pill">LOCAL</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================================================
+     10 — ORIGINAL PROFESSIONAL BOTTOM NAV
+     الشريط الأصلي: لا تغيّر CSS أو HTML الخاص به
+================================================== -->
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+ <button class="nav-item active" data-page="home" aria-label="الرئيسية" aria-current="page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-10"/><path d="M9.2 20.5v-6.7h5.6v6.7"/></svg>
+  <span class="nav-label">الرئيسية</span>
+ </button>
+ <button class="nav-item" data-page="chat" aria-label="الحوار">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.4a7.8 7.8 0 0 1-8.1 7.5 8.5 8.5 0 0 1-3.6-.8L3.5 20l1.4-4.3a7.2 7.2 0 0 1-1-3.8 7.8 7.8 0 0 1 8.2-7.4 7.8 7.8 0 0 1 8.1 6.9Z"/><path d="M8.3 11.8h.1m3.5 0h.1m3.5 0h.1"/></svg>
+  <span class="nav-label">الحوار</span>
+ </button>
+ <button class="nav-item" data-page="search" aria-label="البحث">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+  <span class="nav-label">البحث</span>
+ </button>
+ <button class="nav-item" data-page="progress" aria-label="تقدّمي">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 16v-4"/><path d="M12 16V7.5"/><path d="M17.5 16V4.5"/></svg>
+  <span class="nav-label">تقدّمي</span>
+ </button>
+ <button class="nav-item" data-page="account" aria-label="حسابي">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/><path d="M18.2 5.3h2.3m-1.15-1.15v2.3"/></svg>
+  <span class="nav-label">حسابي</span>
+ </button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><!-- ==================================================
+     11 — ORIGINAL BOTTOM NAV CSS
+     نفس قواعد الشريط الأصلي المحفوظة
+================================================== -->
+<style>
+.bottom-nav{
+ position:fixed;left:0;right:0;bottom:0;z-index:1000;
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:3px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+ background:rgba(7,12,9,.97);
+ border-top:1px solid rgba(79,125,94,.28);
+ box-shadow:0 -12px 35px rgba(0,0,0,.30);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.nav-item{
+ position:relative;min-width:0;min-height:57px;padding:6px 2px 5px;
+ border:0;border-radius:13px;background:transparent;color:#83958a;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:5px;font-size:10px;font-weight:650;letter-spacing:0;
+ transition:color .2s ease,background .2s ease,transform .2s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.nav-item svg{width:23px;height:23px;display:block;overflow:visible;
+ stroke:currentColor;fill:none;stroke-width:1.75;
+ stroke-linecap:round;stroke-linejoin:round;
+ transition:transform .2s ease,stroke-width .2s ease}
+.nav-item .nav-label{white-space:nowrap;line-height:1.1}
+.nav-item.active{
+ color:#48e395;
+ background:linear-gradient(180deg,rgba(57,217,138,.13),rgba(57,217,138,.035));
+}
+.nav-item.active:before{
+ content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+ width:24px;height:3px;border-radius:0 0 5px 5px;background:#48e395;
+ box-shadow:0 0 12px rgba(72,227,149,.55);
+}
+.nav-item.active svg{stroke-width:2.15;transform:translateY(-1px)}
+.nav-item:active{transform:scale(.96)}
+.nav-item:focus-visible{outline:2px solid #48e395;outline-offset:-2px}
+@media(min-width:761px){
+ .bottom-nav{
+  left:50%;right:auto;transform:translateX(-50%);
+  width:min(570px,calc(100% - 32px));bottom:14px;
+  border:1px solid rgba(79,125,94,.38);border-radius:19px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+ }
+ body{padding-bottom:110px}
+}
+@media(max-width:420px){
+ .bottom-nav{padding-inline:5px;gap:1px}
+ .nav-item{font-size:9px;min-height:55px}
+ .nav-item svg{width:22px;height:22px}
+}
+</style>
+
+<script>
+'use strict';
+
+/* ==================================================
+   12 — APP STATE
+================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const APP = {
+  content:null,
+  dictionary:null,
+  catalog:[],
+  currentLevel:null,
+  currentSubject:null,
+  currentLesson:null,
+  lessonData:null,
+  cards:[],
+  quizzes:[],
+  cardIndex:0,
+  quizIndex:0,
+  lang:localStorage.getItem('tanit-language') || 'ar',
+  theme:localStorage.getItem('tanit-theme') || 'dark',
+  visited:readArray('tanit-visited'),
+  completed:readArray('tanit-completed'),
+  favorites:readArray('tanit-favorites')
+};
+
+function readArray(key){
+  try{
+    const v=JSON.parse(localStorage.getItem(key)||'[]');
+    return Array.isArray(v)?v:[];
+  }catch(e){return []}
+}
+function saveArray(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}
+}
+function toast(message){
+  const el=$('#toast');
+  el.textContent=message;
+  el.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function pickText(value){
+  if(typeof value==='string')return value;
+  if(!value||typeof value!=='object')return '';
+  return value[APP.lang] || value.ar || value.fr || '';
+}
+function safeText(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+async function fetchJSON(path){
+  if(!path)return null;
+  try{
+    const response=await fetch('./'+String(path).replace(/^\.?\//,''),{cache:'no-cache'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return await response.json();
+  }catch(error){
+    console.warn('TanIT data:',path,error);
+    return null;
+  }
+}
+
+/* ==================================================
+   13 — CONTENT.JSON READER
+   يدعم المستويات والمواد والمحاور والفصول
+================================================== */
+/* ==================================================
+   CONTENT READER — FIX
+================================================== */
+
+function toArray(value){
+  if(Array.isArray(value)) return value;
+
+  if(value && typeof value === 'object'){
+    return Object.entries(value).map(([key,item])=>{
+      if(item && typeof item === 'object'){
+        return {id:item.id || key,...item};
+      }
+      return {id:key,title:key};
+    });
+  }
+
+  return [];
+}
+
+function getLevels(data){
+  return toArray(data?.levels);
+}
+
+function getSubjects(level){
+  return toArray(
+    level?.subjects ??
+    level?.materials ??
+    level?.matieres
+  );
+}
+
+function getChapters(subject){
+  const chapters=[];
+
+  toArray(subject?.chapters).forEach(chapter=>{
+    chapters.push(chapter);
+  });
+
+  toArray(subject?.axes).forEach(axis=>{
+    toArray(axis?.chapters).forEach(chapter=>{
+      chapters.push(chapter);
+    });
+  });
+
+  return chapters;
+     }
+function getLessonsFromChapter(chapter){
+  return Array.isArray(chapter?.lessons)?chapter.lessons:[];
+}
+function getLessonFile(lesson){
+  return lesson?.file || lesson?.path || lesson?.json || lesson?.url || '';
+}
+
+function getLessonTitle(lesson){
+  return lesson?.fr || lesson?.ar ||
+         pickText(lesson?.title) ||
+         lesson?.name || lesson?.id || 'درس بدون عنوان';
+}
+
+function getChapterTitle(chapter){
+  return chapter?.fr || chapter?.ar ||
+         pickText(chapter?.title) ||
+         chapter?.name || 'فصل';
+}
+
+function getSubjectTitle(subject){
+  return subject?.fr || subject?.ar ||
+         pickText(subject?.title) ||
+         subject?.name || subject?.id || 'مادة';
+}
+
+function getLevelTitle(level){
+  return level?.fr || level?.ar ||
+         pickText(level?.title) ||
+         level?.name || level?.id || 'مستوى';
+}
+
+/* نبني فهرساً واحداً دون إظهار أسماء المحاور */
+function buildCatalog(){
+  APP.catalog=[];
+  getLevels(APP.content).forEach(level=>{
+    const subjects=getSubjects(level);
+    subjects.forEach(subject=>{
+      const chapters=getChapters(subject);
+      const lessons=[];
+
+      chapters.forEach(chapter=>{
+        getLessonsFromChapter(chapter).forEach(lesson=>{
+          lessons.push({
+            ...lesson,
+            _chapter:chapter,
+            _level:level,
+            _subject:subject
+          });
+        });
+      });
+
+      /* الدروس المباشرة إن وجدت */
+      if(Array.isArray(subject.lessons)){
+        subject.lessons.forEach(lesson=>{
+          lessons.push({
+            ...lesson,
+            _chapter:null,
+            _level:level,
+            _subject:subject
+          });
+        });
+      }
+
+      APP.catalog.push({
+        level,subject,chapters,lessons
+      });
+    });
+  });
+}
+
+/* ==================================================
+   14 — PAGE NAVIGATION
+================================================== */
+function showPage(name){
+  $$('.page').forEach(page=>{
+    page.classList.toggle('active',page.id==='page-'+name);
+  });
+  $$('.nav-item').forEach(button=>{
+    const active=button.dataset.page===name;
+    button.classList.toggle('active',active);
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='progress')updateProgress();
+}
+$$('.nav-item').forEach(button=>{
+  button.addEventListener('click',()=>showPage(button.dataset.page));
+});
+$('#topTheme').addEventListener('click',toggleTheme);
+$('#topSearch').addEventListener('click',()=>showPage('search'));
+
+/* ==================================================
+   15 — LEVELS AND LIBRARY
+================================================== */
+function renderLevels(){
+  const grid=$('#levelGrid');
+  const levels=getLevels(APP.content);
+  grid.innerHTML='';
+
+  levels.forEach(level=>{
+    const subjects=getSubjects(level);
+    const count=APP.catalog
+      .filter(item=>item.level===level)
+      .reduce((sum,item)=>sum+item.lessons.length,0);
+
+    const button=document.createElement('button');
+    button.className='level-card';
+    button.innerHTML=`
+      <span class="level-no">TANIT · ${safeText(level.id||'')}</span>
+      <h3>${safeText(getLevelTitle(level))}</h3>
+      <p>${subjects.length} مواد · ${count} درس</p>
+      <span class="level-arrow">←</span>`;
+    button.addEventListener('click',()=>openLevel(level));
+    grid.appendChild(button);
+  });
+}
+function openLevel(level){
+  APP.currentLevel=level;
+  APP.currentSubject=null;
+  const subjects=getSubjects(level);
+  $('#libraryTitle').textContent=getLevelTitle(level);
+  $('#librarySubtitle').textContent='اختار المادة التي تحب تراجعها.';
+  $('#libraryEyebrow').textContent='SELECT A SUBJECT';
+  $('#libraryCount').textContent=subjects.length+' مواد';
+
+  const list=$('#libraryList');
+  list.innerHTML='';
+
+  subjects.forEach(subject=>{
+    const catalog=APP.catalog.find(x=>x.level===level&&x.subject===subject);
+    const count=catalog?.lessons.length||0;
+    addLibraryRow({
+      title:getSubjectTitle(subject),
+      subtitle:count+' درس متاح',
+      count:count+' درس',
+      icon:'book-open',
+      action:()=>openSubject(subject)
+    });
+  });
+
+  finishLibraryList(subjects.length+' مواد');
+  showPage('library');
+}
+
+
+
+/* ==================================================
+   16 — CHAPTERS / LESSONS
+================================================== */
+function openSubject(subject){
+  APP.currentSubject=subject;
+  const catalog=APP.catalog.find(x=>x.level===APP.currentLevel&&x.subject===subject);
+  const chapters=catalog?.chapters||[];
+  const lessons=catalog?.lessons||[];
+
+  $('#libraryTitle').textContent=getSubjectTitle(subject);
+  $('#libraryEyebrow').textContent='CHOOSE A CHAPTER';
+  $('#librarySubtitle').textContent='الفصول والدروس الموجودة في هذه المادة.';
+  $('#libraryCount').textContent=lessons.length+' درس';
+
+  const list=$('#libraryList');
+  list.innerHTML='';
+
+  if(chapters.length){
+    chapters.forEach(chapter=>{
+      const chapterLessons=getLessonsFromChapter(chapter);
+      addLibraryRow({
+        title:getChapterTitle(chapter),
+        subtitle:chapterLessons.length+' درس',
+        count:chapterLessons.length+' درس',
+        icon:'layers',
+        action:()=>openChapter(chapter)
+      });
+    });
+  }else if(lessons.length){
+    lessons.forEach(lesson=>addLessonRow(lesson));
+  }else{
+    list.innerHTML='<div class="empty-state">سيتم إضافة الدروس قريباً.</div>';
+  }
+
+  finishLibraryList(chapters.length+' فصول · '+lessons.length+' درس');
+  showPage('library');
+}
+
+function openChapter(chapter){
+  const lessons=getLessonsFromChapter(chapter);
+  $('#libraryTitle').textContent=getChapterTitle(chapter);
+  $('#libraryEyebrow').textContent='CHAPTER LESSONS';
+  $('#librarySubtitle').textContent='اختار درساً للبدء.';
+  $('#libraryCount').textContent=lessons.length+' درس';
+
+  const list=$('#libraryList');
+  list.innerHTML='';
+
+  if(!lessons.length){
+    list.innerHTML='<div class="empty-state">سيتم إضافة الدروس قريباً.</div>';
+  }else{
+    lessons.forEach(lesson=>{
+      addLessonRow({
+        ...lesson,
+        _level:APP.currentLevel,
+        _subject:APP.currentSubject,
+        _chapter:chapter
+      });
+    });
+  }
+
+  finishLibraryList(lessons.length+' درس');
+}
+
+function addLibraryRow(item){
+  const row=document.createElement('button');
+  row.className='content-card';
+  row.innerHTML=`
+    <span class="content-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></span>
+    <span class="content-info"><strong>${safeText(item.title)}</strong><small>${safeText(item.subtitle)}</small></span>
+    <span class="content-count">${safeText(item.count)}</span>`;
+  row.addEventListener('click',item.action);
+  $('#libraryList').appendChild(row);
+}
+
+function addLessonRow(lesson){
+  const done=APP.completed.includes(String(lesson.id));
+  addLibraryRow({
+    title:getLessonTitle(lesson),
+    subtitle:done?'✓ أكملت هذا الدرس':'درس تعليمي · شرح وتمارين',
+    count:done?'مكتمل':'افتح',
+    action:()=>openLesson(lesson)
+  });
+}
+
+function finishLibraryList(footer){
+  $('#libraryFooter').textContent=footer;
+}
+
+$('#libraryBack').addEventListener('click',()=>{
+  if(APP.currentSubject)openLevel(APP.currentLevel);
+  else showPage('home');
+});
+
+
+/* ==================================================
+   17 — LOAD A LESSON FILE
+================================================== */
+async function openLesson(lesson){
+  const file=getLessonFile(lesson);
+  if(!file){
+    toast('ملف الدرس غير محدد في content.json');
+    return;
+  }
+
+  $('#readerTitle').textContent=getLessonTitle(lesson);
+  $('#readerSubtitle').textContent='جاري تحميل محتوى الدرس...';
+  $('#lessonStack').innerHTML='';
+  $('#quizArea').innerHTML='';
+  APP.currentLesson=lesson;
+  showPage('reader');
+
+  const data=await fetchJSON(file);
+  if(!data){
+    $('#readerSubtitle').textContent='تعذّر تحميل ملف الدرس: '+file;
+    $('#lessonStack').innerHTML='<div class="empty-state">تأكد من اسم الملف ومساره في GitHub.</div>';
+    return;
+  }
+
+  APP.lessonData=data;
+  APP.cards=extractLessonCards(data);
+  APP.quizzes=Array.isArray(data.quiz)?data.quiz:[];
+  APP.cardIndex=0;
+  APP.quizIndex=0;
+
+  const id=String(lesson.id||file);
+  if(!APP.visited.includes(id)){
+    APP.visited.push(id);
+    saveArray('tanit-visited',APP.visited);
+  }
+
+  $('#readerSubtitle').textContent=
+    APP.cards.length+' بطاقة تعليمية · '+APP.quizzes.length+' سؤال';
+  renderCardStack();
+  updateProgress();
+}
+
+/* ==================================================
+   18 — TURN LESSON CONTENT INTO CARDS
+   Supports the existing parts/cards/sections/summary
+================================================== */
+function extractLessonCards(data){
+  const cards=[];
+
+  (data.parts||[]).forEach(part=>{
+    (part.cards||[]).forEach(card=>{
+      cards.push({
+        fr:card.fr||'',
+        ar:card.ar||'',
+        tip:card.tip||'',
+        img:card.img||'',
+        ic:card.ic||'',
+        type:'lesson'
+      });
+    });
+  });
+
+  (data.sections||[]).forEach(section=>{
+    if(section.fr||section.ar){
+      cards.push({
+        fr:section.fr||'',
+        ar:section.ar||'',
+        type:'lesson'
+      });
+    }
+  });
+
+  (data.summary||[]).forEach(section=>{
+    if(section.fr||section.ar){
+      cards.push({
+        fr:section.fr||'',
+        ar:section.ar||'',
+        type:'summary'
+      });
+    }
+  });
+
+  return cards.filter(card=>card.fr||card.ar);
+}
+
+/* ==================================================
+   19 — CARD STACK
+================================================== */
+function renderCardStack(){
+  const stack=$('#lessonStack');
+  stack.innerHTML='';
+
+  const start=APP.cardIndex;
+  const visible=APP.cards.slice(start,start+3);
+
+  if(!APP.cards.length){
+    stack.innerHTML='<div class="empty-state">هذا الملف لا يحتوي على بطاقات قابلة للعرض.</div>';
+    return;
+  }
+
+  visible.forEach((card,index)=>{
+    const realIndex=start+index;
+    const element=document.createElement('article');
+
+    element.className='study-card';
+    element.style.zIndex=String(10-index);
+
+    if(index===0){
+      element.classList.add('top-card');
+    }
+
+    element.innerHTML=`
+      <div class="card-number">
+        TANIT · CARD ${realIndex+1}/${APP.cards.length}
+      </div>
+
+      <div class="card-french" lang="fr">
+        ${safeText(card.fr)}
+      </div>
+
+      <div class="card-arabic">
+        ${safeText(card.ar)}
+      </div>
+
+      ${card.tip?`
+        <div class="card-tip">
+          معلومة: ${safeText(card.tip)}
+        </div>`:''}
+
+      ${card.img?`
+        <img src="${safeText(card.img)}"
+          alt=""
+          style="max-width:100%;max-height:120px;object-fit:contain;margin-top:12px;border-radius:12px">
+      `:''}
+    `;
+
+    if(index===0){
+      element.addEventListener('click',nextCard);
+      enableSwipe(element);
+    }
+
+    stack.appendChild(element);
+  });
+
+  $('#readerProgressBar').style.width=
+    Math.round((APP.cardIndex/Math.max(APP.cards.length,1))*100)+'%';
+
+  $('#previousCard').disabled=APP.cardIndex===0;
+
+  $('#nextCard').textContent=
+    APP.cardIndex>=APP.cards.length-1
+    ?'إنهاء البطاقات'
+    :'البطاقة التالية ←';
+
+  renderQuizCheckpoint();
+     }
+/* ==================================================
+   20 — QUIZ CHECKPOINTS
+   سؤال بعد كل خمس بطاقات
+================================================== */
+APP.quizPassed = new Set();
+APP.quizLocked = false;
+
+function renderQuizCheckpoint(finalStage=false){
+  const area=$('#quizArea');
+  const checkpoint=(APP.cardIndex>0 && APP.cardIndex%5===0);
+  if(!checkpoint && !finalStage){
+    area.innerHTML='';
+    APP.quizLocked=false;
+    return;
+  }
+
+  if(!APP.quizzes.length){
+    area.innerHTML='';
+    APP.quizLocked=false;
+    return;
+  }
+
+  const q=APP.quizzes[APP.quizIndex];
+  if(!q){
+    area.innerHTML='';
+    APP.quizLocked=false;
+    return;
+  }
+
+  const key=(finalStage?'final-':'step-')+APP.quizIndex;
+  if(APP.quizPassed.has(key)){
+    area.innerHTML='';
+    APP.quizLocked=false;
+    return;
+  }
+
+  APP.quizLocked=true;
+  let selected=null;
+
+  area.innerHTML=`
+    <div class="quiz-panel">
+      <div class="eyebrow">TANIT · QUICK CHECK</div>
+      <h3>${finalStage?'الاختبار النهائي':'تثبّت من فهمك'}</h3>
+      <p>السؤال ${APP.quizIndex+1} من ${APP.quizzes.length}</p>
+      <strong>${safeText(q.q||'')}</strong>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <button class="primary-btn quiz-action" id="checkQuizAnswer">تصحيح الإجابة</button>
+    </div>`;
+
+  const options=$('#quizOptions');
+  (q.options||[]).forEach((option,index)=>{
+    const button=document.createElement('button');
+    button.className='quiz-option';
+    button.textContent=option;
+    button.addEventListener('click',()=>{
+      selected=index;
+      $$('.quiz-option').forEach(x=>x.classList.remove('selected'));
+      button.classList.add('selected');
+    });
+    options.appendChild(button);
+  });
+
+  $('#checkQuizAnswer').addEventListener('click',()=>{
+    if(selected===null){
+      toast('اختار إجابة أولاً');
+      return;
+    }
+
+    const correct=Number(q.answer);
+    const isCorrect=selected===correct;
+
+    $$('.quiz-option').forEach((button,index)=>{
+      if(index===correct)button.classList.add('correct');
+      if(index===selected && !isCorrect)button.classList.add('incorrect');
+      button.disabled=true;
+    });
+
+    $('#quizFeedback').innerHTML=`
+      <strong>${isCorrect?'إجابة صحيحة ✓':'الإجابة غير صحيحة'}</strong>
+      <div>الإجابة الصحيحة: ${safeText(q.options?.[correct]||'')}</div>
+      ${q.explain?`<div>التفسير: ${safeText(q.explain)}</div>`:''}`;
+
+    const check=$('#checkQuizAnswer');
+    check.textContent='واصل التعلّم ←';
+    check.onclick=()=>{
+      APP.quizPassed.add(key);
+      APP.quizIndex++;
+      APP.quizLocked=false;
+      area.innerHTML='';
+
+      if(finalStage){
+        finishLesson();
+      }else{
+        renderCardStack();
+      }
+    };
+  });
+}
+
+/* ==================================================
+   CARD NAVIGATION — RESTORE MISSING CONTROLS
+================================================== */
+function nextCard(){
+  if(APP.cardIndex >= APP.cards.length - 1){
+    if(APP.quizzes.length){
+      renderQuizCheckpoint(true);
+    }else{
+      finishLesson();
+    }
+    return;
+  }
+
+  APP.cardIndex++;
+  renderCardStack();
+}
+
+function previousCard(){
+  if(APP.cardIndex <= 0)return;
+
+  APP.cardIndex--;
+  renderCardStack();
+}
+/* ==================================================
+   17 — LOAD A LESSON
+================================================== */
+
+async function openLesson(lesson){
+  const file=getLessonFile(lesson);
+
+  if(!file){
+    toast('ملف الدرس غير محدد في content.json');
+    return;
+  }
+
+  APP.currentLesson=lesson;
+  APP.lessonData=null;
+  APP.quizzes=[];
+  APP.quizIndex=0;
+  APP.quizScore=0;
+
+  $('#readerTitle').textContent=getLessonTitle(lesson);
+  $('#readerSubtitle').textContent='جاري تحميل الدرس...';
+  $('#lessonContent').innerHTML='';
+  $('#lessonVideoArea').innerHTML='';
+  $('#lessonSource').textContent='';
+  $('#quizArea').innerHTML='';
+  $('#readerProgressBar').style.width='0%';
+  $('#finishLesson').hidden=false;
+
+  showPage('reader');
+
+  const data=await fetchJSON(file);
+
+  if(!data){
+    $('#readerSubtitle').textContent='تعذّر تحميل الدرس';
+    $('#lessonContent').innerHTML=
+      '<div class="empty-state">تأكد من وجود ملف الدرس في GitHub.</div>';
+    return;
+  }
+
+  APP.lessonData=data;
+  APP.quizzes=Array.isArray(data.quiz)?data.quiz:[];
+
+  const id=String(lesson.id||file);
+
+  if(!APP.visited.includes(id)){
+    APP.visited.push(id);
+    saveArray('tanit-visited',APP.visited);
+  }
+
+  renderFullLesson(data);
+
+  $('#readerSubtitle').textContent=
+    'درس تعليمي · '+APP.quizzes.length+' أسئلة في الاختبار النهائي';
+
+  updateProgress();
+}
+
+/* ==================================================
+   18 — FULL LESSON CONTENT
+================================================== */
+function lessonValue(value){
+  if(value===null||value===undefined)return '';
+  if(typeof value==='string'||typeof value==='number')return String(value);
+  if(typeof value==='object'){
+    return String(value.ar||value.fr||value.text||value.value||'');
+  }
+  return '';
+}
+
+function renderFullLesson(data){
+  const content=$('#lessonContent');
+  content.innerHTML='';
+  let pointCount=0;
+
+  function addText(parent,value,className){
+    const text=lessonValue(value);
+    if(!text)return;
+    const el=document.createElement('div');
+    if(className)el.className=className;
+    el.textContent=text;
+    parent.appendChild(el);
+    pointCount++;
+  }
+
+  function renderCard(card,parent){
+    const point=document.createElement('div');
+    point.className='lesson-point';
+
+    addText(point,card.title,'lesson-ar');
+    addText(point,card.fr,'lesson-fr');
+    addText(point,card.ar,'lesson-ar');
+    addText(point,card.content,'lesson-ar');
+    addText(point,card.observations,'lesson-ar');
+    addText(point,card.conclusions,'lesson-ar');
+
+    if(Array.isArray(card.examples)){
+      card.examples.forEach(example=>{
+        addText(point,example,'lesson-ar');
+      });
+    }
+
+    if(card.note){
+      const note=document.createElement('div');
+      note.className='lesson-ar';
+      note.textContent='ملاحظة: '+lessonValue(card.note);
+      point.appendChild(note);
+      pointCount++;
+    }
+
+    if(card.img||card.image){
+      const img=document.createElement('img');
+      img.src=card.img||card.image;
+      img.alt='صورة توضيحية';
+      img.loading='lazy';
+      point.appendChild(img);
+    }
+
+    if(point.textContent.trim()||card.img||card.image){
+      parent.appendChild(point);
+    }
+  }
+
+  function renderSection(title,cards){
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    if(title){
+      const heading=document.createElement('h2');
+      heading.className='lesson-ar';
+      heading.textContent=lessonValue(title);
+      section.appendChild(heading);
+    }
+
+    (Array.isArray(cards)?cards:[]).forEach(card=>{
+      renderCard(card,section);
+    });
+
+    if(section.children.length){
+      content.appendChild(section);
+    }
+  }
+
+  /* الدروس الجديدة: cards */
+  if(Array.isArray(data.cards)&&data.cards.length){
+    renderSection(data.title,data.cards);
+  }
+
+  /* الدروس القديمة: parts */
+  const parts=Array.isArray(data.parts)?data.parts:[];
+
+  parts.forEach(part=>{
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=document.createElement('h2');
+
+    if(part.fr){
+      const fr=document.createElement('div');
+      fr.className='lesson-fr';
+      fr.textContent=lessonValue(part.fr);
+      heading.appendChild(fr);
+    }
+
+    if(part.ar||part.title){
+      const ar=document.createElement('div');
+      ar.className='lesson-ar';
+      ar.textContent=lessonValue(part.ar||part.title);
+      heading.appendChild(ar);
+    }
+
+    section.appendChild(heading);
+
+    (Array.isArray(part.cards)?part.cards:[]).forEach(card=>{
+      renderCard(card,section);
+    });
+
+    content.appendChild(section);
+  });
+
+  /* الأقسام الإضافية القديمة */
+  const sections=Array.isArray(data.sections)?data.sections:[];
+
+  sections.forEach(item=>{
+    renderSection(item.ar||item.title||'معلومة إضافية',[
+      {content:item.text||item.ar}
+    ]);
+  });
+
+  /* الخلاصة */
+  if(Array.isArray(data.summary)&&data.summary.length){
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=document.createElement('h2');
+    heading.textContent='الخلاصة';
+    section.appendChild(heading);
+
+    data.summary.forEach(item=>{
+      const point=document.createElement('div');
+      point.className='lesson-point';
+      point.textContent=lessonValue(item);
+      section.appendChild(point);
+      pointCount++;
+    });
+
+    content.appendChild(section);
+  }
+
+  /* المفردات */
+  if(Array.isArray(data.vocabulary)&&data.vocabulary.length){
+    const section=document.createElement('section');
+    section.className='lesson-part';
+
+    const heading=document.createElement('h2');
+    heading.textContent='المفردات';
+    section.appendChild(heading);
+
+    data.vocabulary.forEach(item=>{
+      const point=document.createElement('div');
+      point.className='lesson-point';
+
+      if(typeof item==='object'){
+        point.textContent=
+          lessonValue(item.term||item.word||item.fr)+' : '+
+          lessonValue(item.ar||item.definition||item.meaning);
+      }else{
+        point.textContent=lessonValue(item);
+      }
+
+      section.appendChild(point);
+      pointCount++;
+    });
+
+    content.appendChild(section);
+  }
+
+  if(!pointCount){
+    content.innerHTML=
+      '<div class="empty-state">لا يوجد محتوى قابل للعرض في هذا الدرس.</div>';
+  }
+
+  renderLessonVideo(data);
+  renderLessonSource(data);
+
+  $('#readerProgressBar').style.width='100%';
+     }
+
+
+    
+
+
+/* ==================================================
+   19 — VIDEO
+================================================== */
+
+function renderLessonVideo(data){
+  const area=$('#lessonVideoArea');
+  area.innerHTML='';
+
+  let video=data.video||'';
+
+  if(typeof video==='object'&&video){
+    video=video.url||video.src||'';
+  }
+
+  if(!video)return;
+
+  const url=String(video);
+  let embed=url;
+
+  const youtube=
+    url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?]+)/);
+
+  if(youtube){
+    embed='https://www.youtube.com/embed/'+youtube[1];
+  }
+
+  const wrapper=document.createElement('div');
+  wrapper.className='lesson-video';
+
+  if(embed.includes('youtube.com/embed/')){
+    const iframe=document.createElement('iframe');
+    iframe.src=embed;
+    iframe.title='فيديو الدرس';
+    iframe.allowFullscreen=true;
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    wrapper.appendChild(iframe);
+  }else{
+    const videoElement=document.createElement('video');
+    videoElement.src=url;
+    videoElement.controls=true;
+    videoElement.playsInline=true;
+    wrapper.appendChild(videoElement);
+  }
+
+  area.appendChild(wrapper);
+}
+
+/* ==================================================
+   20 — SOURCE
+================================================== */
+
+function renderLessonSource(data){
+  const source=$('#lessonSource');
+  const value=lessonValue(data.src||data.source||'');
+
+  if(!value){
+    source.hidden=true;
+    source.textContent='';
+    return;
+  }
+
+  source.hidden=false;
+  source.textContent='المصدر: '+value;
+}
+     /* ==================================================
+   21 — FINAL QUIZ ONLY
+================================================== */
+
+function startFinalQuiz(){
+  if(!APP.quizzes.length){
+    finishLesson();
+    return;
+  }
+
+  APP.quizIndex=0;
+  APP.quizScore=0;
+  renderFinalQuizQuestion();
+}
+
+function renderFinalQuizQuestion(){
+  const area=$('#quizArea');
+  const q=APP.quizzes[APP.quizIndex];
+
+  if(!q){
+    finishLesson();
+    return;
+  }
+
+  let selected=null;
+  const total=APP.quizzes.length;
+
+  const questionText=lessonValue(q.question||q.q);
+  const rawOptions=Array.isArray(q.options)?q.options:[];
+
+  const optionsData=rawOptions.map(option=>{
+    if(typeof option==='object'){
+      return {
+        id:option.id,
+        text:lessonValue(option.text||option.ar||option.fr)
+      };
+    }
+
+    return {
+      id:null,
+      text:lessonValue(option)
+    };
+  });
+
+  let correctIndex=-1;
+
+  if(q.correctOptionId!==undefined){
+    correctIndex=optionsData.findIndex(
+      option=>String(option.id)===String(q.correctOptionId)
+    );
+  }else{
+    correctIndex=Number(q.answer);
+  }
+
+  area.innerHTML=`
+    <div class="quiz-panel">
+      <div class="eyebrow">TANIT · FINAL TEST</div>
+      <h3>اختبار نهاية الدرس</h3>
+      <p>السؤال ${APP.quizIndex+1} من ${total}</p>
+      <strong id="quizQuestion"></strong>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <button class="primary-btn quiz-action" id="checkQuizAnswer">
+        تأكيد الإجابة
+      </button>
+    </div>`;
+
+  $('#quizQuestion').textContent=questionText;
+
+  const options=$('#quizOptions');
+
+  optionsData.forEach((option,index)=>{
+    const button=document.createElement('button');
+    button.className='quiz-option';
+    button.textContent=option.text;
+
+    button.addEventListener('click',()=>{
+      selected=index;
+
+      options.querySelectorAll('button').forEach(el=>{
+        el.classList.remove('selected');
+      });
+
+      button.classList.add('selected');
+    });
+
+    options.appendChild(button);
+  });
+
+  $('#checkQuizAnswer').addEventListener('click',()=>{
+    if(selected===null){
+      toast('اختار إجابة أولاً');
+      return;
+    }
+
+    const isCorrect=selected===correctIndex;
+
+    if(isCorrect)APP.quizScore++;
+
+    options.querySelectorAll('button').forEach((button,index)=>{
+      button.disabled=true;
+
+      if(index===correctIndex){
+        button.classList.add('correct');
+      }
+
+      if(index===selected&&!isCorrect){
+        button.classList.add('incorrect');
+      }
+    });
+
+    const feedback=$('#quizFeedback');
+    const result=document.createElement('strong');
+
+    result.textContent=isCorrect
+      ?'إجابة صحيحة ✓'
+      :'الإجابة غير صحيحة';
+
+    feedback.appendChild(result);
+
+    const correct=document.createElement('div');
+    correct.textContent=
+      'الإجابة الصحيحة: '+
+      (optionsData[correctIndex]?.text||'غير محددة');
+
+    feedback.appendChild(correct);
+
+    const explanation=lessonValue(q.explanation||q.explain);
+
+    if(explanation){
+      const explain=document.createElement('div');
+      explain.textContent='التفسير: '+explanation;
+      feedback.appendChild(explain);
+    }
+
+    const next=$('#checkQuizAnswer');
+
+    next.textContent=
+      APP.quizIndex===total-1
+        ?'عرض النتيجة'
+        :'السؤال التالي ←';
+
+    next.onclick=()=>{
+      APP.quizIndex++;
+
+      if(APP.quizIndex>=total){
+        finishLesson();
+      }else{
+        renderFinalQuizQuestion();
+      }
+    };
+  });
+
+  area.scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+       }
+
+/* ==================================================
+   22 — FINISH LESSON
+================================================== */
+
+function finishLesson(){
+  const id=String(
+    APP.currentLesson?.id||
+    getLessonFile(APP.currentLesson)
+  );
+
+  if(!APP.completed.includes(id)){
+    APP.completed.push(id);
+    saveArray('tanit-completed',APP.completed);
+  }
+
+  const total=APP.quizzes.length;
+  const score=APP.quizScore||0;
+
+  $('#quizArea').innerHTML=`
+    <div class="quiz-panel" style="text-align:center">
+      <div style="font-size:38px;color:#25bb78">✓</div>
+      <h3>أحسنت! أكملت الدرس</h3>
+      ${
+        total
+          ?'<p>نتيجتك: '+score+' من '+total+'</p>'
+          :'<p>تم إكمال الدرس بنجاح.</p>'
+      }
+      <p>تم تسجيل تقدّمك على هذا الجهاز.</p>
+      <button class="primary-btn" id="backToChapters">
+        العودة إلى الدروس
+      </button>
+    </div>`;
+
+  $('#finishLesson').hidden=true;
+
+  $('#backToChapters').addEventListener('click',()=>{
+    if(APP.currentSubject){
+      openSubject(APP.currentSubject);
+    }else{
+      showPage('home');
+    }
+  });
+
+  toast('تم تسجيل إكمال الدرس');
+  updateProgress();
+}
+
+$('#finishLesson').addEventListener('click',()=>{
+  startFinalQuiz();
+});
+
+/* ==================================================
+   23 — SEARCH: LESSONS + DICTIONARY
+================================================== */
+
+async function loadDictionary(){
+  APP.dictionary=await fetchJSON('dictionary.json');
+}
+
+function searchLessons(query){
+  const q=query.trim().toLowerCase();
+  if(!q)return [];
+
+  const results=[];
+
+  APP.catalog.forEach(item=>{
+    item.lessons.forEach(lesson=>{
+      const title=getLessonTitle(lesson);
+      const chapter=getChapterTitle(lesson._chapter||{});
+
+      const haystack=[
+        title,
+        lesson.fr,
+        lesson.ar,
+        lesson.id,
+        chapter,
+        getSubjectTitle(item.subject),
+        getLevelTitle(item.level)
+      ].join(' ').toLowerCase();
+
+      if(haystack.includes(q)){
+        results.push({lesson,item});
+      }
+    });
+  });
+
+  return results;
+}
+
+function searchDictionary(query){
+  if(!APP.dictionary)return [];
+
+  const q=query.trim().toLowerCase();
+  if(!q)return [];
+
+  const entries=Array.isArray(APP.dictionary)
+    ?APP.dictionary
+    :Object.entries(APP.dictionary).map(([fr,value])=>({fr,ar:value}));
+
+  return entries.filter(entry=>
+    JSON.stringify(entry).toLowerCase().includes(q)
+  ).slice(0,10);
+}
+
+function runGlobalSearch(query){
+  const box=$('#globalSearchResults');
+  const q=query.trim();
+
+  if(!q){
+    box.innerHTML='';
+    return;
+  }
+
+  const lessons=searchLessons(q);
+  const terms=searchDictionary(q);
+
+  let html='';
+
+  html+=`<div class="eyebrow">الدروس (${lessons.length})</div>`;
+
+  if(lessons.length){
+    lessons.slice(0,15).forEach(({lesson})=>{
+      const title=getLessonTitle(lesson);
+
+      html+=`
+        <button class="content-card search-result"
+          data-id="${safeText(lesson.id)}">
+          <span class="content-icon">📘</span>
+          <span class="content-info">
+            <strong>${safeText(title)}</strong>
+            <small>درس تعليمي</small>
+          </span>
+          <span class="content-count">فتح</span>
+        </button>`;
+    });
+  }else{
+    html+='<p class="muted">لا توجد دروس مطابقة.</p>';
+  }
+
+  html+=`<div class="eyebrow" style="margin-top:18px">القاموس (${terms.length})</div>`;
+
+  if(terms.length){
+    terms.forEach(term=>{
+      html+=`
+        <div class="content-card">
+          <span class="content-info">
+            <strong>${safeText(term.fr||term.term||'')}</strong>
+            <small>${safeText(term.ar||term.translation||'')}</small>
+          </span>
+        </div>`;
+    });
+  }else{
+    html+='<p class="muted">لا توجد مصطلحات مطابقة.</p>';
+  }
+
+  box.innerHTML=html;
+
+  box.querySelectorAll('.search-result').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const id=button.dataset.id;
+
+      for(const item of APP.catalog){
+        const lesson=item.lessons.find(x=>String(x.id)===id);
+
+        if(lesson){
+          openLesson(lesson);
+          break;
+        }
+      }
+    });
+  });
+}
+
+$('#globalSearchInput').addEventListener('input',event=>{
+  runGlobalSearch(event.target.value);
+});
+
+/* ==================================================
+   24 — ACCOUNT SEARCH STATUS
+================================================== */
+
+function accountSearchStatus(){
+  $('#accountSearchStatus').textContent=
+    'البحث عن الحسابات يحتاج ربط خدمة المستخدمين المشتركة. لن نعرض نتائج غير حقيقية.';
+       }
+     /* ==================================================
+   25 — THEME SETTINGS
+================================================== */
+
+function applyTheme(theme){
+  APP.theme=theme==='light'?'light':'dark';
+  document.documentElement.dataset.theme=APP.theme;
+  localStorage.setItem('tanit-theme',APP.theme);
+
+  const setting=$('#themeSetting');
+  if(setting)setting.value=APP.theme;
+}
+
+function toggleTheme(){
+  applyTheme(APP.theme==='dark'?'light':'dark');
+}
+
+$('#themeSetting').addEventListener('change',event=>{
+  applyTheme(event.target.value);
+});
+
+/* ==================================================
+   26 — LANGUAGE SETTINGS
+================================================== */
+
+function applyLanguage(language){
+  APP.lang=language==='fr'?'fr':'ar';
+
+  document.documentElement.lang=APP.lang;
+  document.documentElement.dir=APP.lang==='ar'?'rtl':'ltr';
+
+  localStorage.setItem('tanit-language',APP.lang);
+
+  const setting=$('#languageSetting');
+  if(setting)setting.value=APP.lang;
+
+  toast(APP.lang==='ar'?'تم تغيير اللغة':'Langue modifiée');
+}
+
+$('#languageSetting').addEventListener('change',event=>{
+  applyLanguage(event.target.value);
+});
+
+/* ==================================================
+   27 — PROFILE SETTINGS
+================================================== */
+
+$('#saveDisplayName').addEventListener('click',()=>{
+  const name=$('#displayName').value.trim();
+
+  if(!name){
+    $('#profileFeedback').textContent='اكتب اسم العرض أولاً.';
+    return;
+  }
+
+  localStorage.setItem('tanit-display-name',name);
+
+  $('#profileFeedback').textContent=
+    'تم حفظ اسم العرض على هذا الجهاز.';
+
+  toast('تم حفظ الاسم');
+});
+
+/* ==================================================
+   28 — SHARE TANIT
+================================================== */
+
+$('#shareTanIT').addEventListener('click',async()=>{
+  const shareData={
+    title:'TanIT — تعلم بطريقة أسهل',
+    text:'منصة TanIT التعليمية التونسية 🇹🇳\nنفهموا، نتعلموا، ونتقدموا مع بعضنا.',
+    url:location.origin+location.pathname
+  };
+
+  try{
+    if(navigator.share){
+      await navigator.share(shareData);
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(
+        shareData.text+'\n'+shareData.url
+      );
+
+      toast('تم نسخ رابط TanIT');
+    }else{
+      toast('المشاركة غير مدعومة في هذا المتصفح');
+    }
+  }catch(error){
+    if(error.name!=='AbortError'){
+      toast('تعذّرت المشاركة');
+    }
+  }
+});
+     
+/* ==================================================
+   29 — LOCAL-FIRST CACHE — FIX
+================================================== */
+
+const memoryCache={};
+
+async function fetchJSON(path){
+  if(!path)return null;
+
+  const cleanPath=String(path).replace(/^\.?\//,'');
+  const cacheKey='tanit-json-cache:'+cleanPath;
+
+  try{
+    const separator=cleanPath.includes('?')?'&':'?';
+    const freshPath='./'+cleanPath+separator+'_tanit='+Date.now();
+
+    const response=await fetch(freshPath,{
+      cache:'no-store'
+    });
+
+    if(!response.ok){
+      throw new Error('HTTP '+response.status);
+    }
+
+    const data=await response.json();
+
+    try{
+      localStorage.setItem(cacheKey,JSON.stringify(data));
+    }catch(error){}
+
+    return data;
+
+  }catch(error){
+
+    // لا نعرض فهرساً قديماً إذا فشل تحميل content.json
+    if(cleanPath==='content.json'){
+      console.error('TanIT: latest content.json could not be loaded:',error);
+      return null;
+    }
+
+    // الملفات الأخرى يمكن استعمال نسختها المحفوظة عند انقطاع الإنترنت
+    try{
+      const saved=localStorage.getItem(cacheKey);
+      if(saved)return JSON.parse(saved);
+    }catch(storageError){}
+
+    console.error('TanIT fetchJSON error:',cleanPath,error);
+    return null;
+  }
+}
+
+
+     /* ==================================================
+   30 — PROGRESS
+================================================== */
+
+function updateProgress(){
+  const visited=APP.visited.length;
+  const completed=APP.completed.length;
+  const favorites=APP.favorites.length;
+
+  const total=APP.catalog.reduce(
+    (sum,item)=>sum+item.lessons.length,0
+  );
+
+  const percent=total
+    ?Math.min(100,Math.round(completed/total*100))
+    :0;
+
+  $('#statVisited').textContent=visited;
+  $('#statCompleted').textContent=completed;
+  $('#statFavorites').textContent=favorites;
+  $('#statTotal').textContent=total;
+
+  $('#progressFill').style.width=percent+'%';
+
+  $('#progressDescription').textContent=
+    `أكملت ${completed} من ${total} درس · ${percent}%`;
+
+  $('#totalLessonsBadge').textContent=
+    total+' درس في الفهرس';
+}
+
+/* ==================================================
+   31 — READER BACK NAVIGATION
+================================================== */
+
+$('#readerBack').addEventListener('click',()=>{
+  if(APP.currentSubject){
+    openSubject(APP.currentSubject);
+  }else if(APP.currentLevel){
+    openLevel(APP.currentLevel);
+  }else{
+    showPage('home');
+  }
+});
+
+/* ==================================================
+   32 — FIREBASE CHAT CONNECTION POINT
+================================================== */
+
+const TANIT_CHAT={
+  initialized:false,
+
+  start(){
+    const state=$('#chatConnectionState');
+
+    if(state){
+      state.textContent=
+        'واجهة المحادثة جاهزة، في انتظار ربط كود Firebase الأصلي.';
+    }
+
+    const users=$('#onlineUsers');
+
+    if(users){
+      users.textContent='لم يتم تحميل قائمة الحاضرين.';
+    }
+
+    const messages=$('#chatMessages');
+
+    if(messages){
+      messages.innerHTML=
+        '<div class="empty-state">لم يتم تحميل خدمة المحادثة بعد.</div>';
+    }
+
+    const notice=$('#chatNotice');
+
+    if(notice){
+      notice.textContent=
+        'لم يتم تغيير إعدادات Firebase أو إنشاء رسائل تجريبية.';
+    }
+  }
+};
+
+TANIT_CHAT.start();
+
+/* ==================================================
+   33 — START APPLICATION
+================================================== */
+
+async function startTanIT(){
+  applyTheme(APP.theme);
+  applyLanguage(APP.lang);
+
+  $('#displayName').value=
+    localStorage.getItem('tanit-display-name')||'';
+
+  $('#levelGrid').innerHTML=
+    '<div class="empty-state">جاري تحميل المستويات...</div>';
+
+  const content=await fetchJSON('content.json');
+
+  if(!content){
+    $('#levelGrid').innerHTML=
+      '<div class="empty-state">تعذّر تحميل content.json. تحقق من وجود الملف في جذر المشروع.</div>';
+
+    $('#totalLessonsBadge').textContent='المحتوى غير متاح';
+
+    console.error('TanIT: content.json could not be loaded');
+    return;
+  }
+
+  APP.content=content;
+
+  buildCatalog();
+
+  const levels=getLevels(APP.content);
+
+  console.log('TanIT levels:',levels);
+
+  renderLevels();
+  updateProgress();
+
+  await loadDictionary();
+
+  $('#storageStatus').textContent=
+    'الحفظ المحلي مفعّل على هذا الجهاز';
+
+  console.log('TanIT ready:',{
+    levels:levels.length,
+    subjects:APP.catalog.length,
+    lessons:APP.catalog.reduce(
+      (n,item)=>n+item.lessons.length,0
+    )
+  });
+
+  if(!levels.length){
+    $('#levelGrid').innerHTML=
+      '<div class="empty-state">تم تحميل content.json لكن لم يتم العثور على مستويات. يلزم مراجعة بنية الملف.</div>';
+  }
+}
+
+startTanIT();
+</script>
+</body>
+</html>
